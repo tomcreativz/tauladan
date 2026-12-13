@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tauladan Story: Dapur Ide Konten</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#070b16;--bg2:#0b1224;--card:rgba(255,255,255,.045);--card-s:rgba(255,255,255,.08);--ink:#e8eefc;--mut:#8b9bbd;--line:rgba(140,170,255,.16);--a:#22d3ee;--b:#8b5cf6;--c:#f472b6;--ok:#34d399;--hi:#22d3ee;--glow:0 0 0 1px rgba(34,211,238,.35),0 8px 40px -8px rgba(34,211,238,.35);color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#eef2fb;--bg2:#e3e9f8;--card:rgba(255,255,255,.75);--card-s:#fff;--ink:#0d1530;--mut:#55628a;--line:rgba(60,90,180,.2);--a:#0891b2;--b:#6d28d9;--c:#db2777;--ok:#059669;--hi:#0891b2;--glow:0 0 0 1px rgba(8,145,178,.4),0 8px 30px -10px rgba(8,145,178,.4);color-scheme:light}}
+:root[data-theme=light]{--bg:#eef2fb;--bg2:#e3e9f8;--card:rgba(255,255,255,.75);--card-s:#fff;--ink:#0d1530;--mut:#55628a;--line:rgba(60,90,180,.2);--a:#0891b2;--b:#6d28d9;--c:#db2777;--ok:#059669;--hi:#0891b2;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(700px 480px at -5% 8%,rgba(34,211,238,.16),transparent 60%),linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 70%)}
+main{position:relative;max-width:1100px;margin:auto;padding:20px 16px 80px}
+h1,h2{font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(34px,7vw,60px);line-height:1;margin:6px 0 8px;font-weight:800;background:linear-gradient(100deg,var(--ink) 10%,var(--a) 55%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin:30px 0 8px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+dialog h2{font-size:clamp(20px,3.4vw,26px);text-transform:none;letter-spacing:-.01em;color:var(--ink);display:block;margin:6px 0 10px}
+dialog h2::after{display:none}
+p{margin:6px 0;color:var(--mut)}
+header{position:relative;overflow:hidden;padding:28px 24px;border-radius:22px;margin:6px 0 20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(139,92,246,.14) 55%,rgba(244,114,182,.08)),var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px -30px rgba(139,92,246,.6)}
+header::before{content:"TAULADAN / CONTENT ENGINE";display:block;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:var(--a);margin-bottom:14px}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));filter:blur(50px);opacity:.35;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header p{max-width:62ch;position:relative;color:var(--mut)}
+#stat{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b),var(--c));box-shadow:0 0 14px var(--a);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+details{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:2px 14px;backdrop-filter:blur(10px)}
+summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--card-s);border:1px solid var(--line);color:var(--a);font:700 14px/1 ui-monospace,monospace}
+details[open]>summary::before{content:"-"}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;transition:border-color .2s,box-shadow .2s,background .2s,transform .15s;backdrop-filter:blur(8px)}
+select{flex:1;min-width:150px;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--a) 50%),linear-gradient(135deg,var(--a) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:#101a33;color:#e8eefc}
+input,textarea{width:100%}
+input::placeholder,textarea::placeholder{color:var(--mut)}
+textarea{min-height:130px;resize:vertical;font:500 13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--a);box-shadow:var(--glow);transform:translateY(-1px)}
+button:active{transform:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
+button[aria-pressed=true]{color:#04101a;border-color:transparent;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 6px 24px -8px var(--a)}
+#add,#gen,#copy,#air,#rand{background:linear-gradient(120deg,var(--a),var(--b));color:#04101a;border-color:transparent}
+#air[aria-pressed=true]{background:linear-gradient(120deg,var(--ok),var(--a))}
+#board button{flex:1 1 120px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--card);font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em}
+#next button{border-radius:99px;font-size:13px;font-weight:600;border-style:dashed}
+#status button{border-radius:99px;padding:7px 14px;font-size:13px}
+#q{padding:13px 16px;border-radius:14px;font-size:16px;background:var(--card-s)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:6px}
+.item{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.item:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5);box-shadow:0 18px 50px -20px rgba(34,211,238,.5)}
+.thumb{position:relative;aspect-ratio:16/9;width:100%;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;border-radius:0;overflow:hidden;background:linear-gradient(135deg,#0d1b3d 0,#1b1250 60%,#2a0f3d 100%);color:#fff;backdrop-filter:none}
+.thumb::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(135deg,#000,transparent 75%);-webkit-mask-image:linear-gradient(135deg,#000,transparent 75%)}
+.thumb::after{content:"";position:absolute;right:-30px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.55),transparent 70%)}
+.thumb:hover{transform:none;box-shadow:none}
+.thumb span,.thumb b{position:relative;z-index:1}
+.thumb b{font-size:clamp(17px,2.4vw,21px);line-height:1.2;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.thumb span{align-self:flex-start;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.5);color:#a5f3fc;padding:2px 10px;border-radius:99px;font:700 11px/1.6 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.done .thumb{filter:grayscale(1) brightness(.7)}
+.done{opacity:.7}
+.meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.meta button{padding:6px 12px;border-radius:99px;font-size:12.5px;white-space:nowrap}
+dialog{width:min(780px,95vw);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(20,30,60,.96),rgba(10,14,32,.97));color:var(--ink);padding:22px;box-shadow:0 40px 120px -20px rgba(34,211,238,.35)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) dialog{background:linear-gradient(160deg,#fff,#eef3ff)}}
+dialog::backdrop{background:rgba(3,6,16,.72);backdrop-filter:blur(8px)}
+dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28vh}
+.note{border-left:3px solid var(--a);padding:8px 12px;background:var(--card);border-radius:0 12px 12px 0;color:var(--ink);font-size:14px}
+#warn{color:var(--c);font-weight:600}
+#tabs button{border-radius:99px;padding:7px 15px;font-size:13px}
+#gmsg,#wc,#msg{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)}
+#tools button{border-radius:99px;font-size:13px;border-style:dashed}
+#prompter{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#02050f;color:#f4f7ff}
+#tpt{height:45vh}
+#per p{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;margin:8px 0}
+.row input[type=range]{padding:0;accent-color:var(--a)}
+#pv{border-radius:14px;overflow:hidden}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+@media(max-width:560px){header{padding:22px 18px;border-radius:18px}.grid{grid-template-columns:1fr}#board button{flex:1 1 calc(50% - 8px)}dialog{padding:16px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Tauladan Story</h1>
+<p>Dapur ide buat video 10–15 menit: kisah duit dan jatuh-bangun tokoh-tokoh yang sedang dibahas. Judul berlabel “data dicek” diriset per 12 Desember 2026, sisanya cek ulang dulu.</p>
+<div class="row"><button id="sync">Sinkron: belum diatur</button></div>
+</header>
+<p id="stat"></p><div class="bar"><i id="prog"></i></div>
+<details><summary>Progres per kategori</summary><div id="per"></div></details>
+<h2>Pipeline produksi</h2><div class="row" id="board"></div><div class="row" id="next"></div>
+<div class="row"><input id="q" type="search" placeholder="Cari tokoh, judul, atau tema"></div>
+<div class="row"><select id="cats" aria-label="Kategori"></select><select id="themes" aria-label="Tema"></select><select id="sort" aria-label="Urutan"><option>Urutan awal</option><option>Tokoh A-Z</option></select><button id="rand">Acak ide</button></div>
+<div class="row" id="status"></div>
+<div class="grid" id="list"></div>
+<div class="row"><button id="more" hidden></button></div>
+
+<h2>Tambah judul dari berita viral</h2>
+<p>Tempel berita dari sumber tepercaya, salin prompt pembuat judul ke AI pilihan kamu, lalu isi judul yang kamu pilih di sini.</p>
+<div class="row"><select id="nc"></select></div>
+<input id="nt" placeholder="Tema, misalnya Politik Indonesia">
+<div class="row"><input id="nn" placeholder="Nama tokoh"></div>
+<input id="nj" placeholder="Judul video (tulis sendiri atau pilih dari hasil AI)">
+<textarea id="nf" placeholder="Tempel fakta/berita + nama sumber dan tanggalnya"></textarea>
+<div class="row"><button id="ng">Salin prompt bikin judul</button><button id="add">Tambah judul</button><span id="msg"></span></div>
+<details><summary>Backup data</summary><textarea id="bk" placeholder="Klik Export, atau tempel backup lalu Import"></textarea><div class="row"><button id="exp">Export</button><button id="imp">Import</button></div></details>
+</main>
+<dialog id="dlg">
+<div class="row"><button id="close">Tutup</button><button id="air"></button></div>
+<h2 id="dt"></h2>
+<p class="note" id="df"></p>
+<p id="warn"></p>
+<div class="row"><select id="stage" aria-label="Status"></select><input id="date" type="date" aria-label="Jadwal tayang" style="width:auto"><button id="fav"></button></div>
+<div class="row" id="tabs"></div>
+<textarea id="out"></textarea>
+<div class="row"><button id="copy">Salin prompt</button><button id="cs" hidden>Salin naskah</button></div>
+<p id="gmsg"></p>
+<p class="note" id="sl" hidden>Tempel hasil naskah dari AI di kotak ini. Tersimpan otomatis dan ikut tersinkron ke semua perangkat.</p>
+<textarea id="script" hidden placeholder="Tempel naskah hasil AI di sini"></textarea>
+<p id="wc"></p>
+<div class="row" id="tools"><button data-r="Buat ulang hook pembukanya">Hook lain</button><button data-r="Bikin lebih hangat dan mengalir, tetap sopan">Lebih santai</button><button data-r="Bikin lebih dramatis tanpa menambah fakta">Lebih dramatis</button><button id="tp">Teleprompter</button></div>
+<div id="prompter" hidden><div class="row"><button id="tpx">Berhenti</button><input id="speed" type="range" min="1" max="8" value="3" aria-label="Kecepatan"></div><div id="tpt" style="height:45vh;overflow:auto;white-space:pre-wrap;font-size:28px;line-height:1.6"></div></div>
+<div id="prev" hidden><input id="photo" type="file" accept="image/*"><div class="thumb" id="pv" style="max-width:360px;background-size:cover"><span></span><b></b></div></div>
+</dialog>
+<dialog id="sd">
+<h2>Sinkron antar perangkat</h2>
+<p class="note">Data (status, favorit, jadwal, judul tambahan, naskah) disimpan sebagai satu file di repo GitHub privat milik kamu, lewat token akses. Isi repo data dan token yang sama di setiap perangkat.</p>
+<input id="sr" autocomplete="off" placeholder="Repo data, contoh: Buildflow-glitch/tauladan-data">
+<input id="sk" type="password" autocomplete="off" placeholder="Token GitHub (fine-grained, Contents: Read and write)">
+<div class="row"><button id="ssave">Simpan dan sambungkan</button><button id="sout">Putuskan</button><button id="sclose">Tutup</button></div>
+<p id="smsg"></p>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+// [kategori, tema, tokoh, judul, fakta, terverifikasi]
+const RAW=[
+["Politik","Indonesia","Andi Amran Sulaiman","Wapres Baru Kita Ternyata Triliuner?!","Dilantik jadi Wapres 11 Des 2026, menggantikan Gibran yang mundur 12 Nov 2026. LHKPN Maret 2026: kekayaan bersih Rp1,72 triliun; surat berharga Rp1,11 T; utang sekitar Rp313,8 M. (Kompas, CNN Indonesia)",1],
+["Politik","Indonesia","Joko Widodo","Dari Tukang Mebel ke Istana: Kok Bisa?","Pernah menjalankan usaha mebel di Solo sebelum jadi wali kota, gubernur, lalu presiden."],
+["Politik","China","Deng Xiaoping","Satu Keputusan Ini Bikin China Jadi Raksasa Duit","Memimpin reformasi ekonomi China mulai 1978."],
+["Politik","Amerika","Donald Trump","Bisnisnya Pernah Bangkrut, Kok Masih Tajir?","Mewarisi jalur bisnis properti keluarga; beberapa perusahaannya pernah mengajukan Chapter 11."],
+["Pebisnis","Indonesia","Chairul Tanjung","Dulu Jualan Fotokopi, Sekarang Punya Kerajaan Bisnis","Saat kuliah berjualan jasa fotokopi; pendiri CT Corp."],
+["Pebisnis","Indonesia","Susi Pudjiastuti","Putus Sekolah, Eh Malah Punya Maskapai!","Tidak menamatkan SMA, mulai sebagai pengepul ikan, mendirikan Susi Air, pernah jadi Menteri KKP."],
+["Pebisnis","Indonesia","Bob Sadino","Si Celana Pendek yang Duitnya Gak Main-main","Merintis dari jualan telur, lalu mengembangkan Kem Chicks."],
+["Pendiri Perusahaan","Teknologi Dunia","Elon Musk","Manusia Pertama Berharta $1 Triliun, Tapi Bisa Anjlok!","Juni 2026 tembus $1 triliun setelah IPO SpaceX, sempat turun di bawah $700 miliar pada Agustus, lalu $1,02 triliun awal Okt 2026 (Bloomberg). Nilainya berubah-ubah.",1],
+["Pendiri Perusahaan","Teknologi Dunia","Jensen Huang","Dari Cuci Piring ke Bos Chip AI","Pernah kerja di restoran Denny's; ikut mendirikan Nvidia tahun 1993."],
+["Pendiri Perusahaan","Teknologi Dunia","Steve Jobs","Dipecat dari Perusahaan Sendiri, Terus Balas Dendam Elegan","Keluar dari Apple 1985, kembali 1997."],
+["Pendiri Perusahaan","China","Jack Ma","Ditolak Kerja Berkali-kali, Lalu Bikin Alibaba","Mantan guru bahasa Inggris; mendirikan Alibaba 1999."],
+["Pendiri Perusahaan","China","Ren Zhengfei","Mantan Tentara yang Bikin Huawei","Insinyur militer yang mendirikan Huawei 1987."],
+["Pendiri Perusahaan","Indonesia","William Tanuwijaya","Penjaga Warnet Ini Bikin Tokopedia","Pernah jadi penjaga warnet saat kuliah; mendirikan Tokopedia 2009 bersama rekannya."],
+["Pendiri Perusahaan","Asia","Lee Byung-chul","Samsung Awalnya Jualan Ikan Kering?!","Memulai Samsung 1938 sebagai usaha dagang, termasuk ikan kering."],
+["Artis","Indonesia","Raffi Ahmad","Dari Sinetron ke Mesin Duit RANS","Aktor dan presenter yang membangun RANS Entertainment."],
+["Artis","Hollywood & Musik","Taylor Swift","Nyanyi Doang Bisa Jadi Miliarder? Bisa!","Forbes mencatatnya sebagai miliarder sejak 2023, terutama dari musik dan tur."],
+["Kreator Viral","YouTube Dunia","MrBeast","Bakar Duit Buat Konten, Kok Makin Kaya?","Jimmy Donaldson, lahir 1998; membangun bisnis dari YouTube termasuk Feastables."],
+["Atlet","Sepak Bola","Cristiano Ronaldo","Bocah Miskin Madeira Jadi Miliarder","Tumbuh sederhana di Madeira; Bloomberg 2025 menaksirnya sebagai miliarder."],
+["Investor","Pasar Saham","Warren Buffett","Beli Saham Umur 11, Kamu Umur Segitu Ngapain?","Membeli saham pertama di usia 11; lama memimpin Berkshire Hathaway, mundur sebagai CEO akhir 2025."],
+["Bangkit dari Nol","Telat Sukses","Colonel Sanders","Umur 60-an Baru Meledak: Jangan Nyerah Dulu!","Mengembangkan waralaba KFC secara serius saat usianya sudah 60-an."],
+["Bangkit dari Nol","Dari Susah","J.K. Rowling","Dari Tunjangan Sosial ke Harry Potter","Pernah hidup dari tunjangan sebagai ibu tunggal sebelum bukunya terbit 1997."],
+["Kuliner","Brand Global","Howard Schultz","Anak Rusun yang Bikin Kopi Jadi Gaya Hidup","Tumbuh di perumahan rakyat Brooklyn; membesarkan Starbucks."],
+["Otomotif","Jepang","Soichiro Honda","Pabriknya Hancur, Dia Malah Bikin Honda","Pabriknya rusak akibat perang dan gempa; mendirikan Honda Motor 1948."],
+["Politik","Politik Indonesia","Sandiaga Uno","Kena PHK di Krisis 1998, Sandiaga Uno Malah Jadi Miliarder. Gimana Caranya?","Terkena PHK saat krisis Asia 1997-1998; Bersama Rosan Roeslani mendirikan Recapital; Mendirikan Saratoga bersama Edwin Soeryadjaya; Menteri Pariwisata dan Ekonomi Kreatif 2020-2024."],
+["Politik","Politik Indonesia","Jusuf Kalla","Dari Toko Kecil di Makassar ke Imperium Kalla Group, Wapres Dua Kali Pula!","Kalla Group berakar dari NV Hadji Kalla di Makassar; JK memimpin bisnis keluarga sejak usia muda dan belajar bisnis di INSEAD; Wakil Presiden 2004-2009 dan 2014-2019."],
+["Politik","Politik Indonesia","Prabowo Subianto","Sebelum Jadi Presiden, Prabowo Ternyata Punya Rekam Jejak Bisnis Segede Ini","Pensiun dari militer 1998 lalu membangun usaha di sektor kertas, pertanian dan energi; Adiknya Hashim Djojohadikusumo adalah pengusaha; Presiden RI ke-8 sejak 20 Oktober 2024; Cek LHKPN resmi untuk data harta."],
+["Politik","Politik Indonesia","Erick Thohir","Dari Pemilik Inter Milan Sampai Ketua PSSI: Jalan Cuan Erick Thohir","Membangun Mahaka Media; Memimpin Inter Milan 2013-2018 dan ikut memiliki Oxford United; Menteri BUMN 2019-2024; Ketua Umum PSSI sejak 2023."],
+["Politik","Politik Indonesia","Luhut Binsar Pandjaitan","Dari Pasukan Elite Kopassus ke Bisnis Energi: Jalan Hidup Luhut Panjaitan","Jenderal purnawirawan TNI yang dulu bertugas di Kopassus; Mendirikan Toba Sejahtera Group (energi, tambang, dll); Menko Maritim 2016-2019 dan Menko Marves 2019-2024."],
+["Politik","Politik Indonesia","Joko Widodo","Tukang Mebel dari Solo yang Ekspor ke Eropa, Lalu Jadi Presiden. Ini Kisahnya!","Sarjana Kehutanan UGM dan pengusaha mebel di Solo; Wali Kota Solo 2005-2012; Gubernur DKI Jakarta 2012-2014; Presiden RI ke-7 2014-2024."],
+["Politik","Politik Indonesia","Gibran Rakabuming Raka","Sebelum Jadi Wapres, Gibran Dulu Jualan Martabak. Ini Cerita Markobar!","Markobar (Martabak Kota Barat) dirintis di Solo; Wali Kota Solo sejak 2021; Wakil Presiden RI 20 Oktober 2024 sampai mengajukan pengunduran diri ke MPR pada 12 November 2026 (cek berita terbaru)."],
+["Politik","Politik Indonesia","Kaesang Pangarep","Dari Jualan Pisang Goreng ke Ketua Partai: Perjalanan Bisnis Kaesang","Merintis Sang Pisang (usaha pisang goreng); Dikenal sebagai YouTuber dan pengusaha muda; Ketua Umum PSI sejak September 2023."],
+["Politik","Politik Indonesia","Rosan Roeslani","Rosan Roeslani: Dari Pendiri Recapital Sampai CEO Danantara","Mendirikan Recapital bersama Sandiaga Uno; Pernah memimpin Kadin dan menjadi Dubes RI untuk AS; Menteri Investasi dan Hilirisasi/Kepala BKPM; CEO Danantara sejak 2025."],
+["Politik","Politik Indonesia","Dahlan Iskan","Wartawan yang Jadi Raja Media, Dirut PLN, lalu Menteri: Kisah Dahlan Iskan","Membesarkan Jawa Pos dan Jawa Pos Group sejak 1982; Direktur Utama PLN 2009-2011; Menteri BUMN 2011-2014."],
+["Politik","Politik Indonesia","Gita Wirjawan","Eks Bankir Wall Street yang Jadi Menteri Perdagangan: Siapa Gita Wirjawan?","Berkarier di bank investasi global sebelum pulang ke Indonesia; Mendirikan Ancora Capital; Kepala BKPM 2009-2011 dan Menteri Perdagangan 2011-2014."],
+["Politik","Politik Indonesia","Basuki Tjahaja Purnama","Anak Pengusaha Tambang Belitung yang Kuliah S2 Keuangan: Ahok Sebelum Jadi Gubernur","Ayahnya pengusaha tambang timah di Belitung; S1 Teknik Geologi Trisakti dan S2 Manajemen Keuangan Prasetiya Mulya; Gubernur DKI Jakarta 2014-2017; Komisaris Utama Pertamina 2019-2024."],
+["Politik","Politik Indonesia","Bahlil Lahadalia","Dari Sopir Angkot ke Menteri ESDM dan Ketum Golkar: Perjalanan Bahlil","Lahir di Maluku dan besar di Papua Barat; Pernah menjadi sopir angkot dan pedagang sebelum jadi pengusaha; Ketua Umum HIPMI 2015-2019; Menteri ESDM dan Ketua Umum Golkar sejak Agustus 2024."],
+["Politik","Politik Tiongkok","Deng Xiaoping","Keputusan 1978 Ini Mengubah Tiongkok dari Miskin Jadi Raksasa Ekonomi","Reformasi dan Keterbukaan dimulai Desember 1978; Shenzhen jadi Zona Ekonomi Khusus 1980; Ekonomi tumbuh rata-rata sekitar 9-10% per tahun selama beberapa dekade."],
+["Politik","Politik Tiongkok","Zhu Rongji","Perdana Menteri Tiongkok yang Berani Bongkar BUMN dan Bawa China Masuk WTO","Perdana Menteri 1998-2003; Merombak BUMN dan sektor perbankan; Tiongkok bergabung dengan WTO pada Desember 2001."],
+["Politik","Politik Tiongkok","Xi Jinping","Dulu Tinggal di Rumah Gua Desa Miskin, Kini Pimpin Ekonomi Nomor 2 Dunia","Dikirim ke Desa Liangjiahe, Shaanxi, saat Revolusi Kebudayaan; Sekjen Partai 2012 dan Presiden 2013; Meluncurkan Belt and Road Initiative pada 2013."],
+["Politik","Politik Tiongkok","Jiang Zemin","Pudong Shanghai: Dari Sawah Jadi Pusat Keuangan, Ini Otak di Belakangnya","Pembangunan Pudong diumumkan 1990; Kawasan Lujiazui jadi pusat keuangan; Jiang Zemin mantan Wali Kota Shanghai dan Sekjen 1989-2002."],
+["Politik","Politik Asia & Timur Tengah","Lee Kuan Yew","Singapura Dulu Miskin dan Tanpa SDA. Gimana Lee Kuan Yew Mengubahnya?","Singapura merdeka 9 Agustus 1965; Lee Kuan Yew PM 1959-1990; Menarik perusahaan multinasional dan membangun Temasek serta CPF; Bukunya: From Third World to First."],
+["Politik","Politik Asia & Timur Tengah","Mahathir Mohamad","Mahathir dan Mimpi Malaysia: Proton, Menara Kembar, dan Kontrol Modal 1998","PM Malaysia 1981-2003 dan 2018-2020; Proton didirikan 1983; Menara Kembar Petronas jadi ikon 1990-an; Menerapkan kontrol modal saat krisis 1998."],
+["Politik","Politik Asia & Timur Tengah","Park Chung-hee","Korsel Dulu Miskin Banget. Ini Strategi Park Chung-hee Membangun Chaebol","Berkuasa 1961-1979; Rencana Lima Tahun dan dorongan ekspor; Mendorong chaebol seperti Samsung dan Hyundai; Dikenal sebagai Keajaiban Sungai Han, tapi juga kontroversial karena otoriter."],
+["Politik","Politik Asia & Timur Tengah","Thaksin Shinawatra","Dari Bisnis Telepon Genggam Jadi PM Thailand: Cerita Taipan Thaksin","Mendirikan Shin Corporation (telekomunikasi); PM Thailand 2001-2006; Keluarga menjual Shin Corp ke Temasek 2006 sekitar 73 miliar baht; Digulingkan kudeta 2006."],
+["Politik","Politik Asia & Timur Tengah","Manmohan Singh","India Hampir Bangkrut 1991. Menteri Keuangan Ini yang Menyelamatkannya","Krisis neraca pembayaran India 1991; Manmohan Singh Menkeu di bawah PM Narasimha Rao; Liberalisasi ekonomi dan pencabutan sistem izin ketat; PM India 2004-2014, wafat Desember 2024."],
+["Politik","Politik Asia & Timur Tengah","Sheikh Mohammed bin Rashid","Dari Gurun Pasir ke Kota Termahal: Siapa Otak di Balik Dubai?","Dubai diversifikasi dari minyak ke perdagangan, pelabuhan Jebel Ali, penerbangan dan pariwisata; Burj Khalifa dibuka 2010; Sheikh Mohammed Penguasa Dubai sejak 2006 dan PM UEA."],
+["Politik","Politik Asia & Timur Tengah","Nguyen Van Linh","Dulu Hancur Perang, Kini Jadi Pabrik Dunia: Rahasia Reformasi Doi Moi Vietnam","Doi Moi diluncurkan 1986; Nguyen Van Linh Sekjen Partai saat itu; Ekonomi pasar berorientasi sosialis dan pertumbuhan ekspor manufaktur."],
+["Politik","Politik Amerika & Eropa","Donald Trump","Bangkrut Berkali-kali tapi Jadi Presiden AS Dua Kali: Jejak Bisnis Trump","Beberapa perusahaan kasino Atlantic City mengajukan kebangkrutan sejak 1991; Membangun Trump Organization dan merek propertinya; The Apprentice mulai 2004; Presiden AS ke-45 dan ke-47."],
+["Politik","Politik Amerika & Eropa","Michael Bloomberg","Dipecat dari Salomon Brothers, Pesangonnya Jadi Perusahaan Triliunan","Dipecat dari Salomon Brothers 1981 dengan pesangon sekitar 10 juta dolar; Mendirikan perusahaan yang kini jadi Bloomberg LP; Wali Kota New York 2002-2013; Forbes 2026 memasukkannya di sekitar 109 miliar dolar."],
+["Politik","Politik Amerika & Eropa","Margaret Thatcher","Privatisasi Ala Iron Lady: Resep yang Bikin Rakyat Inggris Beli Saham","PM Inggris 1979-1990; Privatisasi British Telecom 1984 dan British Gas 1986; Kebijakan Right to Buy untuk rumah dinas; Kontroversial, misal pemogokan penambang."],
+["Politik","Politik Amerika & Eropa","Franklin D. Roosevelt","Depresi Besar 1929: Saat Presiden Ini Bikin New Deal dan FDIC","Terpilih 1932; New Deal dan pembentukan FDIC 1933; Social Security Act 1935."],
+["Politik","Politik Amerika & Eropa","Silvio Berlusconi","Dari Penyanyi Kapal Pesiar Jadi Raja Media dan PM Italia","Memulai karier dengan bisnis konstruksi lalu Fininvest/Mediaset; Membeli AC Milan 1986; PM Italia tiga periode; Wafat Juni 2023."],
+["Politik","Politik Amerika & Eropa","Javier Milei","Ekonom Nyentrik Pegang Gergaji Mesin Jadi Presiden Argentina: Apa Isi Ekonominya?","Presiden Argentina sejak Desember 2023; Inflasi 2023 sekitar 211%; Kampanye dengan simbol gergaji mesin untuk memangkas belanja."],
+["Politik","Politik Amerika & Eropa","Nayib Bukele","Negara yang Pernah Jadikan Bitcoin Mata Uang Resmi: Cerita El Salvador","Bitcoin jadi alat bayar sah September 2021; Presiden Nayib Bukele memimpin kebijakan itu; Kesepakatan dengan IMF 2025 membuat penerimaan Bitcoin bersifat sukarela."],
+["Politik","Politik Amerika & Eropa","Emmanuel Macron","Mantan Bankir Rothschild yang Jadi Presiden Prancis Termuda","Investment banker di Rothschild & Cie 2008-2012; Menteri Ekonomi Prancis 2014-2016; Presiden Prancis sejak 2017."],
+["Politik","Politik Amerika & Eropa","Rishi Sunak","Eks Analis Goldman dan Hedge Fund yang Jadi PM Inggris","Bekerja di Goldman Sachs dan hedge fund TCI serta Theleme; PM Inggris Oktober 2022 sampai Juli 2024."],
+["Politik","Politik Amerika & Eropa","Mark Carney","Mantan Bos Dua Bank Sentral Jadi PM Kanada","Gubernur Bank of Canada 2008-2013; Gubernur Bank of England 2013-2020; PM Kanada sejak Maret 2025."],
+["Politik","Ekonom & Bank Sentral Dunia","Paul Volcker","Ketua The Fed yang Berani Naikin Bunga Gila-gilaan Demi Lawan Inflasi","Ketua The Fed 1979-1987; Suku bunga acuan sempat mendekati 20% pada 1981; Inflasi AS turun setelah resesi dalam."],
+["Politik","Ekonom & Bank Sentral Dunia","Ben Bernanke","Profesor yang Mencetak Triliunan Dolar Saat Krisis 2008","Ketua The Fed 2006-2014; Meluncurkan quantitative easing; Peneliti Depresi Besar dan peraih Nobel Ekonomi 2022."],
+["Politik","Ekonom & Bank Sentral Dunia","Janet Yellen","Perempuan Pertama Pimpin The Fed dan Jadi Menkeu AS","Ketua The Fed 2014-2018; Menteri Keuangan AS 2021-2025; Keduanya jabatan perempuan pertama."],
+["Politik","Ekonom & Bank Sentral Dunia","Christine Lagarde","Pengacara yang Jadi Bos IMF dan Bank Sentral Eropa","Pernah memimpin firma hukum Baker McKenzie; Menkeu Prancis 2007-2011; Direktur Pelaksana IMF 2011-2019; Presiden ECB sejak 2019."],
+["Politik","Ekonom & Bank Sentral Dunia","Mario Draghi","Tiga Kata dari Bos ECB yang Menyelamatkan Euro","Pidato Juli 2012 dengan frasa whatever it takes; Krisis utang zona euro; PM Italia 2021-2022."],
+["Politik","Ekonom & Bank Sentral Dunia","Alan Greenspan","Dijuluki Maestro, Lalu Dituding Biang Krisis 2008","Ketua The Fed 1987-2006; Menyebut irrational exuberance pada 1996; Dikritik soal suku bunga rendah sebelum krisis perumahan."],
+["Politik","Ekonom & Bank Sentral Dunia","Raghuram Rajan","Ekonom yang Memperingatkan Krisis 2008 Sebelum Terjadi","Pidato di Jackson Hole 2005 soal risiko sistem keuangan; Gubernur Bank Sentral India (RBI) 2013-2016."],
+["Politik","Ekonom & Bank Sentral Dunia","Joseph Stiglitz","Peraih Nobel yang Kritik Resep IMF Saat Krisis Asia","Nobel Ekonomi 2001; Kepala Ekonom Bank Dunia 1997-2000; Mengkritik resep IMF saat krisis Asia."],
+["Politik","Ekonom & Bank Sentral Dunia","Thomas Piketty","Ekonom Prancis yang Bikin Buku Tebal Tentang Ketimpangan Jadi Best Seller","Capital in the Twenty-First Century terbit 2013 (Prancis) dan 2014 (Inggris); Menggunakan data pajak dan kekayaan lintas abad; Gagasan r lebih besar dari g."],
+["Politik","Ekonom & Bank Sentral Dunia","Muhammad Yunus","Bankir Orang Miskin Peraih Nobel: Awal Mula Kredit Mikro Grameen","Grameen Bank dimulai dari pinjaman kecil di desa Jobra, Bangladesh; Grameen Bank resmi 1983; Nobel Perdamaian 2006."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Sri Mulyani Indrawati","Dari Guru Besar UI ke Bank Dunia: Perjalanan Karier Sri Mulyani","Menkeu 2005-2010 dan 2016-2025; Direktur Pelaksana Bank Dunia 2010-2016; PhD Ekonomi dari University of Illinois; Digantikan oleh Purbaya pada September 2025."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Perry Warjiyo","Gubernur BI: Dari Ekonom Bank Sentral Jadi Penjaga Rupiah","Gubernur BI sejak 2018; Deputi Gubernur BI 2013-2018; PhD dari Iowa State University."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Agus Martowardojo","Dirut Bank Mandiri yang Jadi Menkeu dan Gubernur BI","Dirut Bank Mandiri 2005-2010; Menteri Keuangan 2010-2013; Gubernur Bank Indonesia 2013-2018."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Mar'ie Muhammad","Mr. Clean di Era Orde Baru: Kisah Dirjen Pajak yang Jadi Menkeu","Dirjen Pajak 1988-1993 dan reformasi perpajakan; Menteri Keuangan 1993-1998; Dijuluki Mr. Clean."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Sumitro Djojohadikusumo","Begawan Ekonomi Indonesia dan Ayah Prabowo: Siapa Sumitro?","Ekonom dan menteri di era Soekarno dan Soeharto; Mendirikan tradisi ekonomi di FEUI; Ayah dari Prabowo Subianto dan Hashim Djojohadikusumo."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Widjojo Nitisastro","Mafia Berkeley dan Arsitek Ekonomi Orde Baru: Siapa Widjojo Nitisastro?","Ketua Bappenas 1967-1983; Menko Ekuin 1973-1983; Kelompok ekonom lulusan Berkeley; Penyusun Repelita."],
+["Politik","Menkeu, BI & Arsitek Ekonomi RI","Chatib Basri","Menkeu yang Hadapi Taper Tantrum 2013: Kisah Chatib Basri","Kepala BKPM 2012-2013; Menteri Keuangan 2013-2014; Menghadapi tekanan rupiah saat taper tantrum 2013."],
+["Politik","Pemimpin Dunia & Kebijakan Ekonomi","Ronald Reagan","Pemotongan Pajak Reagan: Dari 70% ke 28%, Berhasil atau Gagal?","ERTA 1981 memangkas tarif pajak marjinal tertinggi dari 70% ke 50%; Tax Reform Act 1986 menurunkan menjadi 28%; Perdebatan efek terhadap defisit."],
+["Politik","Pemimpin Dunia & Kebijakan Ekonomi","Lula da Silva","Dari Buruh Pabrik ke Presiden Brasil: Bolsa Familia dan Ledakan Kelas Menengah","Presiden Brasil 2003-2010 dan sejak 2023; Program Bolsa Familia; Kehilangan jari saat bekerja di pabrik."],
+["Politik","Pemimpin Dunia & Kebijakan Ekonomi","Narendra Modi","Demonetisasi 2016: Uang Rp 500 dan 1000 Hilang dalam Semalam di India","8 November 2016; Uang kertas 500 dan 1000 rupee dicabut; Sekitar 86% nilai uang beredar terdampak."],
+["Politik","Pemimpin Dunia & Kebijakan Ekonomi","Bill Clinton","Surplus Anggaran AS 1998-2001: Bagaimana Itu Bisa Terjadi?","Surplus anggaran federal AS 1998-2001; Faktor ekonomi dan kebijakan; Perdebatan sebab sebenarnya."],
+["Politik","Pemimpin Dunia & Kebijakan Ekonomi","Scott Bessent","Dari Hedge Fund Soros ke Menteri Keuangan AS: Kisah Scott Bessent","Mantan CIO Soros Fund Management; Dilantik sebagai Menteri Keuangan AS Januari 2025; Mendirikan Key Square Capital."],
+["Artis","Artis Indonesia","Raffi Ahmad & Nagita Slavina","Dari Artis Cilik ke Raja Hiburan: Imperium Bisnis Raffi Ahmad dan Nagita","Mendirikan RANS Entertainment; Mengakuisisi klub sepak bola yang kemudian dikelola RANS; Raffi Ahmad ditunjuk sebagai Utusan Khusus Presiden bidang pembinaan generasi muda dan pekerja seni (verifikasi)."],
+["Artis","Artis Indonesia","Ruben Onsu","Dari Presenter ke Bos Ayam Geprek: Cerita Bisnis Ruben Onsu","Merintis Geprek Bensu sekitar 2017; Ekspansi lewat waralaba; Juga dikenal punya brand sambal dan kuliner lain (verifikasi)."],
+["Artis","Artis Indonesia","Agnez Mo","Penyanyi Indonesia yang Berani Tembus Pasar Amerika: Strategi Agnez Mo","Debut sejak kecil di industri musik Indonesia; Pindah membangun karier internasional di AS; Merilis album berbahasa Inggris dan single Coke Bottle (2016)."],
+["Artis","Artis Indonesia","Rich Brian","Dari Video Viral Rapper Remaja Jakarta ke Label Global 88rising","Lagu Dat $tick viral 2016; Bergabung dengan label 88rising; Album Amen (2018) debut nomor satu di iTunes hip-hop AS."],
+["Artis","Artis Indonesia","Anggun C. Sasmi","Penyanyi Indonesia yang Jadi Bintang di Prancis: Jalan Karier Anggun","Pindah ke Prancis pertengahan 1990-an; Album Snow on the Sahara (1997) sukses di Eropa; Menerima penghargaan kebudayaan dari Prancis."],
+["Artis","Artis Indonesia","Joko Anwar","Kenapa Film Horor Indonesia Bisa Raup Jutaan Penonton? Cerita Joko Anwar","Pengabdi Setan 2: Communion (2022) meraup sekitar 6 juta penonton; KKN di Desa Penari (2022) melewati 10 juta penonton; Perlu cek data penonton filmindonesia.or.id."],
+["Artis","Artis Indonesia","Didi Kempot","Dari Pengamen Jalanan ke Konser Amal Rp 7,6 Miliar: Kisah Didi Kempot","Dari pengamen jalanan Solo jadi legenda campursari; Konser amal dari rumah 11 April 2020 menggalang dana sekitar Rp 7,6 miliar; Wafat 5 Mei 2020."],
+["Artis","Hollywood & Dunia Film","Dwayne Johnson","Dibuang dari Tim Football, Dwayne Johnson Jadi Aktor Terkaya. Ini Strateginya","Dipecat dari tim CFL Calgary Stampeders 1995; Masuk WWE lalu Hollywood; Mendirikan Seven Bucks Productions dan merek Teremana; Masuk daftar aktor berpenghasilan tertinggi Forbes."],
+["Artis","Hollywood & Dunia Film","Tyler Perry","Pernah Tuna Wisma, Kini Pemilik Studio Film Terbesar di Atlanta","Memulai dari teater keliling dan sempat tidak punya tempat tinggal; Tyler Perry Studios di Atlanta dibuka 2019 di lahan sekitar 330 acre."],
+["Artis","Hollywood & Dunia Film","Arnold Schwarzenegger","Jadi Jutawan Dulu Lewat Properti, Baru Terkenal di Hollywood: Rahasia Arnold","Juara Mr. Olympia tujuh kali; Bisnis batu bata dan properti di 1970-an; Gubernur California 2003-2011."],
+["Artis","Hollywood & Dunia Film","Sylvester Stallone","Jual Anjing Rp 25 Dolar demi Bertahan, Lalu Tulis Rocky: Kisah Stallone","Menolak menjual naskah Rocky tanpa ikut berperan; Menjual anjingnya dan kemudian membelinya kembali seharga 15 ribu dolar; Rocky menang Film Terbaik Oscar 1977."],
+["Artis","Hollywood & Dunia Film","Jim Carrey","Tulis Cek Palsu 10 Juta Dolar ke Diri Sendiri, Lalu Jadi Kenyataan","Menulis cek 10 juta dolar untuk dirinya pada 1990; Mendapat bayaran sekitar 10 juta dolar untuk Dumb and Dumber (1994); Kisah ini dituturkan Carrey sendiri."],
+["Artis","Hollywood & Dunia Film","Will Smith","Dari Rapper yang Terlilit Utang Pajak ke Aktor Termahal Hollywood","Utang pajak IRS sekitar 2,8 juta dolar sekitar 1990; Fresh Prince of Bel-Air tayang 1990; Bintang film blockbuster 1990-an dan 2000-an."],
+["Artis","Hollywood & Dunia Film","George Lucas","Rela Gaji Sutradara Dipotong demi Hak Merchandise: Deal yang Bikin Lucas Kaya","Negosiasi 1973 untuk hak merchandise dan sekuel Star Wars; Lucasfilm dijual ke Disney 2012 seharga sekitar 4,05 miliar dolar."],
+["Artis","Hollywood & Dunia Film","Ryan Reynolds","Aktor yang Beli Klub Bola Wrexham dan Jual Merek Gin Rp Triliunan","Aviation American Gin dijual ke Diageo 2020 (sampai sekitar 610 juta dolar); Mint Mobile dijual ke T-Mobile 2023 (sampai sekitar 1,35 miliar dolar); Membeli Wrexham AFC bersama Rob McElhenney 2021."],
+["Artis","Hollywood & Dunia Film","Jackie Chan","Dari Pemeran Pengganti ke Ikon Dunia: Jalan Panjang Jackie Chan","Memulai sebagai stuntman; Bekerja sama dengan Golden Harvest; Mendirikan Jackie Chan Charitable Foundation."],
+["Artis","Hollywood & Dunia Film","Robert De Niro","Aktor yang Jadi Pemilik Jaringan Restoran Mewah: Cerita Nobu","Nobu pertama dibuka di Tribeca New York 1994; Co-founder bersama chef Nobu Matsuhisa; Jaringan Nobu kini ada di banyak kota dunia."],
+["Artis","Hollywood & Dunia Film","James Cameron","Titanic Biaya 200 Juta Dolar Hampir Bikin Studio Panik, Hasilnya?","Titanic (1997) berbiaya sekitar 200 juta dolar; Pendapatan global sekitar 2,2 miliar dolar; Avatar (2009) meraup sekitar 2,9 miliar dolar."],
+["Artis","Hollywood & Dunia Film","Kevin Feige & Marvel Studios","Marvel Pernah Gadaikan Karakternya untuk Bikin Film Sendiri. Hasilnya Gila!","2005: Marvel mendapat pembiayaan sekitar 525 juta dolar dari Merrill Lynch dengan jaminan hak 10 karakter; Iron Man (2008) jadi film pertama; Marvel dibeli Disney 2009 sekitar 4 miliar dolar."],
+["Artis","K-Pop & Industri Hallyu","Lee Soo-man","Pendiri SM Entertainment dan Mesin Pencetak Idol K-Pop","Mendirikan SM Entertainment 1995; Mempopulerkan konsep cultural technology; H.O.T. debut 1996."],
+["Artis","K-Pop & Industri Hallyu","Bang Si-hyuk","Producer yang Bikin BTS dan Perusahaan HYBE Jadi Raksasa","Mendirikan Big Hit Entertainment 2005; BTS debut 2013; IPO Big Hit/HYBE Oktober 2020 di bursa Korea."],
+["Artis","K-Pop & Industri Hallyu","J.Y. Park","Penyanyi yang Jadi Bos JYP: Dari Panggung ke Pabrik Bintang","Mendirikan JYP Entertainment; Mencetak TWICE dan Stray Kids; Dikenal sebagai penyanyi dan produser."],
+["Artis","K-Pop & Industri Hallyu","BTS","Efek Ekonomi Satu Boyband untuk Satu Negara: Hitungan BTS","Laporan Hyundai Research Institute 2018 memperkirakan kontribusi BTS sekitar 4,65 triliun won per tahun; Perlu cek ulang angka terbaru."],
+["Artis","K-Pop & Industri Hallyu","PSY","Satu Lagu, Satu Tarian, Satu Miliar Views: Rahasia Gangnam Style","Gangnam Style rilis Juli 2012; Jadi video YouTube pertama yang tembus 1 miliar views (Desember 2012)."],
+["Artis","K-Pop & Industri Hallyu","Hwang Dong-hyuk","Sutradara yang Pernah Jual Laptop karena Kesulitan Uang Kini Bikin Squid Game","Squid Game (2021) berbiaya sekitar 21,4 juta dolar untuk 9 episode (laporan Bloomberg); Nilai dampak untuk Netflix dilaporkan sekitar 891 juta dolar; Kesulitan keuangan dikisahkan sang sutradara dalam wawancara (verifikasi)."],
+["Artis","K-Pop & Industri Hallyu","G-Dragon","Dari Idol ke Bisnis Fashion: Strategi Cuan G-Dragon","Anggota BIGBANG di bawah YG Entertainment; Merintis merek fashion PEACEMINUSONE 2016; Kolaborasi Nike Air Force 1 Para-Noise 2019."],
+["Artis","Musisi Dunia","Jay-Z","Dari Brooklyn ke Rapper Miliarder Pertama: Jalan Bisnis Jay-Z","Tumbuh di Marcy Houses Brooklyn; Roc-A-Fella dan Rocawear (dijual ke Iconix 2007 sekitar 204 juta dolar); Tidal dijual ke Square sekitar 297 juta dolar (2021); Forbes menyebutnya miliarder 2019."],
+["Artis","Musisi Dunia","Taylor Swift","Rekam Ulang Album Sendiri demi Kuasai Master: Strategi Taylor Swift","Sengketa master dengan Scooter Braun 2019; Merilis Taylor's Version rekaman ulang; Eras Tour menembus sekitar 2 miliar dolar; Membeli kembali master pada Mei 2025."],
+["Artis","Musisi Dunia","Rihanna","Dari Penyanyi ke Pemilik Fenty Beauty: Cara Rihanna Jadi Miliarder","Fenty Beauty 2017 dengan 40 shade foundation; Savage X Fenty; Forbes menyebutnya miliarder 2021."],
+["Artis","Musisi Dunia","Dr. Dre","Jual Headphone ke Apple Rp 3 Miliar Dolar: Kisah Dr. Dre dan Beats","Beats Electronics dibeli Apple sekitar 3 miliar dolar (2014); Bersama Jimmy Iovine; Berawal dari karier produser hip-hop."],
+["Artis","Musisi Dunia","Beyonce","Satu Tur Lebih dari Rp 9 Triliun: Mesin Uang Beyonce","Renaissance World Tour 2023 meraup sekitar 579 juta dolar (laporan Billboard); Ivy Park dan merek lain; Perlu cek data resmi tur."],
+["Artis","Musisi Dunia","Elvis Presley","Raja Rock and Roll yang Dikuasai Manajernya: Sisi Gelap Bisnis Elvis","Colonel Tom Parker manajer Elvis dengan porsi besar dari pendapatan; RCA membeli hak rekaman Elvis sebelum 1973 sekitar 5,4 juta dolar (laporan); Perlu verifikasi angka."],
+["Artis","Musisi Dunia","Michael Jackson","Beli Katalog Lagu The Beatles: Langkah Bisnis Paling Cerdas Michael Jackson","1985: membeli ATV Music sekitar 47,5 juta dolar; Kemudian digabung menjadi Sony/ATV 1995; Katalog bernilai ratusan juta dolar."],
+["Artis","Musisi Dunia","Bob Dylan & Bruce Springsteen","Kenapa Musisi Legendaris Rela Jual Hak Cipta Lagu Ratusan Juta Dolar?","Bob Dylan menjual katalog penerbitan ke Universal 2020; Bruce Springsteen menjual katalog ke Sony sekitar 500 juta dolar (2021); Tren jual katalog musik 2020-an."],
+["Artis","Musisi Dunia","Ed Sheeran","Dari Tidur di Sofa Teman ke Tur 776 Juta Dolar: Kisah Ed Sheeran","Pernah tidur di sofa teman saat mengejar karier; Divide Tour (2017-2019) meraup sekitar 776 juta dolar."],
+["Artis","Musisi Dunia","Dolly Parton","Tolak Tawaran Elvis demi Pertahankan Hak Lagu: Kecerdasan Bisnis Dolly Parton","Menolak permintaan Elvis memiliki separuh hak I Will Always Love You; Pemilik sebagian Dollywood; Menyumbang 1 juta dolar ke Vanderbilt untuk riset COVID-19 (2020)."],
+["Artis","Selebriti Jadi Pebisnis","Kylie Jenner","Dari Reality Show ke Bisnis 1,2 Miliar Dolar: Kisah Kylie Cosmetics","Kylie Cosmetics 2015; 2019: Coty membeli 51% dengan valuasi sekitar 1,2 miliar dolar; Forbes menarik label self-made miliarder pada 2020 (verifikasi)."],
+["Artis","Selebriti Jadi Pebisnis","Kim Kardashian","SKIMS: Merek Pakaian Dalam yang Jadi Bisnis Miliaran Dolar","SKIMS diluncurkan 2019; Valuasi sekitar 4 miliar dolar (2023) dan sekitar 5 miliar dolar (2025) menurut laporan; Co-founder Jens Grede."],
+["Artis","Selebriti Jadi Pebisnis","George Clooney","Jual Merek Tequila ke Diageo Hampir 1 Miliar Dolar: Gaji Aktor Kalah!","Casamigos didirikan bersama Rande Gerber dan Mike Meldman; Dijual ke Diageo 2017 hingga sekitar 1 miliar dolar."],
+["Artis","Selebriti Jadi Pebisnis","Ashton Kutcher","Aktor yang Investasi Awal di Uber dan Airbnb: Strategi Ashton Kutcher","A-Grade Investments kemudian Sound Ventures; Investor awal di beberapa startup besar."],
+["Artis","Selebriti Jadi Pebisnis","Snoop Dogg","Rapper yang Beli Death Row Records: Jalan Bisnis Snoop Dogg","Mengakuisisi merek Death Row 2022; Casa Verde Capital dan bisnis lain; Memulai dari rap West Coast."],
+["Artis","Selebriti Jadi Pebisnis","Pharrell Williams","Dari Producer ke Direktur Kreatif Louis Vuitton: Bisnis Pharrell","Billionaire Boys Club dan Ice Cream; Diangkat sebagai creative director pakaian pria Louis Vuitton 2023."],
+["Artis","Selebriti Jadi Pebisnis","Paul Newman","Aktor yang Donasikan 100 Persen Laba Saus Salad-nya","Newman's Own didirikan 1982; Seluruh laba setelah pajak disumbangkan; Total donasi ratusan juta dolar."],
+["Artis","Bintang dengan Cerita Uang Unik","Martha Stewart","Dipenjara Lima Bulan, Martha Stewart Kembali Jadi Raja Gaya Hidup","Martha Stewart Living Omnimedia IPO 1999; Dihukum 2004 dan menjalani lima bulan penjara; Bangkit lewat bisnis dan televisi."],
+["Artis","Bintang dengan Cerita Uang Unik","Keanu Reeves","Kabarnya Menyumbang Besar dari Bayaran Matrix: Kisah Kedermawanan Keanu Reeves","Banyak dikisahkan menyumbang kepada tim pemeran pengganti; Perlu verifikasi klaim; Mendirikan penerbit buku komik."],
+["Pebisnis","Konglomerat Indonesia","Chairul Tanjung","Jualan Stensilan Kuliah, Kini Pemilik Trans Corp: Rahasia CT","Kuliah kedokteran gigi UI sambil berbisnis fotokopi dan stensilan; Membangun Para Group (Bank Mega, Trans TV, Transmart); Menko Perekonomian 2014-2015."],
+["Pebisnis","Konglomerat Indonesia","Prajogo Pangestu","Dari Sopir Angkot ke Orang Terkaya RI: Kisah Prajogo Pangestu","Lahir di Kalimantan Barat dan memulai dari pekerjaan sederhana; Membesarkan Barito Pacific, Chandra Asri dan Star Energy; Pernah menempati peringkat orang terkaya RI versi Forbes (Desember 2025)."],
+["Pebisnis","Konglomerat Indonesia","Low Tuck Kwong","Lahir di Singapura, Jadi Raja Batu Bara Indonesia: Kisah Low Tuck Kwong","Lahir di Singapura 1948; Memulai dari kontraktor dan membangun Bayan Resources; Masuk jajaran orang terkaya RI."],
+["Pebisnis","Konglomerat Indonesia","Budi & Michael Hartono","Dari Pabrik Kretek Kecil di Kudus ke Pemilik BCA: Kisah Djarum","Djarum didirikan 1951 di Kudus; Budi dan Michael Hartono meneruskan setelah ayah mereka wafat; Mengendalikan BCA melalui Farindo Investments sejak 2002."],
+["Pebisnis","Konglomerat Indonesia","Sukanto Tanoto","Dari Warung Kecil di Medan ke Raja Kertas dan Sawit: Sukanto Tanoto","Lahir di Medan 1949; Mendirikan Royal Golden Eagle (RGE); Bisnis kertas dan pulp (APRIL), sawit (Asian Agri)."],
+["Pebisnis","Konglomerat Indonesia","Eka Tjipta Widjaja","Penjual Biskuit Keliling Pendiri Sinar Mas: Kisah Eka Tjipta Widjaja","Lahir 1923 di Tiongkok dan datang ke Indonesia sejak kecil; Memulai dagang di Makassar; Mendirikan Sinar Mas Group; Wafat 2019."],
+["Pebisnis","Konglomerat Indonesia","Liem Sioe Liong","Dari Pedagang Cengkih ke Raja Konglomerat Era Orde Baru: Salim Group","Sudono Salim (1916-2012); Membangun Salim Group termasuk Indofood; Krisis 1998 membuat sejumlah aset diserahkan ke BPPN."],
+["Pebisnis","Konglomerat Indonesia","Mochtar Riady","Bankir Legendaris di Balik Lippo Group: Kisah Mochtar Riady","Pernah memimpin BCA di era 1970-an sampai 1990; Mendirikan dan membesarkan Lippo Group; Ayah dari James Riady."],
+["Pebisnis","Konglomerat Indonesia","Tahir","Dermawan Miliarder Pendiri Mayapada: Kisah Dato Sri Tahir","Mendirikan Mayapada Group (bank, rumah sakit, properti); Tahir Foundation aktif di kesehatan dan pendidikan; Menantu Mochtar Riady."],
+["Pebisnis","Konglomerat Indonesia","Hary Tanoesoedibjo","Dari Trader Muda ke Raja Media: Cerita MNC Group dan Hary Tanoe","Lahir di Surabaya 1965 dan kuliah di Kanada; Membangun MNC Group (RCTI, MNCTV, Global TV); Pernah menjadi pengusaha sekaligus ketua umum partai."],
+["Pebisnis","Konglomerat Indonesia","Eddy Kusnadi Sariaatmadja","Emtek dan Indosiar: Cerita di Balik Grup Media dan Teknologi Eddy Kusnadi","Memimpin Emtek Group (SCTV, Indosiar, Vidio); Kembali masuk daftar miliarder RI setelah saham Emtek naik (laporan 2026); Perlu cek angka terbaru."],
+["Pebisnis","Konglomerat Indonesia","Garibaldi Thohir","Dari Adaro ke Panggung Dunia: Kisah Boy Thohir si Raja Batu Bara","Memimpin Adaro Energy sejak didirikan 2004; Kakak dari Erick Thohir; Aktif di berbagai bisnis energi dan bidang lain."],
+["Pebisnis","Konglomerat Indonesia","Theodore Rachmat","Dari Astra ke DCI Indonesia: Theodore Rachmat dan Saham yang Meroket","Pernah memimpin Astra International; Ikut mendirikan Adaro Energy; Pendiri DCI Indonesia (pusat data), masuk jajaran orang terkaya RI."],
+["Pebisnis","Konglomerat Indonesia","Edwin Soeryadjaya","Bank Summa Ambruk, Astra Dijual: Kisah Keluarga Soeryadjaya Bangkit Lagi","William Soeryadjaya mendirikan Astra (1957); Kasus Bank Summa 1992 memaksa penjualan saham Astra; Edwin Soeryadjaya kemudian mendirikan Adaro dan Saratoga."],
+["Pebisnis","Konglomerat Indonesia","Ciputra","Maestro Properti Indonesia: Dari Mahasiswa Arsitek ke Pembangun Kota","Lahir 1931 dan membangun Grup Ciputra; Terlibat pengembangan Ancol; Wafat 2019."],
+["Pebisnis","Taipan Asia","Li Ka-shing","Putus Sekolah di Usia 15, Li Ka-shing Jadi Taipan Hong Kong: Ini Kisahnya","Berhenti sekolah karena ayahnya wafat; Memulai pabrik plastik bunga 1950; Membangun Cheung Kong dan CK Hutchison."],
+["Pebisnis","Taipan Asia","Robert Kuok","Raja Gula Asia Pendiri Shangri-La: Kisah Robert Kuok","Dikenal sebagai Raja Gula Asia pada 1970-an; Mendirikan jaringan hotel Shangri-La (1971); Asal Malaysia."],
+["Pebisnis","Taipan Asia","Masayoshi Son","Taruhan 20 Juta Dolar ke Alibaba yang Jadi Puluhan Miliar Dolar","Menanam investasi sekitar 20 juta dolar di Alibaba 2000; Nilai saham melonjak saat IPO 2014; SoftBank Vision Fund 2017 dan kerugian WeWork."],
+["Pebisnis","Taipan Asia","Dhirubhai Ambani","Dulu Penjaga Pompa Bensin di Yaman, Kini Pendiri Reliance: Kisah Dhirubhai Ambani","Bekerja di Aden, Yaman, sebelum pulang ke India; Mendirikan Reliance; Mukesh Ambani memperluas ke Jio (2016)."],
+["Pebisnis","Taipan Asia","Ratan Tata","Beli Jaguar Land Rover dan Tata Nano: Pelajaran dari Ratan Tata","Memimpin Tata Group; Membeli Jaguar Land Rover 2008; Meluncurkan Tata Nano; Wafat Oktober 2024."],
+["Pebisnis","Taipan Asia","Azim Premji","Dari Minyak Goreng ke Raksasa IT: Kisah Azim Premji dan Wipro","Wipro berawal dari bisnis minyak sayur; Berkembang menjadi perusahaan IT global; Menyumbang dana filantropi besar."],
+["Pebisnis","Taipan Asia","Pham Nhat Vuong","Dari Mie Instan di Ukraina ke VinFast: Kisah Orang Terkaya Vietnam","Mendirikan bisnis mie instan (Mivina) di Ukraina; Menjual Mivina ke Nestle 2010; Mendirikan VinGroup dan VinFast 2017."],
+["Pebisnis","Taipan Asia","Wang Jianlin","Dari Tentara ke Raja Properti: Kisah Wang Jianlin dan Wanda","Berdinas di tentara selama belasan tahun; Dalian Wanda 1988; Membeli AMC Theatres 2012 sekitar 2,6 miliar dolar."],
+["Pebisnis","Taipan Asia","Zong Qinghou","Mulai Bisnis di Usia 42, Zong Qinghou Jadi Orang Terkaya Tiongkok","Pendiri Wahaha; Pernah bekerja di kebun teh dan pabrik; Memulai bisnis minuman susu untuk sekolah; Wafat 2024."],
+["Pebisnis","Taipan Asia","Tadashi Yanai","Anak Toko Pakaian Pria Jadi Orang Terkaya Jepang: Kisah Pendiri Uniqlo","Uniqlo gerai pertama di Hiroshima 1984; Fast Retailing; Mengubah baju basic jadi bisnis global."],
+["Pebisnis","Taipan Asia","Chung Ju-yung","Tunjukkan Uang 500 Won ke Investor: Cara Pendiri Hyundai Dapat Dana Kapal","Lahir dari keluarga petani miskin; Hyundai berdiri 1947; Menggunakan uang 500 won bergambar kapal kura-kura untuk meyakinkan investor galangan kapal."],
+["Pebisnis","Taipan Asia","Lim Goh Tong","Pegunungan Genting: Kisah Pendiri Genting Highlands","Memulai sebagai kontraktor; Mendirikan Genting Highlands 1965 di Malaysia; Membangun resor di pegunungan."],
+["Pebisnis","Miliarder Dunia","Bernard Arnault","Dari Real Estat ke Raja Barang Mewah: Rahasia Bernard Arnault dan LVMH","Mengakuisisi Boussac (Christian Dior) 1984; LVMH dibentuk 1987; Forbes 2026: sekitar 171 miliar dolar."],
+["Pebisnis","Miliarder Dunia","Amancio Ortega","Mantan Pegawai Toko Kemeja Jadi Pemilik Zara: Kisah Amancio Ortega","Memulai sebagai pengantar barang di toko kemeja; Zara pertama dibuka 1975 di A Coruna; Inditex IPO 2001."],
+["Pebisnis","Miliarder Dunia","Carlos Slim","Raja Telekomunikasi Meksiko: Cara Carlos Slim Menggandakan Kekayaan","Insinyur dan investor; Membeli Telmex saat privatisasi 1990; Membangun America Movil."],
+["Pebisnis","Miliarder Dunia","Larry Ellison","Anak Angkat Putus Kuliah yang Jadi Bos Oracle","Oracle didirikan 1977; Putus kuliah dua kali; Forbes 2026: sekitar 190 miliar dolar."],
+["Pebisnis","Miliarder Dunia","Michael Dell","Dari Kamar Asrama ke Dell Technologies: Kisah Michael Dell","Mulai merakit komputer di asrama UT Austin 1984; Mendirikan PC's Limited lalu Dell; Pernah membawa Dell go private."],
+["Pebisnis","Miliarder Dunia","Steve Ballmer","Karyawan Ke-30 Microsoft yang Jadi Pemilik LA Clippers","Bergabung dengan Microsoft 1980; CEO 2000-2014; Membeli LA Clippers 2014 sekitar 2 miliar dolar."],
+["Pebisnis","Miliarder Dunia","Rupert Murdoch","Mewarisi Koran Kecil di Adelaide Jadi Kerajaan Media Dunia","Mewarisi The News (Adelaide) 1952; Membangun News Corp dan Fox; Turun dari posisi ketua perusahaan pada 2023."],
+["Pebisnis","Miliarder Dunia","Thomas Peterffy","Pengungsi Hongaria yang Bawa Komputer ke Lantai Bursa","Kabur dari Hongaria dan imigrasi ke AS; Interactive Brokers 1993; Membawa komputer genggam untuk menghitung harga opsi di bursa."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Aliko Dangote","Orang Terkaya Afrika: Dari Jualan Semen ke Kilang Minyak Raksasa","Memulai dari perdagangan komoditas di Nigeria; Membangun Dangote Cement; Kilang minyak Dangote mulai beroperasi 2023-2024."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Alwaleed bin Talal","Pangeran Investor: Taruhan Alwaleed di Citibank dan Twitter","Kingdom Holding; Investasi di Citicorp awal 1990-an; Investor awal Twitter; Ditahan di Ritz-Carlton Riyadh 2017."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Mohamed Alabbar","Pria di Balik Burj Khalifa: Kisah Pendiri Emaar","Mendirikan Emaar Properties; Emaar membangun Burj Khalifa dan Dubai Mall; Aktif di bisnis e-commerce Noon."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Patrice Motsepe","Dari Pengacara ke Raja Tambang Emas Afrika Selatan","Mendirikan African Rainbow Minerals; Pengusaha kulit hitam pertama dalam daftar miliarder Afrika Selatan; Presiden CAF sejak 2021."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Strive Masiyiwa","Dari Pengungsi Bisnis ke Pendiri Econet Wireless Afrika","Mendirikan Econet di Zimbabwe; Berjuang melawan monopoli telekomunikasi; Tokoh filantropi dan pendidikan."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Mo Ibrahim","Pendiri Celtel yang Bikin Hadiah Kepemimpinan untuk Afrika","Mendirikan Celtel (operator seluler Afrika); Menjual Celtel 2005 sekitar 3,4 miliar dolar; Mendirikan Mo Ibrahim Foundation."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Nassef Sawiris","Pengusaha Mesir di Balik Saham Adidas: Kisah Nassef Sawiris","Mengelola Orascom Construction dan OCI; Menjadi pemegang saham besar Adidas; Berasal dari keluarga bisnis Mesir."],
+["Pebisnis","Taipan Timur Tengah & Afrika","Lakshmi Mittal","Pembeli Arcelor Seharga Rp Triliunan: Kisah Raja Baja Lakshmi Mittal","Mendirikan Mittal Steel; 2006: mengakuisisi Arcelor sekitar 33 miliar dolar; ArcelorMittal jadi produsen baja terbesar dunia."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Bob Sadino","Dari Sopir Taksi dan Kuli Bangunan ke Raja Telur: Kisah Bob Sadino","Pernah bekerja sebagai sopir taksi dan kuli bangunan; Mendirikan Kemchicks dan Kem Farms; Dikenal dengan gaya celana pendek."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Hendy Setiono","Usia 19 Tahun Bikin Kebab Turki Baba Rafi: Kisah Hendy Setiono","Mendirikan Kebab Turki Baba Rafi 2003 di Surabaya; Memulai dari gerai kecil; Berkembang melalui waralaba."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Soegiharto Sosrodjojo","Kenapa Teh Dikemas dalam Botol? Kisah Sosro dan Teh Botol","Sosro berawal dari Slawi tahun 1940; Teh Botol Sosro diluncurkan 1969; Pelopor teh siap minum dalam botol."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Soedomo Mergonoto","Sachet Kecil dari Surabaya: Cerita Kapal Api yang Mengusai Dapur Indonesia","Kapal Api berdiri 1927 di Surabaya; Berkembang jadi grup kopi besar; Dikelola generasi berikutnya."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Surya Wonowidjojo","Dari Kediri ke Daftar Orang Terkaya: Sejarah Gudang Garam","Gudang Garam didirikan 1958 di Kediri; Pendirinya Surya Wonowidjojo (Tjoa Ing Hwie); Salah satu perusahaan rokok kretek terbesar."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Edward Tirtanata","Kopi Kenangan Jadi Unicorn: Cara Edward Tirtanata Menjual Kopi Rp 20 Ribuan","Kopi Kenangan didirikan 2017; Pendanaan seri C sekitar 96 juta dolar; Dinobatkan sebagai unicorn pada 2022."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Djajadi Djaja","Indomie: Dari Pabrik Kecil Jadi Merek yang Dikenal Seluruh Dunia","Indomie diluncurkan 1970; Dalam perjalanannya masuk ke ekosistem Indofood; Salah satu merek mi instan paling terkenal di dunia."],
+["Pebisnis","Brand Lokal & UMKM Indonesia","Johnny Andrean","Dari Penata Rambut ke Raja Donat: Kisah Johnny Andrean dan J.CO","Penata rambut terkenal; J.CO Donuts & Coffee dibuka 2005; Johnny Andrean Group."],
+["Pebisnis","Kuliner & Retail Global","Ray Kroc","Penjual Mesin Milkshake Usia 52 yang Beli McDonald's: Kisah Ray Kroc","Menjual mesin milkshake; Membeli hak McDonald's dari McDonald bersaudara 1961 seharga sekitar 2,7 juta dolar; Model bisnis properti dan waralaba."],
+["Pebisnis","Kuliner & Retail Global","Howard Schultz","Dari Rumah Susun Brooklyn ke Bos Starbucks: Kisah Howard Schultz","Tumbuh di perumahan rakyat Brooklyn; Bergabung dengan Starbucks 1982; Membeli Starbucks 1987."],
+["Pebisnis","Kuliner & Retail Global","S. Truett Cathy","Chick-fil-A Tutup Tiap Minggu Tapi Tetap Raja Ayam: Kisah Truett Cathy","Mendirikan restoran pertama (Dwarf Grill) 1946; Chick-fil-A didirikan 1967; Konsisten tutup pada hari Minggu."],
+["Pebisnis","Kuliner & Retail Global","Fred DeLuca","Pinjam 1.000 Dolar untuk Kuliah, Jadi Pendiri Subway","Subway dimulai 1965 dengan pinjaman 1.000 dolar; Peter Buck, teman keluarga, investor awal; Jadi salah satu jaringan restoran terbesar dunia."],
+["Pebisnis","Kuliner & Retail Global","Karl & Theo Albrecht","Dari Toko Kelontong Ibu ke Aldi: Kisah Kakak Beradik Albrecht","Mengambil alih toko ibu mereka di Essen 1946; Aldi (Albrecht Diskont) terbentuk 1961 menjadi Aldi Nord dan Aldi Sud."],
+["Pebisnis","Kuliner & Retail Global","Yang Bing-yi","Dari Toko Minyak Goreng ke Restoran Michelin: Kisah Din Tai Fung","Berdiri 1958 sebagai toko minyak goreng di Taipei; Beralih ke dumpling 1972; Meraih bintang Michelin di Hong Kong."],
+["Pebisnis","Kuliner & Retail Global","Tony Tan Caktiong","Dari Kedai Es Krim ke Jollibee: Kisah Raja Burger Filipina","Membuka kedai es krim 1975 di Quezon City; Gerai Jollibee pertama 1978; Mengakuisisi merek global seperti Smashburger."],
+["Pebisnis","Kuliner & Retail Global","Zhang Yong","Mantan Tukang Las yang Bikin Haidilao: Rahasia Layanan Hotpot Terbaik","Dulu bekerja sebagai tukang las di pabrik traktor; Membuka restoran hotpot kecil 1994 di Sichuan; Dikenal dengan layanan pelanggan ekstrem."],
+["Pebisnis","Kuliner & Retail Global","Tom Monaghan","Beli Toko Pizza dengan Uang Muka 500 Dolar: Kisah Pendiri Domino's","Membeli DomiNick's bersama saudaranya 1960; Berganti nama menjadi Domino's 1965; Menjual ke Bain Capital 1998."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Anthoni Salim","Jatuh di 1998, Bangkit Lewat Indofood: Kisah Anthoni Salim","Putra Liem Sioe Liong; Memimpin Salim Group dan Indofood; First Pacific."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Sudhamek AWS","Garudafood: Dari Kacang Garuda ke Perusahaan Tercatat di Bursa","Sudhamek memimpin Garudafood; IPO Garudafood 2018; Produk kacang dan snack."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Rachmat Gobel","Dari Pabrik Elektronik Panasonic Gobel ke Kursi Menteri Perdagangan","Memimpin Panasonic Gobel Indonesia; Menteri Perdagangan 2014; Berasal dari keluarga Gobel."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Hashim Djojohadikusumo","Adik Prabowo yang Jadi Pengusaha Energi dan Kertas: Kisah Hashim","Pendiri Arsari Group; Bisnis energi dan lainnya; Putra Sumitro."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Arifin Panigoro","Pendiri Medco Energi dan Jejak Bisnis Minyak Indonesia","Medco didirikan 1980; Berkembang sebagai perusahaan energi; Berasal dari Bandung."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Djoko Susanto","Alfamart Dibangun dari Warung Kecil: Kisah Djoko Susanto","Pendiri Alfamart (PT Sumber Alfaria Trijaya); Alfamart pertama 1999; Berkembang ke ribuan gerai."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Peter Sondakh","Dari Hotel ke Media: Kerajaan Bisnis Rajawali Corp","Rajawali Corp didirikan 1984; Mencakup properti, media, hingga tambang; Pernah masuk jajaran orang terkaya RI."],
+["Pebisnis","Tokoh Bisnis Indonesia Lainnya","Zhang Hongchao","Mixue: Es Krim Murah yang Taklukkan Jalanan Dunia","Mixue berdiri 1997 di Zhengzhou; Gerai di berbagai negara termasuk Indonesia; IPO Hong Kong Maret 2025."],
+["Pebisnis","Kuliner & Waralaba Lokal Lainnya","Mixue di Indonesia","Es Krim Rp 8 Ribu Mixue Kuasai Mal dan Pinggir Jalan: Strategi Harga Murah","Gerai Mixue tersebar masif di Indonesia; Strategi harga murah dan pasokan sendiri; Cek data jumlah gerai terbaru."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Steve Jobs","Dipecat dari Apple Buatannya Sendiri, Jobs Kembali dan Selamatkan dari Bangkrut","Apple didirikan 1976; Dipecat 1985, mendirikan NeXT dan membeli Pixar (dijual ke Disney 2006 sekitar 7,4 miliar dolar); Kembali 1997 dan Microsoft menanam 150 juta dolar."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Steve Wozniak","Jual Kalkulator Demi Modal Bikin Komputer Apple I","Jobs menjual van VW dan Wozniak menjual kalkulator HP untuk modal 1976; Apple I dirakit di garasi; Apple IPO 1980."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Bill Gates","Putus Kuliah Harvard, Gates Jual DOS ke IBM: Deal yang Mengubah Dunia","Microsoft 1975 bersama Paul Allen; Membeli dan melisensikan DOS ke IBM 1980-1981 sambil mempertahankan hak lisensi; Forbes 2026: sekitar 108 miliar dolar."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Elon Musk","Hampir Bangkrut 2008: Detik-Detik Tesla dan SpaceX Nyaris Tutup","Peluncuran ke-4 Falcon 1 sukses 2008 setelah tiga kegagalan; Kontrak NASA 1,6 miliar dolar Desember 2008; PayPal dijual ke eBay 2002 sekitar 1,5 miliar dolar; Forbes 2026: sekitar 839 miliar dolar."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Jeff Bezos","Tinggalkan Wall Street, Bezos Jual Buku dari Garasi: Lahirnya Amazon","Keluar dari D.E. Shaw 1994; Amazon IPO Mei 1997; AWS 2006; Forbes 2026: sekitar 224 miliar dolar."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Mark Zuckerberg","Dari Kamar Asrama Harvard ke Meta: Kisah Zuckerberg dan Facebook","Facebook Februari 2004; IPO Mei 2012; Membeli Instagram sekitar 1 miliar dolar (2012) dan WhatsApp sekitar 19 miliar dolar (2014)."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Larry Page & Sergey Brin","Google Pernah Ditawar Cuma 1 Juta Dolar dan Ditolak: Kisah Pendiri Google","1999: pendiri menawarkan Google ke Excite sekitar 1 juta dolar dan ditolak (laporan); Forbes 2026 menempatkan Page dan Brin di peringkat dua dan tiga dunia."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Jensen Huang","Pelayan Restoran Denny's Jadi Bos Nvidia: Kisah Jensen Huang","Pernah bekerja di Denny's; Nvidia didirikan 1993 bersama Chris Malachowsky dan Curtis Priem; CUDA 2006 dan ledakan AI; Forbes November 2026: sekitar 162 miliar dolar."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Sam Altman","Putus Kuliah Stanford, Memimpin OpenAI: Dari Loopt ke ChatGPT","Loopt 2005 (dijual ke Green Dot 2012); Presiden Y Combinator 2014-2019; OpenAI didirikan 2015 dan ChatGPT diluncurkan November 2022."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Reed Hastings","Ditolak Blockbuster 50 Juta Dolar: Kisah Netflix yang Akhirnya Menang","Netflix didirikan 1997; 2000: ditawarkan ke Blockbuster sekitar 50 juta dolar dan ditolak (laporan); Streaming dimulai 2007; Blockbuster bangkrut 2010."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Daniel Ek","Dari Swedia untuk Dunia: Gimana Spotify Selamat dari Bajak Lagu","Spotify didirikan 2006 bersama Martin Lorentzon; Diluncurkan 2008; Direct listing di NYSE April 2018."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Brian Chesky","Jual Sereal Obama untuk Bayar Sewa: Lahirnya Airbnb","Chesky dan Joe Gebbia menjual kotak sereal bertema pemilu 2008; Ikut Y Combinator 2009; IPO Desember 2020."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Evan Spiegel","Tolak Tawaran 3 Miliar Dolar dari Facebook: Keputusan Berani Pendiri Snapchat","Snapchat 2011; 2013: menolak tawaran sekitar 3 miliar dolar dari Facebook (laporan); IPO 2017."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Jan Koum","Dulu Pakai Kupon Makanan, Jual WhatsApp 19 Miliar Dolar","Imigran Ukraina yang sempat bergantung pada bantuan pangan; WhatsApp dijual ke Facebook sekitar 19 miliar dolar (2014)."],
+["Pendiri Perusahaan","Raksasa Teknologi Dunia","Patrick & John Collison","Dua Kakak Beradik Irlandia yang Bikin Stripe Jadi Startup Termahal","Stripe didirikan 2010; Salah satu perusahaan fintech paling bernilai di dunia; Mereka miliarder self-made termuda pada masanya."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","William Tanuwijaya","Mantan Penjaga Warnet Bangun Tokopedia: Perjalanan Penuh Penolakan Investor","Tokopedia didirikan 2009 bersama Leontinus Alpha Edison; Merger dengan Gojek jadi GoTo 2021; TikTok mengakuisisi 75% saham Tokopedia sekitar 1,5 miliar dolar (Desember 2023)."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","Ferry Unardi","Dari Pencari Tiket Murah ke Unicorn: Kisah Ferry Unardi dan Traveloka","Traveloka didirikan 2012; Bekerja di perusahaan teknologi AS sebelum pulang; Investasi Expedia sekitar 350 juta dolar (2017)."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","Achmad Zaky","Bukalapak: Dari Garasi ke IPO Terbesar Startup di Indonesia","Bukalapak berdiri 2010; IPO Agustus 2021; Salah satu IPO startup terbesar di Indonesia pada masanya."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","Adamas Belva Syah Devara","Ruangguru: Dari Bimbel Online ke Unicorn Edutech","Ruangguru didirikan 2014 bersama Iman Usman; Belva lulusan Harvard dan Stanford; Sempat jadi staf khusus presiden dan mundur 2020."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","Tan Hooi Ling","Dari Proposal Kontes Bisnis Harvard ke Grab: Kisah Tan Hooi Ling","Proposal bisnis di Harvard Business School 2011; Grab (MyTeksi) dimulai 2012 bersama Anthony Tan; Grab listing di Nasdaq 2021."],
+["Pendiri Perusahaan","Unicorn & Startup Indonesia","Gojek","Cuma Call Center 20 Driver, Gojek Jadi Raksasa Ekosistem Digital","Gojek didirikan 2010; Aplikasi diluncurkan 2015; Merger dengan Tokopedia menjadi GoTo 2021."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Jack Ma","Ditolak KFC dan Harvard, Jack Ma Bikin Alibaba: Kisah Jatuh Bangun","Mantan guru bahasa Inggris; Alibaba didirikan 1999; Yahoo menanam sekitar 1 miliar dolar 2005; IPO NYSE September 2014 sekitar 25 miliar dolar."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Pony Ma","Hampir Jual QQ Murah: Awal Perjalanan Tencent dan WeChat","Tencent didirikan 1998; WeChat 2011; Perlu cek kisah penawaran QQ (verifikasi)."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Zhang Yiming","Insinyur yang Bikin TikTok dan Jadi Salah Satu Orang Terkaya Tiongkok","ByteDance didirikan 2012; Douyin 2016, TikTok 2017; Lulusan Nankai University."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Lei Jun","Dari Kingsoft ke Xiaomi: Kisah Lei Jun Bikin Mobil Listrik","Xiaomi didirikan April 2010; IPO Hong Kong Juli 2018; Mobil listrik SU7 diluncurkan Maret 2024."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Ren Zhengfei","Modal 21 Ribu Yuan Jadi Huawei: Kisah Mantan Insinyur Militer","Huawei didirikan 1987; Perusahaan dimiliki karyawan; Masuk daftar entitas AS 2019."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Wang Chuanfu","Kisah BYD yang Mengalahkan Tesla dan Dapat Investasi Buffett","BYD didirikan 1995; Berkshire Hathaway berinvestasi sekitar 230 juta dolar 2008; BYD melampaui Tesla dalam penjualan mobil listrik murni di kuartal IV 2023."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Lee Byung-chul","Dari Dagang Ikan Kering ke Samsung: Kisah Pendiri Samsung","Mendirikan Samsung 1938 sebagai perusahaan dagang di Taegu; Beralih ke elektronik pada 1969."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Akio Morita & Masaru Ibuka","Dari Puing Toko Serba Ada ke Sony: Kisah Dua Sahabat Pembuat Walkman","Tokyo Tsushin Kogyo berdiri 1946; Berganti nama menjadi Sony 1958; Walkman 1979."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Morris Chang","Pendiri TSMC di Usia 56: Kenapa Chip Dunia Bergantung pada Taiwan?","Bekerja di Texas Instruments lama; Mendirikan TSMC 1987; Memelopori model pabrik chip foundry."],
+["Pendiri Perusahaan","Teknologi Tiongkok & Asia","Liang Wenfeng","DeepSeek Bikin Nvidia Kehilangan Hampir 600 Miliar Dolar dalam Sehari","DeepSeek didirikan 2023; 27 Januari 2025: Nvidia kehilangan sekitar 589 miliar dolar nilai pasar (rekor satu hari); Liang Wenfeng juga pendiri hedge fund High-Flyer."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Phil Knight","Jual Sepatu dari Bagasi Mobil: Awal Nike yang Hampir Gagal","Blue Ribbon Sports 1964 bersama Bill Bowerman; Menjual sepatu Onitsuka Tiger dari Jepang; Berganti nama Nike 1971; Logo Swoosh dibayar sekitar 35 dolar."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Ingvar Kamprad","Mulai Jualan Pensil di Usia 5, Pendiri IKEA Jadi Raja Furnitur","IKEA didirikan 1943 ketika Kamprad berusia 17; Konsep flat-pack mulai 1950-an; Nama IKEA dari inisial dan kampung halamannya."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Ole Kirk Christiansen","Tukang Kayu yang Hampir Bangkrut Lahirkan LEGO","Tukang kayu di Billund, Denmark; Mulai membuat mainan kayu 1932 saat Depresi Besar; Batu bata plastik mulai 1949."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Walt Disney","Bangkrut, Kehilangan Karakter, Lalu Lahir Mickey Mouse","Laugh-O-Gram bangkrut 1923; Kehilangan hak Oswald the Lucky Rabbit 1928; Mickey Mouse 1928 dan Snow White 1937; Disneyland dibuka 1955."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Soichiro Honda","Ditolak Toyota, Soichiro Honda Bikin Perusahaan Motor Terbesar","Dikenal karena awal karier sebagai montir; Cincin piston dilaporkan ditolak Toyota; Honda Motor didirikan 1948; Super Cub 1958."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Levi Strauss","Imigran yang Menjual Celana untuk Penambang Emas: Awal Levi's","Imigran asal Bavaria ke San Francisco 1853; Paten celana berpaku keling bersama Jacob Davis 1873."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Louis Vuitton","Jalan Kaki Ratusan Kilometer ke Paris, Jadi Pembuat Koper Termewah","Lahir 1821 dan berjalan kaki ke Paris sebagai remaja; Membuka bengkel koper 1854; Menjadi merek mewah global."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Adi & Rudolf Dassler","Perang Dua Saudara yang Melahirkan Adidas dan Puma","Dassler Brothers 1924; Berpisah 1948: Adi mendirikan Adidas, Rudolf mendirikan Puma; Sepatu Dassler dipakai Jesse Owens 1936."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Guccio Gucci","Dari Pelayan Hotel Savoy London ke Rumah Mode Gucci","Bekerja di Hotel Savoy London; Mendirikan Gucci 1921 di Florence; Terinspirasi koper para tamu."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Bill Hewlett & Dave Packard","Garasi Palo Alto yang Jadi Lahirnya Silicon Valley: Kisah HP","HP didirikan 1939; Produk pertama audio oscillator; Disney membeli delapan unit untuk film Fantasia."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","James Dyson","5.127 Prototipe Gagal Sebelum Vacuum Dyson Laris","Mengembangkan prototipe vacuum bertahun-tahun (5.127 prototipe); Sempat ditolak pabrikan; Dyson didirikan 1993."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Richard Branson","Putus Sekolah di 16 Tahun, Bikin Virgin Records dan Maskapai Sendiri","Majalah Student 1966; Virgin Records 1972; Virgin Atlantic 1984 dengan satu Boeing 747 sewaan."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Dietrich Mateschitz","Dari Minuman Energi Thailand ke Red Bull Mendunia","Mengadaptasi Krating Daeng bersama Chaleo Yoovidhya; Red Bull diluncurkan 1987 di Austria; Wafat Oktober 2022."],
+["Pendiri Perusahaan","Pendiri Brand Ikonik","Ferruccio Lamborghini","Dihina Ferrari, Pembuat Traktor Ini Bikin Supercar Sendiri","Pembuat traktor sebelum bikin mobil; Automobili Lamborghini 1963; Kisah terkenal soal kekecewaan terhadap Ferrari (verifikasi)."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Narayana Murthy","Pinjam 10 Ribu Rupee dari Istri, Infosys Lahir","Infosys didirikan 1981 oleh tujuh orang; Pinjaman dari istrinya Sudha Murty; Infosys jadi raksasa IT India."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Kiran Mazumdar-Shaw","Ditolak Kerja karena Perempuan, Dia Bikin Biocon dari Garasi","Biocon didirikan 1978 di garasi di Bangalore; Modal awal sekitar 10 ribu rupee; Salah satu pelopor bioteknologi India."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Liu Chuanzhi","11 Insinyur dan 200 Ribu Yuan: Lahirnya Lenovo","Lenovo didirikan 1984 di Beijing; Membeli bisnis PC IBM 2004 sekitar 1,25 miliar dolar."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Tony Fernandes","Beli AirAsia Seharga 1 Ringgit: Taruhan Nekat Tony Fernandes","Membeli AirAsia akhir 2001 sebagai simbolis 1 ringgit dengan utang sekitar 40 juta ringgit; Slogan: Now everyone can fly."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Dhanin Chearavanont","Dari Toko Benih ke CP Group: Raja Ayam dan Retail Thailand","CP Group berawal dari toko benih di Bangkok 1921; Berkembang ke agribisnis dan ritel."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Hiroshi Mikitani","Mantan Bankir yang Bikin Rakuten Jadi Raksasa E-Commerce Jepang","Eks Industrial Bank of Japan; Rakuten didirikan 1997; Diversifikasi ke fintech dan seluler."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Konosuke Matsushita","Mulai dari Soket Listrik di Usia 22: Kisah Pendiri Panasonic","Mendirikan bisnis 1918 bersama istri dan iparnya; Dikenal sebagai dewa manajemen Jepang; Matsushita Electric berkembang jadi Panasonic."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Kazuo Inamori","Pendiri Kyocera yang Menyelamatkan JAL dari Kebangkrutan","Mendirikan Kyocera 1959; Memimpin pemulihan Japan Airlines 2010; Wafat 2022."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","Eduardo Saverin","Co-Founder Facebook yang Pindah ke Singapura: Cerita Investasi Eduardo Saverin","Co-founder Facebook; Pindah ke Singapura 2009 dan melepas kewarganegaraan AS 2011; Mendirikan B Capital."],
+["Pendiri Perusahaan","Pendiri dari Negeri Lain","David Velez","Dari Wall Street ke Nubank: Bank Digital Terbesar Amerika Latin","Nubank didirikan 2013; IPO NYSE Desember 2021; Menembus puluhan juta nasabah."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Sundar Pichai","Dari Rumah Sederhana di Chennai ke CEO Google dan Alphabet","Lahir di Chennai; Bergabung dengan Google 2004; CEO Google 2015 dan CEO Alphabet 2019."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Brian Acton","Ditolak Twitter dan Facebook, Lalu Jual WhatsApp 19 Miliar Dolar","Mantan karyawan Yahoo yang ditolak Twitter dan Facebook 2009; Co-founder WhatsApp bersama Jan Koum; Meta membeli sekitar 19 miliar dolar 2014."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Eric Yuan","Ditolak Visa AS Delapan Kali, Pendiri Zoom Akhirnya Jadi Miliarder","Visa ditolak berkali-kali sebelum pindah ke AS 1997; Zoom didirikan 2011; IPO April 2019."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Dylan Field","Dari Putus Kuliah ke Figma Rp 20 Miliar Dolar: Kisah Dylan Field","Figma didirikan 2012; Adobe sepakat membeli sekitar 20 miliar dolar 2022 dan batal 2023; IPO Juli 2025."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Jack Dorsey","Pendiri Twitter yang Juga Bangun Square: Kisah Jack Dorsey","Co-founder Twitter 2006; Mendirikan Square 2009 (kini Block); Mundur dari CEO Twitter 2021."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Palmer Luckey","Dari Garasi Orang Tua ke Oculus Rp 2 Miliar Dolar dan Anduril","Oculus Rift dijual ke Facebook sekitar 2 miliar dolar 2014; Dipecat dari Facebook 2017; Mendirikan Anduril 2017."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Sridhar Vembu","CEO yang Menolak Raih Dana Investor: Kisah Zoho dan Bootstrapping","Pendiri Zoho; Perusahaan tumbuh tanpa pendanaan ventura besar; Memindahkan kantor ke desa Tenkasi (laporan)."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Hiroshi Yamauchi","Perusahaan Kartu Hanafuda yang Jadi Nintendo","Nintendo berdiri 1889 sebagai pembuat kartu hanafuda; Yamauchi memimpin 1949-2002; Masuk bisnis video game 1970-an."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Zhong Shanshan","Mantan Jurnalis dan Penjual Jamur yang Jadi Orang Terkaya Tiongkok","Pendiri Nongfu Spring (1996); Pernah menjadi wartawan dan berdagang jamur; Sempat orang terkaya Tiongkok 2020-2021."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Hermawan Kartajaya","Guru Marketing Indonesia: Dari Surabaya ke Panggung Philip Kotler","Pendiri MarkPlus; Menulis buku bersama Philip Kotler; Dikenal sebagai pakar pemasaran Indonesia."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Alan Sugar","Dari Jual Barang di Pasar ke Pendiri Amstrad dan The Apprentice UK","Mendirikan Amstrad 1968; Menjual saham Amstrad ke BSkyB sekitar 125 juta pound 2007; Tampil di The Apprentice UK."],
+["Pendiri Perusahaan","Tokoh Teknologi Lainnya","Sim Wong Hoo","Sound Blaster: Pendiri Creative Asal Singapura yang Saingi Raksasa AS","Mendirikan Creative Technology 1981; Sound Blaster 1989; Wafat Januari 2024."],
+["Investor","Investor Legendaris","Warren Buffett","Beli Saham Pertama di Usia 11: Perjalanan Warren Buffett Jadi Legenda","Membeli saham Cities Service di usia 11; Mengambil alih Berkshire Hathaway 1965; Forbes 2026: sekitar 149 miliar dolar; Mengumumkan pensiun sebagai CEO Berkshire akhir 2025."],
+["Investor","Investor Legendaris","Charlie Munger","Tangan Kanan Buffett yang Mengajarkan Berpikir Lintas Disiplin","Wakil ketua Berkshire Hathaway; Mental models dan latticework; Wafat November 2023."],
+["Investor","Investor Legendaris","Benjamin Graham","Guru Buffett: Gimana Ben Graham Menemukan Value Investing","Buku Security Analysis (1934) dan The Intelligent Investor (1949); Konsep margin of safety; Dosen Buffett di Columbia."],
+["Investor","Investor Legendaris","Peter Lynch","Fund Manager yang Hasilkan Rata-Rata 29% per Tahun: Rahasia Peter Lynch","Mengelola Fidelity Magellan 1977-1990; Menekankan invest in what you know; Buku One Up on Wall Street."],
+["Investor","Investor Legendaris","John Bogle","Pelopor Reksa Dana Indeks yang Dulu Ditertawakan: Kisah Vanguard","Mendirikan Vanguard 1975; Meluncurkan indeks fund ritel pertama 1976; Dijuluki Folly Bogle oleh pesaing."],
+["Investor","Investor Legendaris","Howard Marks","Memo Investor Miliarder yang Dibaca Buffett: Pelajaran Howard Marks","Pendiri Oaktree Capital; Memo investor rutin; Buku The Most Important Thing."],
+["Investor","Investor Legendaris","Li Lu","Dari Tiananmen ke Wall Street: Kisah Investor Pilihan Munger","Aktivis mahasiswa Tiananmen 1989; Mendirikan Himalaya Capital; Dikenal sebagai investor yang dipercaya Munger."],
+["Investor","Investor Legendaris","John Templeton","Beli Saham Murah Saat Perang Dunia II: Kisah Sir John Templeton","1939: membeli saham sekitar 100 saham perusahaan seharga di bawah 1 dolar per saham dengan utang (laporan); Mendirikan Templeton Growth Fund."],
+["Investor","Investor Legendaris","Lo Kheng Hong","Warren Buffett-nya Indonesia: Strategi Lo Kheng Hong Bangun Kekayaan dari Saham","Dikenal sebagai investor value Indonesia; Pernah bekerja di bank sebelum fokus investasi; Perlu verifikasi angka portofolio."],
+["Investor","Trader & Hedge Fund","George Soros","Hancurkan Bank of England dalam Sehari: Kisah Soros dan Black Wednesday","16 September 1992: Inggris keluar dari mekanisme nilai tukar ERM; Quantum Fund Soros disebut meraup sekitar 1 miliar dolar; Kritik: pandangan pro dan kontra spekulasi mata uang."],
+["Investor","Trader & Hedge Fund","Ray Dalio","Pernah Bangkrut, Lalu Bangun Hedge Fund Terbesar Dunia: Kisah Ray Dalio","Mendirikan Bridgewater Associates 1975; Hampir bangkrut awal 1980-an setelah salah prediksi; Buku Principles."],
+["Investor","Trader & Hedge Fund","Jim Simons","Matematikawan Pemecah Kode yang Kalahkan Wall Street","Mendirikan Renaissance Technologies; Medallion Fund meraih rata-rata sekitar 66% per tahun sebelum biaya (1988-2018); Wafat Mei 2024."],
+["Investor","Trader & Hedge Fund","Paul Tudor Jones","Prediksi Black Monday 1987: Kisah Trader Legendaris","Memprediksi pola kejatuhan 1987 dengan analogi 1929; Tudor Investment Corporation; Membantu mendirikan Robin Hood Foundation."],
+["Investor","Trader & Hedge Fund","Michael Burry","Dokter yang Bertaruh Melawan Pasar Perumahan AS Sebelum 2008","Dokter yang jadi fund manager; Membeli credit default swap atas subprime; Dikenal dari buku dan film The Big Short."],
+["Investor","Trader & Hedge Fund","Edward Thorp","Profesor yang Kalahkan Kasino Blackjack dan Wall Street","Buku Beat the Dealer (1962); Pendiri hedge fund Princeton Newport Partners; Pelopor penggunaan matematika di Wall Street."],
+["Investor","Trader & Hedge Fund","Ken Griffin","Dari Kamar Asrama Harvard ke Citadel: Kisah Ken Griffin","Memulai trading konvertibel dari asrama Harvard; Mendirikan Citadel 1990; Membeli salinan Konstitusi AS sekitar 43 juta dolar 2021."],
+["Investor","Crypto & Fintech","Satoshi Nakamoto","Misteri Pencipta Bitcoin yang Identitasnya Tak Pernah Terungkap","Whitepaper Bitcoin 31 Oktober 2008; Blok pertama Genesis Januari 2009; Identitas aslinya belum diketahui."],
+["Investor","Crypto & Fintech","Laszlo Hanyecz","Beli Dua Pizza dengan 10.000 Bitcoin: Hari Pizza Paling Mahal di Dunia","22 Mei 2010: 10.000 BTC untuk dua pizza; Tanggal tersebut diperingati sebagai Bitcoin Pizza Day."],
+["Investor","Crypto & Fintech","Vitalik Buterin","Remaja 19 Tahun Pencipta Ethereum: Kisah Vitalik Buterin","Whitepaper Ethereum akhir 2013; Peluncuran jaringan 2015; Ethereum beralih ke proof of stake 2022."],
+["Investor","Crypto & Fintech","Changpeng Zhao","Dari Tukang Burger ke Pendiri Binance: Kisah CZ","Pindah dari Tiongkok ke Kanada saat kecil dan sempat bekerja di McDonald's; Binance didirikan 2017; 2023: mengaku bersalah di AS dan menjalani hukuman, lalu dapat pengampunan Oktober 2025 (laporan); Forbes 2026: sekitar 110 miliar dolar."],
+["Investor","Crypto & Fintech","Brian Armstrong","Dari Airbnb ke Coinbase: Kisah Pendiri Bursa Kripto Pertama yang IPO","Coinbase didirikan 2012; Direct listing di Nasdaq April 2021."],
+["Investor","Crypto & Fintech","Michael Saylor","Taruhan Rp Miliaran Dolar ke Bitcoin: Strategi Michael Saylor","MicroStrategy (kini Strategy) mulai membeli Bitcoin Agustus 2020; Perusahaan menyimpan ratusan ribu BTC."],
+["Investor","Crypto & Fintech","Peter Thiel & PayPal Mafia","PayPal Mafia: Cara Sekelompok Orang Melahirkan Tesla, YouTube dan LinkedIn","PayPal didirikan 1998-2000; Dijual ke eBay 2002 sekitar 1,5 miliar dolar; Alumni mendirikan Tesla, YouTube, LinkedIn, Yelp, Palantir."],
+["Investor","Mindset & Literasi Keuangan","Napoleon Hill","Surat dari Andrew Carnegie: Cerita di Balik Buku Think and Grow Rich","Think and Grow Rich terbit 1937; Berdasarkan wawancara dengan banyak orang sukses di era Carnegie; Terjual puluhan juta eksemplar."],
+["Investor","Mindset & Literasi Keuangan","Dale Carnegie","Dulu Guru Kursus Malam, Bukunya Terjual Jutaan Kopi: Dale Carnegie","How to Win Friends and Influence People terbit 1936; Mengajar kursus berbicara di depan umum; Lebih dari 30 juta eksemplar terjual."],
+["Investor","Mindset & Literasi Keuangan","Robert Kiyosaki","Rich Dad Poor Dad: Fakta dan Kontroversi di Balik Buku Keuangan Terlaris","Buku terbit 1997; Terjual puluhan juta eksemplar; Kontroversial karena kisah Rich Dad diragukan."],
+["Investor","Mindset & Literasi Keuangan","Morgan Housel","Kenapa Uang Itu Soal Perilaku, Bukan Pintar: Pelajaran The Psychology of Money","Buku terbit 2020; Menekankan perilaku dibanding pengetahuan; Mantan kolumnis The Motley Fool."],
+["Investor","Mindset & Literasi Keuangan","George S. Clason","Orang Terkaya di Babilonia: Asal Mula Buku Klasik Finansial","The Richest Man in Babylon (1926); Prinsip menyisihkan 10% penghasilan; Berisi parabel kuno."],
+["Investor","Mindset & Literasi Keuangan","Dave Ramsey","Bangkrut di Usia 30, Jadi Guru Keuangan Jutaan Orang: Kisah Dave Ramsey","Bangkrut akhir 1980-an; Metode Baby Steps; Kritik: sebagian saran dinilai terlalu kaku."],
+["Investor","Mindset & Literasi Keuangan","Benjamin Franklin","Dari Anak Pembuat Lilin ke Bapak Pendiri AS: Nasihat Keuangan Franklin","Pernah jadi pencetak dan penerbit; Pepatah uang seperti A penny saved is a penny earned (verifikasi atribusi); Mendirikan perpustakaan dan perhimpunan pemadam kebakaran."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Larry Fink","Rugi 100 Juta Dolar di Usia Muda, Larry Fink Bangun BlackRock Jadi Raksasa Dunia","Kerugian besar di desk obligasi First Boston pertengahan 1980-an; Mendirikan BlackRock 1988; BlackRock mengelola aset di atas 10 triliun dolar (laporan 2025)."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Jamie Dimon","Dipecat dari Citigroup, Jamie Dimon Kembali Jadi Bos Bank Terbesar AS","Dipecat dari Citigroup 1998; Memimpin Bank One 2000; CEO JPMorgan Chase sejak 2006."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Stephen Schwarzman","Modal 400 Ribu Dolar, Pendiri Blackstone Jadi Raja Private Equity","Blackstone didirikan 1985 bersama Pete Peterson; Modal awal sekitar 400 ribu dolar; Blackstone IPO 2007."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Cathie Wood","Meroket 2020, Anjlok 2022: Kisah Cathie Wood dan ARK Invest","ARK Invest didirikan 2014; ARKK melonjak tajam 2020 lalu turun besar 2022; Fokus pada inovasi disruptif."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Carl Icahn","Corporate Raider yang Menyerang TWA: Kisah Carl Icahn","Mengambil alih TWA pertengahan 1980-an; Investor aktivis; Perlu cek riwayat kinerja Icahn Enterprises."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Bill Ackman","Bertaruh Melawan Herbalife: Perang Terbuka Bill Ackman","Mendirikan Pershing Square 2004; Short Herbalife 2012 dan berseteru dengan Carl Icahn; Mengaku untung dari taruhan melawan pasar kredit awal 2020."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Nassim Taleb","Black Swan: Pemikir yang Bilang Prediksi Itu Sering Salah","Buku The Black Swan terbit 2007; Pernah menjadi trader opsi; Konsep antifragile."],
+["Investor","Manajer Dana & Pemain Pasar Modern","Seth Klarman","Buku Margin of Safety yang Harganya Selangit: Kisah Investor Seth Klarman","Mendirikan Baupost Group 1982; Buku Margin of Safety terbit 1991 dan sulit didapat; Dikenal investor value yang sabar."],
+["Investor","Peristiwa Pasar yang Mengejutkan","Mt. Gox","Bursa Bitcoin Terbesar yang Kehilangan Ratusan Ribu Bitcoin","Mt. Gox bangkrut Februari 2014; Sekitar 850 ribu BTC hilang (laporan); Pengembalian bertahap kepada kreditur."],
+["Atlet","Sepak Bola","Lionel Messi","Hormon Pertumbuhan Biaya Mahal Hampir Bikin Karier Messi Batal: Kisah Awalnya","Di usia 11 didiagnosis kekurangan hormon pertumbuhan, dan Barcelona menawarkan menanggung biaya; Bergabung ke Inter Miami 2023; Piala Dunia 2022."],
+["Atlet","Sepak Bola","David Beckham","Dari Anak Lapangan Manchester ke Merek Global: Bisnis David Beckham","Karier di Manchester United, Real Madrid, LA Galaxy; Co-owner Inter Miami (didirikan 2018); DB Ventures."],
+["Atlet","Sepak Bola","Son Heung-min","Anak Bapak Pelatih yang Jadi Kapten Tottenham dan Idola Korea","Lahir di Chuncheon dan dilatih ayahnya sejak kecil; Bergabung Hamburg, Leverkusen, lalu Tottenham 2015; Pindah ke LAFC 2025."],
+["Atlet","Sepak Bola","Sheikh Mansour","Cara Satu Pemilik Mengubah Manchester City dari Klub Biasa ke Raja Eropa","Membeli Manchester City 2008; Treble 2022-2023; Kasus 115 dakwaan Liga Premier masih menjadi sorotan (verifikasi status)."],
+["Atlet","Sepak Bola","Vichai Srivaddhanaprabha","Pemilik Toko Bebas Pajak yang Bawa Leicester Juara Premier League","King Power Group; Membeli Leicester City 2010; Leicester juara EPL 2015-2016 dengan odds 5000-1."],
+["Atlet","Basket & Olahraga Amerika","Michael Jordan","Dipotong dari Tim Sekolah, Jadi Miliarder: Kisah Michael Jordan dan Nike","Tidak masuk varsity saat tahun kedua SMA; Kontrak Nike 1984 melahirkan Air Jordan; Menjual saham mayoritas Charlotte Hornets 2023."],
+["Atlet","Basket & Olahraga Amerika","LeBron James","Pemain NBA Pertama yang Jadi Miliarder: Strategi Bisnis LeBron","Forbes menyebutnya miliarder aktif NBA pertama (2022); SpringHill Company; Bagian dari saham Fenway Sports Group."],
+["Atlet","Basket & Olahraga Amerika","Magic Johnson","Dari Bintang Lakers ke Raja Bisnis Komunitas: Magic Johnson","Mendirikan Magic Johnson Enterprises; Memiliki saham di LA Dodgers, LA Sparks, LA Lakers; Mengembangkan bisnis di komunitas yang kurang terlayani."],
+["Atlet","Basket & Olahraga Amerika","Stephen Curry","Jual Merek Underrated: Curry yang Raih Kontrak Under Armour dan Hidupkan Bisnis","Under Armour sejak 2013; Curry Brand 2020; Unanimous Media."],
+["Atlet","Basket & Olahraga Amerika","Kobe Bryant","Investasi Rp 6 Juta Dolar di BodyArmor Jadi Ratusan Juta Dolar","Berinvestasi di BodyArmor 2014; Coca-Cola membeli BodyArmor 2021 sekitar 5,6 miliar dolar; Kobe wafat Januari 2020."],
+["Atlet","Basket & Olahraga Amerika","Shohei Ohtani","Kontrak 700 Juta Dolar Ditunda: Strategi Uang Shohei Ohtani","Kontrak 10 tahun dengan LA Dodgers sekitar 700 juta dolar (Desember 2023); Sebagian besar dibayar tertunda; Kasus penipuan oleh mantan penerjemah."],
+["Atlet","Basket & Olahraga Amerika","Caitlin Clark","Satu Bintang Basket Wanita, Efek Ekonomi untuk Satu Liga: Fenomena Caitlin Clark","Pilihan pertama draft WNBA 2024; Meningkatkan jumlah penonton liga; Perlu cek data audiens terbaru."],
+["Atlet","Basket & Olahraga Amerika","Boston Celtics","Klub Basket Dijual 6,1 Miliar Dolar: Rekor Baru Valuasi Olahraga","2025: grup Bill Chisholm membeli Celtics sekitar 6,1 miliar dolar (laporan); Salah satu penjualan klub olahraga terbesar."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Greysia Polii & Apriyani Rahayu","Emas Olimpiade Tokyo 2020: Bonus dan Perjuangan Ganda Putri Indonesia","Meraih emas Olimpiade Tokyo (2021); Greysia pensiun 2022; Bonus besar dari pemerintah dan sponsor."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Rizki Juniansyah","Atlet Angkat Besi yang Bawa Pulang Emas Olimpiade Paris 2024","Emas kelas 73 kg Olimpiade Paris 2024; Masuk Forbes 30 Under 30 Asia; Perlu cek bonus resmi."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Rio Haryanto","Pebalap F1 Pertama Indonesia: Perjuangan Cari Dana Jutaan Dolar","Balapan di F1 bersama Manor 2016; Memerlukan dana sponsor besar; Terpaksa berhenti setelah dana tidak cukup."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Floyd Mayweather","Kalahkan 50 Lawan Tanpa Kalah: Cara Mayweather Menghasilkan Ratusan Juta Dolar","Rekor 50-0; Dikenal sebagai petinju berpenghasilan tertinggi; Mayweather vs Pacquiao 2015 dengan pendapatan sekitar 600 juta dolar."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Manny Pacquiao","Dari Pedagang Donat Jalanan ke Senator: Kisah Manny Pacquiao","Lahir miskin di General Santos; Juara dunia delapan divisi; Senator Filipina 2016-2022."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Tiger Woods","Dari Golf Sejak Bayi ke Atlet Miliarder Pertama: Tiger Woods","Menang 15 major; Kontrak Nike sejak 1996; Kecelakaan 2021."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Roger Federer","Pegang Saham Perusahaan Sepatu Swiss: Strategi Bisnis Federer dan On","Meninggalkan Nike; Investor di On (sepatu lari Swiss); Federer pensiun 2022."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Usain Bolt","Kehilangan Jutaan Dolar dari Penipuan Investasi: Pelajaran dari Usain Bolt","Rekor 100 m 9,58 dtk (2009); Januari 2023: dana sekitar 12,7 juta dolar dilaporkan hilang dari akun investasi di Jamaika; Perlu verifikasi nilai terbaru."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Mike Tyson","Dari Juara Dunia Termuda ke Bangkrut Lalu Bangkit: Kisah Mike Tyson","Juara kelas berat termuda (20 tahun); Mengajukan kebangkrutan 2003; Kembali lewat bisnis dan podcast."],
+["Atlet","Atlet Indonesia & Dunia Lainnya","Dana White","Dari Instruktur Tinju ke Presiden UFC: Kisah Ledakan Bisnis UFC","Lorenzo dan Frank Fertitta membeli UFC 2001 sekitar 2 juta dolar; UFC dijual 2016 sekitar 4 miliar dolar; Dana White presiden UFC."],
+["Atlet","Bintang Dunia & Kontrak Besar","Lewis Hamilton","Pindah ke Ferrari 2025: Taruhan Besar Tujuh Kali Juara Dunia","Tujuh kali juara dunia F1; Pindah dari Mercedes ke Ferrari untuk musim 2025; Bisnis di luar balap seperti Mission 44."],
+["Atlet","Bintang Dunia & Kontrak Besar","Neymar","Transfer 222 Juta Euro ke PSG: Rekor yang Belum Terpecahkan","Transfer dari Barcelona ke PSG 2017 sebesar 222 juta euro; Rekor transfer dunia; Kemudian kembali ke Santos 2025 (laporan)."],
+["Atlet","Bintang Dunia & Kontrak Besar","Kylian Mbappe","Gabung Real Madrid Tanpa Biaya Transfer: Keputusan Uang Mbappe","Meninggalkan PSG 2024 dengan status bebas transfer; Dilaporkan menerima bonus tanda tangan besar; Peraih Piala Dunia 2018."],
+["Atlet","Bintang Dunia & Kontrak Besar","Tom Brady","Pilihan ke-199 Draft NFL yang Jadi Pemain Terbaik Sepanjang Masa","Dipilih ke-199 pada draft 2000; Tujuh kali juara Super Bowl; Kontrak komentator Fox sekitar 375 juta dolar (laporan)."],
+["Kreator Viral","Kreator Indonesia","Deddy Corbuzier","Dari Pesulap ke Podcaster Raksasa: Cerita Deddy Corbuzier","Memulai karier sebagai mentalist; Podcast Close The Door 2019; Sempat jadi Staf Khusus Menhan (2025)."],
+["Kreator Viral","Kreator Indonesia","Atta Halilintar","Dari Gen Halilintar ke Raja YouTube Indonesia: Strategi Atta","Kanal Atta Halilintar; Pernikahan dengan Aurel Hermansyah ditonton jutaan orang; Menjadi salah satu YouTuber dengan subscriber terbanyak di Indonesia."],
+["Kreator Viral","Kreator Indonesia","Raditya Dika","Dari Blog Curhat ke Film Box Office: Cara Raditya Dika Membangun Karier","Buku Kambing Jantan 2005 berawal dari blog; Film pertama 2009; Komika dan YouTuber."],
+["Kreator Viral","Kreator Indonesia","Jerome Polin","Mahasiswa Waseda yang Jadi Kreator Edukasi dan Pengusaha: Strategi Jerome Polin","Kuliah di Waseda University, Jepang; Kanal Nihongo Mantappu; Bisnis kuliner dan edukasi."],
+["Kreator Viral","Kreator Dunia","MrBeast","Dulu Tinggal di Kamar, Sekarang Bisnis Rp Triliunan: Strategi MrBeast","Mulai membuat video di usia 13; Jutaan dolar diinvestasikan kembali ke video; Feastables dan MrBeast Burger."],
+["Kreator Viral","Kreator Dunia","PewDiePie","Jadi Kreator Terbesar Lalu Berhenti: Kisah PewDiePie","Kanal pertama yang menembus 100 juta subscriber (2019); Pindah ke Jepang; Rehat dari YouTube pada 2019 dan kembali lebih santai."],
+["Kreator Viral","Kreator Dunia","Khaby Lame","Dipecat dari Pabrik, Jadi Raja TikTok Tanpa Bicara","Dipecat karena pandemi 2020; Menjadi akun TikTok dengan pengikut terbanyak 2022; Menjual konsep bisnis."],
+["Kreator Viral","Kreator Dunia","Li Ziqi","Dari Desa Terpencil ke YouTuber Mendunia: Kisah Li Ziqi","Konten kehidupan desa; Salah satu kanal dengan subscriber terbanyak dari Tiongkok; Sempat vakum akibat sengketa kontrak dengan agensi."],
+["Kreator Viral","Kreator Dunia","Li Jiaqi","Raja Lipstik Tiongkok Jual Jutaan Produk dalam Hitungan Menit","Dikenal sebagai Lipstick Brother; Live commerce; Pernah terjual jutaan produk di acara Singles Day."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Colonel Harland Sanders","Ditolak 1.009 Kali di Usia 65, Colonel Sanders Bangun KFC","Mulai franchise ayam di usia sekitar 62-65; Kisah ditolak ratusan kali sering diceritakan, angka pastinya sulit diverifikasi; Menjual KFC 1964 sekitar 2 juta dolar."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Steve Harvey","Pernah Tinggal di Mobil, Kini Bintang TV dan Pengusaha","Sempat tidak punya tempat tinggal akhir 1980-an; Menjadi komedian dan presenter; Bisnis media dan hiburan."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Chris Gardner","Dari Tuna Wisma Bersama Anak ke Pemilik Perusahaan Brokerage: Kisah The Pursuit of Happyness","Sempat tidur di toilet stasiun bersama anaknya; Bekerja sebagai broker magang di Dean Witter; Mendirikan Gardner Rich & Co 1987."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Do Won Chang","Imigran Korea yang Bangun Forever 21 dari Modal Kecil","Pindah ke AS 1981; Toko pertama Forever 21 (Fashion 21) dibuka 1984; Perusahaan mengajukan kebangkrutan Maret 2025 (laporan)."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Hamdi Ulukaya","Gembala Keluarga Turki yang Bikin Chobani Jadi Raja Yogurt","Imigran dari Turki 1994; Membeli pabrik yoghurt bekas Kraft 2005; Chobani diluncurkan 2007."],
+["Bangkit dari Nol","Ditolak Berkali-kali","John Paul DeJoria","Pernah Tinggal di Mobil, Kini Pendiri Paul Mitchell dan Patron","Dari keluarga imigran dan sempat tuna wisma; Paul Mitchell didirikan 1980 dengan modal 700 dolar; Patron Tequila."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Daymond John","Jahit Topi Sendiri di Rumah Ibu: Awal FUBU dan Shark Tank","FUBU didirikan akhir 1980-an; Penjualan FUBU melewati 350 juta dolar; Investor di Shark Tank."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Mark Cuban","Jual Plastik Sampah dan Kantong Sampah, Jadi Miliarder Dot-Com","Menjual broadcast.com ke Yahoo 1999 sekitar 5,7 miliar dolar; Membeli Dallas Mavericks 2000; Investor Shark Tank."],
+["Bangkit dari Nol","Ditolak Berkali-kali","Ben Francis","Kerja Sambil Kuliah Bikin Gymshark dari Garasi Orang Tua","Gymshark didirikan 2012; Valuasi lebih dari 1 miliar dolar 2020; Masih berusia 20-an saat memimpin perusahaan."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Milton Hershey","Bangkrut Tiga Kali Sebelum Jadi Raja Cokelat Amerika","Dua usaha permen gagal sebelum sukses karamel; Menjual Lancaster Caramel 1900 sekitar 1 juta dolar; Mendirikan Hershey Chocolate Company."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Henry Ford","Dua Perusahaan Mobil Gagal Sebelum Ford Motor Company","Detroit Automobile Company dan Henry Ford Company sebelumnya gagal; Ford Motor Company 1903; Model T 1908 dan lini produksi bergerak 1913."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Abraham Lincoln","Gagal Usaha Toko dan Pemilu, Lincoln Tetap Jadi Presiden","Toko kecil di New Salem berhasil dilunasi bertahun-tahun; Berkali-kali kalah pemilu; Presiden AS ke-16."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Sam Walton","Kehilangan Toko Pertama karena Sewa, Walton Memulai Walmart di Usia 44","Kehilangan toko Newport karena kontrak sewa 1950; Walmart pertama dibuka 1962 di Rogers, Arkansas; Walmart IPO 1970."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Fred Smith","Ide FedEx Dapat Nilai C, Lalu Jadi Raja Logistik","Makalah mahasiswa Yale tentang jaringan pengiriman semalam; FedEx dimulai 1971 (operasi 1973); Kisah berjudi blackjack untuk bayar gaji sering diceritakan."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Pierre Omidyar","EBay Berawal dari Barang Rongsok: Kisah Laser Pointer Rusak","Mendirikan AuctionWeb 1995; Barang pertama yang terjual adalah laser pointer rusak seharga 14,83 dolar; eBay IPO 1998."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Kevin Systrom","Dari Aplikasi Burbn ke Instagram Rp 1 Miliar Dolar","Awalnya Burbn lalu fokus ke foto; Instagram diluncurkan Oktober 2010; Dijual ke Facebook sekitar 1 miliar dolar 2012."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Drew Houston","Dropbox Ditolak Banyak Investor Sebelum Jadi Raksasa","Demo video Dropbox 2007; Ikut Y Combinator; IPO Maret 2018."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Tobias Lutke","Pembuat Snowboard Online Berubah Jadi Pendiri Shopify","Mencoba menjual snowboard secara online 2004; Membuat platform sendiri yang jadi Shopify; Shopify IPO 2015."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Stewart Butterfield","Game Gagal yang Jadi Slack Bernilai Miliaran","Game Glitch gagal 2012; Alat komunikasi internal menjadi Slack; Salesforce membeli Slack sekitar 27,7 miliar dolar (2021)."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Kevin Plank","Mulai dari Basement Neneknya, Under Armour Jadi Raksasa","Mantan pemain football kampus; Menjahit prototipe kaus tahan keringat 1996; Under Armour IPO 2005."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Ben Cohen & Jerry Greenfield","Kursus Pembuatan Es Krim 5 Dolar, Ben & Jerry's Jadi Merek Dunia","Kursus korespondensi es krim seharga 5 dolar; Toko di bekas pom bensin di Vermont 1978; Unilever membeli 2000 sekitar 326 juta dolar."],
+["Bangkit dari Nol","Hampir Bangkrut Lalu Bangkit","Thiel Fellowship","Dibayar 100 Ribu Dolar Agar Berhenti Kuliah: Program Aneh Peter Thiel","Program didirikan 2010; Memberi dana sekitar 100 ribu dolar kepada peserta di bawah 23 tahun; Kritik dan pujian terhadap model putus kuliah."],
+["Bangkit dari Nol","Anak Muda & Karier Lompatan","Alexandr Wang","Putus Kuliah MIT, Jadi Miliarder Termuda: Kisah Pendiri Scale AI","Mendirikan Scale AI 2016 pada usia 19; Meta menanam sekitar 14,3 miliar dolar dan merekrut Wang 2025 (laporan); Termuda di daftar miliarder self-made."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Susi Pudjiastuti","Putus Sekolah, Jualan Ikan, Lalu Punya Maskapai: Kisah Susi Air","Berhenti sekolah SMA di Yogyakarta; Memulai bisnis ikan dan lobster di Pangandaran; Mendirikan Susi Air 2004; Menteri Kelautan dan Perikanan 2014-2019."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Martha Tilaar","Dari Salon Kecil ke Raja Kosmetik Herbal: Kisah Martha Tilaar","Mendirikan Martha Tilaar Group 1970; Membangun merek kosmetik berbahan alami; Wafat Oktober 2023."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Merry Riana","Dari Kerja Kantin di Singapura Jadi Jutawan Pada Usia 26","Kuliah di NTU Singapura; Bekerja serabutan mengumpulkan modal; Jadi jutawan sebelum 30 tahun menurut pengakuannya."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Nurhayati Subakat","Wardah: Kosmetik Halal yang Lahir dari Garasi Pendiri","Mendirikan Paragon (dulu PT Pusaka Tradisi Ibu) 1985; Wardah diluncurkan 1995; Paragon menjadi salah satu perusahaan kosmetik terbesar Indonesia."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Nyonya Meneer","Jamu Legendaris yang Tumbang Digugat: Kisah Nyonya Meneer","Didirikan 1919 di Semarang; Dinyatakan pailit 2017; Menjadi pelajaran soal suksesi dan manajemen keluarga."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Najwa Shihab","Dari Jurnalis ke Pengusaha Media: Cara Najwa Shihab Membangun Narasi TV","Mantan presenter Metro TV; Narasi didirikan 2017; Program Mata Najwa."],
+["Perempuan Hebat","Perempuan Hebat Indonesia","Tri Rismaharini","Bekas Kepala Dinas Kebersihan yang Jadi Wali Kota dan Menteri","Wali Kota Surabaya 2010-2020; Menteri Sosial 2020-2024; Dikenal membenahi tata kota."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Oprah Winfrey","Lahir Miskin, Dilecehkan, Lalu Jadi Perempuan Kulit Hitam Miliarder Pertama","Lahir di Mississippi dalam kemiskinan; Oprah Winfrey Show 1986-2011; Harpo Productions dan OWN."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Coco Chanel","Anak Panti yang Mengubah Dunia Mode: Kisah Coco Chanel","Dibesarkan di panti asuhan; Membuka toko topi di Paris 1910; Chanel No. 5 diluncurkan 1921."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Estee Lauder","Jual Krim Wajah di Salon Kecil, Lahirkan Imperium Kosmetik","Memulai bisnis di akhir 1940-an; Perusahaan didirikan 1946; Estee Lauder Companies jadi raksasa kosmetik."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Madam C.J. Walker","Anak Mantan Budak yang Jadi Miliarder Kosmetik","Lahir 1867 dari orang tua mantan budak; Mengembangkan produk perawatan rambut; Dianggap perempuan self-made jutawan pertama."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Sara Blakely","Modal 5.000 Dolar, Jualan Pakaian Dalam Pembentuk Tubuh: Kisah Spanx","Mendirikan Spanx 2000 dengan modal sekitar 5.000 dolar; Ditolak banyak produsen sebelum menemukan pabrik; Menjual mayoritas ke Blackstone 2021 (valuasi 1,2 miliar dolar)."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Ruth Handler","Barbie Hampir Ditolak Mattel: Kisah Pencipta Boneka Paling Terkenal","Barbie diluncurkan 1959; Terinspirasi dari boneka Jerman Bild Lilli; Film Barbie 2023 meraup sekitar 1,4 miliar dolar."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Anita Roddick","Pendiri The Body Shop yang Menolak Tes ke Hewan","Toko pertama di Brighton 1976; Memperjuangkan produk tanpa uji coba ke hewan; L'Oreal membeli 2006 sekitar 652 juta pound."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Indra Nooyi","Dari Chennai ke Kursi CEO PepsiCo: Perjalanan Indra Nooyi","CEO PepsiCo 2006-2018; Lahir di Chennai, India; Strategi Performance with Purpose."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Mary Barra","Mulai dari Lini Produksi, Kini CEO General Motors","CEO GM sejak 2014; Mulai bekerja di GM sebagai mahasiswa magang; Perempuan pertama CEO produsen mobil besar dunia."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Whitney Wolfe Herd","Tinggalkan Tinder Lalu Bangun Bumble Jadi IPO Miliaran Dolar","Co-founder Tinder; Mendirikan Bumble 2014; IPO Februari 2021 membuatnya miliarder termuda self-made perempuan pada masanya."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Falguni Nayar","Mantan Bankir Investasi yang Bangun Nykaa di Usia 50","Eks Kotak Mahindra Capital; Nykaa didirikan 2012; IPO India November 2021 menjadikannya miliarder self-made perempuan."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Zhou Qunfei","Dari Buruh Pabrik Jadi Perempuan Self-Made Terkaya Dunia","Pendiri Lens Technology (kaca layar); Memulai dari buruh pabrik kaca jam; Pemasok layar bagi perangkat besar."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Ngozi Okonjo-Iweala","Menkeu Nigeria yang Jadi Pemimpin WTO Perempuan Pertama","Direktur Jenderal WTO sejak Maret 2021; Menkeu Nigeria dua kali; Ekonom lulusan MIT."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Serena Williams","Dari Lapangan Compton ke Venture Capital: Bisnis Serena Williams","23 gelar Grand Slam; Serena Ventures 2014; Dana modal ventura ratusan juta dolar."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Alice Walton","Ahli Waris Walmart yang Bangun Museum Seni: Kisah Alice Walton","Salah satu perempuan terkaya dunia; Mendirikan Crystal Bridges Museum 2011; Putri pendiri Walmart."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Francoise Bettencourt Meyers","Perempuan Terkaya Dunia dan Warisan L'Oreal","Cucu pendiri L'Oreal Eugene Schueller; Memiliki sekitar sepertiga saham L'Oreal; Forbes menyebutnya perempuan terkaya dunia pada beberapa tahun terakhir."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Hailey Bieber","Brand Skincare Rhode Dijual Rp 1 Miliar Dolar: Cerita Hailey Bieber","Rhode didirikan 2022; e.l.f. Beauty mengakuisisi Rhode sekitar 1 miliar dolar (2025); Model dan pengusaha."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Jessica Alba","Dari Aktris ke Pendiri The Honest Company Bernilai Miliaran","The Honest Company didirikan 2011; IPO 2021; Jessica Alba menjadi co-founder."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Vera Wang","Gagal Jadi Atlet Skating, Vera Wang Rintis Gaun Pengantin Ikonik","Mantan atlet seluncur es dan editor Vogue; Membuka butik 1990; Merek gaun pengantin ternama."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Diane von Furstenberg","Gaun Wrap yang Mengubah Dunia Mode dan Perempuan","Wrap dress diluncurkan 1974; Imigran Belgia yang menikah bangsawan; Presiden CFDA."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Mary Kay Ash","Pensiun Lalu Bangun Mary Kay dengan Modal 5.000 Dolar","Mendirikan Mary Kay Cosmetics 1963; Model direct selling; Mendorong karier perempuan di bisnis."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Lisa Su","Insinyur yang Menyelamatkan AMD dari Kebangkrutan","CEO AMD sejak 2014; AMD sempat hampir kehabisan uang; Saham AMD naik tajam setelah produk Ryzen."],
+["Perempuan Hebat","Pendiri & CEO Perempuan Dunia","Ho Ching","Mengelola Temasek: Perempuan di Balik Dana Kekayaan Singapura","CEO Temasek 2004-2021; Singapura memiliki sovereign wealth fund Temasek dan GIC; Istri PM Lee Hsien Loong."],
+["Perempuan Hebat","CEO & Tokoh Teknologi Perempuan","Sheryl Sandberg","Dari Google ke Meta: Karier Sheryl Sandberg dan Buku Lean In","COO Facebook/Meta 2008-2022; Buku Lean In (2013); Sempat jadi staf Menkeu AS."],
+["Perempuan Hebat","CEO & Tokoh Teknologi Perempuan","Susan Wojcicki","Garasi yang Disewakan ke Page dan Brin: Awal Karier Susan Wojcicki","Menyewakan garasi rumahnya kepada Larry Page dan Sergey Brin 1998; CEO YouTube 2014-2023; Wafat Agustus 2024."],
+["Perempuan Hebat","CEO & Tokoh Teknologi Perempuan","Marissa Mayer","Pegawai Google Ke-20 yang Jadi CEO Yahoo: Kisah Marissa Mayer","Karyawan Google awal; CEO Yahoo 2012-2017; Yahoo dijual sekitar 4,48 miliar dolar ke Verizon."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","John D. Rockefeller","Orang Terkaya Sepanjang Sejarah Modern? Kisah Standard Oil","Mendirikan Standard Oil 1870; Pada puncak menguasai sekitar 90% penyulingan minyak AS; Dipecah lewat putusan antimonopoli 1911."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Andrew Carnegie","Dari Buruh Pabrik Tekstil ke Raja Baja yang Menyumbang Hartanya","Imigran Skotlandia, bekerja sejak kecil; Carnegie Steel dijual ke J.P. Morgan 1901 sekitar 480 juta dolar; Menulis The Gospel of Wealth (1889)."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","J.P. Morgan","Satu Orang yang Menyelamatkan Wall Street Saat Panik 1907","Panik keuangan 1907; Morgan mengumpulkan bankir untuk menopang pasar; Berujung pada pendirian The Fed 1913."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Cornelius Vanderbilt","Dari Tukang Perahu Feri ke Raja Kereta Api Amerika","Memulai dengan satu perahu kecil; Menguasai bisnis kapal dan rel kereta; Kekayaan besar di abad ke-19."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Keluarga Medici","Bank yang Membiayai Renaisans: Rahasia Keluarga Medici","Bank Medici didirikan 1397 di Florence; Mendanai seniman seperti Michelangelo; Inovasi akuntansi dan jaringan cabang."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Jakob Fugger","Bankir Terkaya Sepanjang Sejarah Eropa yang Membiayai Kaisar","Hidup 1459-1525; Membiayai Habsburg dan pemilihan Kaisar Charles V; Disebut salah satu orang terkaya sepanjang masa."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Mayer Amschel Rothschild","Dari Toko Koin Frankfurt ke Dinasti Bankir Eropa","Memulai di Frankfurt abad ke-18; Lima putra membuka cabang di London, Paris, Wina, Napoli; Dikenal pengelolaan obligasi Eropa."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Alfred Nobel","Pembuat Dinamit yang Menyiapkan Hadiah Nobel","Menemukan dinamit 1867; Wasiatnya 1895 membuat Hadiah Nobel; Hadiah Ekonomi didirikan 1968 oleh Riksbank Swedia."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Mansa Musa","Raja Mali yang Konon Bikin Harga Emas Ambruk Saat Haji","Penguasa Kekaisaran Mali abad ke-14; Haji ke Mekkah 1324 dengan membawa emas dalam jumlah besar; Sering disebut orang terkaya sepanjang masa (perkiraan)."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Adam Smith","Bapak Ekonomi Modern dan Tangan Tak Terlihat: Isi The Wealth of Nations","Buku terbit 1776; Pembagian kerja dan pasar bebas; Juga menulis The Theory of Moral Sentiments."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","John Maynard Keynes","Pernah Rugi di Pasar, Lalu Ubah Cara Dunia Menangani Resesi","The General Theory terbit 1936; Mendorong belanja pemerintah saat resesi; Delegasi Bretton Woods 1944."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","David Ricardo","Pialang Saham yang Menemukan Konsep Keunggulan Komparatif","Kaya sebagai pialang di London; Teori comparative advantage (1817); Anggota parlemen Inggris."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Joseph Schumpeter","Kehancuran Kreatif: Ide Ekonom yang Menjelaskan Kenapa Perusahaan Besar Tumbang","Mempopulerkan istilah creative destruction; Buku Capitalism, Socialism and Democracy (1942); Pernah menjadi menteri keuangan Austria."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Elinor Ostrom","Perempuan Pertama Peraih Nobel Ekonomi: Soal Pengelolaan Sumber Daya Bersama","Nobel Ekonomi 2009; Meneliti pengelolaan commons oleh komunitas; Membantah tragedy of the commons sederhana."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Amartya Sen","Ekonom yang Pelajari Kelaparan: Nobel Ekonomi dan Pembangunan Manusia","Nobel Ekonomi 1998; Menyelidiki Kelaparan Bengal 1943; Gagasan pembangunan sebagai kebebasan."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Daniel Kahneman","Psikolog yang Menang Nobel Ekonomi: Kenapa Manusia Tidak Selalu Rasional","Nobel Ekonomi 2002; Prospect theory bersama Amos Tversky; Buku Thinking, Fast and Slow (2011)."],
+["Tokoh Sejarah","Raja Industri & Bankir Klasik","Richard Thaler","Teori Nudge: Cara Dorongan Kecil Mengubah Keputusan Uang Kita","Nobel Ekonomi 2017; Ekonomi perilaku; Buku Nudge (2008) bersama Cass Sunstein."],
+["Tokoh Sejarah","Ekonomi Islam & Tokoh Teladan","Abdurrahman bin Auf","Sahabat yang Hijrah Tanpa Harta Lalu Jadi Saudagar Kaya Raya","Hijrah ke Madinah tanpa harta; Memulai dagang dari pasar; Termasuk sahabat yang dermawan."],
+["Tokoh Sejarah","Ekonomi Islam & Tokoh Teladan","Khadijah binti Khuwailid","Pengusaha Perempuan Mulia: Kisah Bisnis Khadijah","Pedagang yang sukses di Mekkah; Mempekerjakan Muhammad sebelum menikah; Dikenal dermawan dan teladan wirausahawati."],
+["Tokoh Sejarah","Ekonomi Islam & Tokoh Teladan","Utsman bin Affan","Membeli Sumur Rumah untuk Rakyat: Kedermawanan Utsman","Sahabat dan khalifah ketiga; Membeli sumur Rumah untuk umum (riwayat); Terkenal sebagai saudagar kaya yang dermawan."],
+["Tokoh Sejarah","Ekonomi Islam & Tokoh Teladan","Abu Hanifah","Imam Besar yang Berprofesi Pedagang Kain: Etika Bisnis Abu Hanifah","Hidup abad ke-8 di Kufah; Berdagang kain sutra; Pendiri mazhab Hanafi."],
+["Tokoh Sejarah","Ekonomi Islam & Tokoh Teladan","Ibnu Khaldun","Ilmuwan Abad ke-14 yang Menjelaskan Siklus Ekonomi Sebelum Adam Smith","Muqaddimah (1377); Membahas pembagian kerja dan siklus pajak (kurva Laffer disebut-sebut serupa); Lahir di Tunis."],
+["Tokoh Sejarah","Tokoh Bangsa & Kemandirian Ekonomi","B.J. Habibie","Dari Insinyur Pesawat Jerman ke Presiden: Kisah Habibie dan IPTN","Insinyur di Jerman; Memimpin IPTN dan N250; Presiden 1998-1999."],
+["Tokoh Sejarah","Tokoh Bangsa & Kemandirian Ekonomi","Mohammad Hatta","Dari Mahasiswa Rotterdam ke Bapak Koperasi Indonesia","Wakil Presiden 1945-1956; Dikenal sebagai Bapak Koperasi; Cerita sepatu Bally yang tak sempat terbeli sering diceritakan."],
+["Tokoh Sejarah","Tokoh Bangsa & Kemandirian Ekonomi","Sri Sultan Hamengkubuwono IX","Raja Jawa yang Serahkan Hartanya untuk Republik","Wakil Presiden 1973-1978; Dikenal menyumbang keraton untuk republik pada masa revolusi; Menteri di awal kemerdekaan."],
+["Tokoh Sejarah","Tokoh Bangsa & Kemandirian Ekonomi","Sjafruddin Prawiranegara","Ketua PDRI dan Pencetus Oeang Republik: Kisah Menkeu Sjafruddin","Ketua PDRI 1948-1949; Mencetak Oeang Republik Indonesia; Gubernur pertama Bank Indonesia."],
+["Tokoh Sejarah","Tokoh Bangsa & Kemandirian Ekonomi","Djuanda Kartawidjaja","Deklarasi Djuanda 1957: Bagaimana Laut Indonesia Jadi Milik Bersama","Perdana Menteri Indonesia terakhir; Deklarasi Djuanda 13 Desember 1957; Menyatukan wilayah laut Indonesia."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Thomas Edison","Seribu Kali Gagal Sebelum Bola Lampu? Fakta dan Mitos Edison","Memegang lebih dari 1.000 paten AS; Perusahaan yang kemudian menjadi General Electric; Rival Tesla di perang arus."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Nikola Tesla","Jenius yang Meninggal Miskin: Perang Arus dan Pelajaran Bisnis Tesla","AC (arus bolak-balik); Bekerja sama dengan Westinghouse; Wafat 1943 di sebuah kamar hotel New York."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Alexander Graham Bell","Paten Telepon dan Perlombaan Satu Jam: Kisah Bell dan Gray","Paten telepon Maret 1876; Elisha Gray mengajukan caveat pada hari yang sama; Perusahaan Bell berkembang menjadi AT&T."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Wright Bersaudara","Dua Tukang Sepeda Bikin Pesawat Pertama: Kisah Wright Brothers","Penerbangan di Kitty Hawk 17 Desember 1903; Memiliki toko sepeda di Dayton; Sengketa paten berkepanjangan."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Johannes Gutenberg","Mesin Cetak yang Hampir Bangkrutkan Penemunya","Mesin cetak sekitar 1440; Utang kepada Johann Fust; Alkitab Gutenberg sekitar 1455."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Charles Goodyear","Hidup Miskin Demi Karet: Kisah Penemu Vulkanisasi","Menemukan vulkanisasi 1839; Berkali-kali terlilit utang; Merek Goodyear dinamai untuk menghormatinya (bukan didirikan olehnya)."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Tim Berners-Lee","Gratiskan Web demi Dunia: Keputusan Pencipta WWW","Menciptakan World Wide Web 1989-1991 di CERN; CERN merilis teknologi web ke domain publik 1993; Tidak mematenkan penemuannya."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Linus Torvalds","Pelajar Finlandia yang Bikin Linux dan Menggerakkan Internet","Linux diumumkan Agustus 1991; Menciptakan Git 2005; Linux menjalankan sebagian besar server dunia."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Jonas Salk","Vaksin Polio Tanpa Paten: Kisah Jonas Salk","Vaksin polio diumumkan 1955; Menolak mematenkan vaksin; Mendirikan Salk Institute."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","Willis Carrier","Penemu AC yang Mengubah Cara Dunia Hidup dan Bekerja","Menemukan sistem pengatur udara modern 1902; Mendirikan Carrier Corporation 1915; Dampak pada urbanisasi dan produktivitas."],
+["Tokoh Sejarah","Penemu yang Mengubah Dunia","George Eastman","Kamera Kodak yang Bikin Dunia Gila Foto","Kodak diluncurkan 1888 dengan slogan You press the button, we do the rest; Eastman Kodak menjadi raksasa; Menyumbang untuk pendidikan dan kesehatan."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Henry Ford","Gaji 5 Dolar Sehari: Taruhan Ford yang Ternyata Menguntungkan","Januari 1914: gaji 5 dolar sehari dengan 8 jam kerja; Turn over karyawan turun; Memungkinkan pekerja mampu membeli mobil."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","VOC","VOC: Perusahaan Dagang yang Jadi Pelopor Saham Dunia dan Menjajah Nusantara","VOC berdiri 1602; Disebut perusahaan publik pertama; Bubar 1799."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Richard Nixon","Nixon Shock 1971: Hari Dolar Lepas dari Emas","15 Agustus 1971; Mengakhiri konversi dolar ke emas; Berakhirnya sistem Bretton Woods."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Plaza Accord","Kesepakatan 1985 yang Melemahkan Dolar dan Mengguncang Jepang","September 1985 di Hotel Plaza, New York; Dolar dilemahkan terhadap yen dan mark; Jepang kemudian mengalami gelembung aset."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Krisis Baht 1997","2 Juli 1997: Hari Baht Dibiarkan Mengambang dan Dimulainya Krisis Asia","Thailand melepas patokan baht Juli 1997; Krisis menjalar ke Indonesia, Korea; Dana IMF puluhan miliar dolar."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","George Marshall","Marshall Plan: Cara AS Membangun Eropa Setelah Perang","Diumumkan 1947; Sekitar 13 miliar dolar bantuan 1948-1952; Mendorong pemulihan ekonomi Eropa Barat."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Hiperinflasi Weimar","1923: Roti Seharga Satu Gerobak Uang di Jerman","Hiperinflasi Jerman 1923; Mark kehilangan nilainya secara ekstrem; Puncaknya sekitar akhir 1923."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Sjafruddin Prawiranegara","Gunting Syafruddin 1950: Ketika Uang Dipotong Dua","Maret 1950 pemotongan nilai uang; Uang bernilai di atas 2,50 rupiah dipotong separuh; Tujuan menekan inflasi dan mengisi kas negara."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Raden Bei Aria Wirjaatmadja","Bank Rakyat Indonesia Lahir dari Lumbung Purwokerto: Kisah Awal BRI","Didirikan 1895 di Purwokerto; Awalnya Hulp en Spaarbank; BRI kini bank besar Indonesia."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Harry Dexter White & Keynes","Bretton Woods 1944: Siapa yang Menciptakan IMF dan Bank Dunia?","Konferensi Juli 1944; IMF dan Bank Dunia dibentuk; Perdebatan Keynes vs White."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","OPEC","Embargo Minyak 1973: Ketika Harga Melonjak Empat Kali Lipat","Oktober 1973; Harga minyak naik sekitar empat kali lipat dalam beberapa bulan; Memicu krisis energi dan stagflasi."],
+["Tokoh Sejarah","Momen yang Mengubah Ekonomi Dunia","Sam Brannan","Jual Sekop di Demam Emas California: Orang yang Kaya Bukan Penambang","1848: Brannan menyebarkan kabar emas dan menguasai toko perbekalan; Konon jadi jutawan pertama California; Pelajaran jual alat saat demam emas."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Elizabeth Holmes","Theranos: Startup Tes Darah Rp Miliaran Dolar yang Ternyata Bohong","Theranos didirikan 2003; Valuasi sekitar 9 miliar dolar (2014); Holmes divonis penipuan investor Januari 2022."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Sam Bankman-Fried","FTX Runtuh dalam Seminggu: Kisah Raja Kripto yang Divonis 25 Tahun","FTX bangkrut November 2022; Divonis 25 tahun penjara Maret 2024; Dana nasabah disalahgunakan menurut pengadilan."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Bernie Madoff","Skema Ponzi 65 Miliar Dolar yang Menipu Selama Puluhan Tahun","Ditangkap Desember 2008; Divonis 150 tahun penjara; Korban termasuk yayasan dan perorangan."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Jeffrey Skilling & Enron","Enron: Perusahaan Energi Terbaik Versi Fortune yang Berakhir Bangkrut","Enron bangkrut Desember 2001; Skandal akuntansi; Arthur Andersen runtuh akibat kasus ini."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Markus Braun & Wirecard","Wirecard: Dari Bintang Fintech Jerman ke Skandal 1,9 Miliar Euro yang Hilang","Juni 2020 diakui tidak ada kas 1,9 miliar euro; Wirecard bangkrut; Markus Braun diadili."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Adam Neumann","WeWork Gagal IPO: Dari Valuasi 47 Miliar Dolar Jatuh ke Kebangkrutan","Valuasi sekitar 47 miliar dolar (2019); IPO dibatalkan 2019; WeWork mengajukan kebangkrutan November 2023."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Do Kwon","Terra Luna: Kripto 40 Miliar Dolar yang Lenyap dalam Hitungan Hari","Mei 2022: UST kehilangan patokan dolar; Sekitar 40 miliar dolar nilai pasar hilang; Do Kwon mengaku bersalah di AS 2025."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Carlos Ghosn","Kabur Dalam Kotak Alat Musik: Drama Bos Nissan yang Dibui","Ditangkap Tokyo November 2018; Kabur ke Lebanon Desember 2019; Dakwaan pelanggaran keuangan (diperdebatkan Ghosn)."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Billy McFarland","Fyre Festival: Festival Mewah yang Berakhir Penipuan","Festival 2017 di Bahama gagal; McFarland divonis enam tahun penjara 2018; Dokumenter Netflix dan Hulu."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Volkswagen","Dieselgate: Skandal Emisi yang Menelan Puluhan Miliar Dolar","Skandal terbongkar September 2015; VW mengaku memasang perangkat pengakali uji emisi; Denda dan kompensasi puluhan miliar dolar."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Nick Leeson","Satu Trader Bikin Bank Tertua Inggris Bangkrut: Kisah Barings","Barings runtuh Februari 1995; Kerugian sekitar 827 juta pound; Leeson dipenjara di Singapura."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Bill Hwang","Archegos: Hilang 20 Miliar Dolar dalam Dua Hari","Maret 2021: margin call bank; Menggunakan swap untuk menyembunyikan posisi; Hwang divonis 18 tahun 2024."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Luckin Coffee","Pesaing Starbucks di Tiongkok yang Ketahuan Palsukan Penjualan","Luckin Coffee berdiri 2017; April 2020: mengaku memalsukan sekitar 300 juta dolar penjualan; Delisting lalu restrukturisasi."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Xu Jiayin & Evergrande","Evergrande: Raksasa Properti Tiongkok dengan Utang 300 Miliar Dolar","Gagal bayar 2021; Liabilitas sekitar 300 miliar dolar; Dilikuidasi oleh pengadilan Hong Kong Januari 2024."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Byju Raveendran","Byju's: Unicorn Edtech India yang Valuasinya Anjlok Drastis","Valuasi puncak sekitar 22 miliar dolar; Sengketa dengan kreditur dan auditor; Masuk proses insolvensi."],
+["Kejatuhan & Pelajaran","Skandal & Penipuan Keuangan","Vijay Shekhar Sharma","Paytm: Pelajaran dari Sanksi Regulator di Fintech India","Januari 2024: RBI membatasi Paytm Payments Bank; Saham jatuh tajam; Pelajaran kepatuhan."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Kodak","Menemukan Kamera Digital Tapi Memilih Diam: Kenapa Kodak Bangkrut","Insinyur Kodak membuat kamera digital pertama 1975; Kodak mengajukan kebangkrutan Januari 2012; Contoh kegagalan beradaptasi."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Nokia","Dari Raja Ponsel Dunia ke Terlupakan: Kenapa Nokia Kalah dari iPhone","Pangsa pasar ponsel terbesar di dunia sampai sekitar 2011; Divisi ponsel dijual ke Microsoft 2013 sekitar 7,2 miliar dolar; Nokia beralih ke jaringan."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Blockbuster","Pernah Punya 9.000 Toko, Sekarang Tinggal Satu: Kisah Blockbuster","Blockbuster menolak membeli Netflix; Bangkrut September 2010; Satu toko tersisa di Bend, Oregon."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","BlackBerry","Dari Simbol Eksekutif ke Hampir Hilang: Jatuhnya BlackBerry","BlackBerry mendominasi smartphone bisnis pada akhir 2000-an; iPhone 2007 mengubah pasar; Kini fokus ke perangkat lunak keamanan."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Toys R Us","Toko Mainan Legendaris yang Ditelan Utang dan E-Commerce","Mengajukan kebangkrutan 2017; Leveraged buyout 2005; Menutup ratusan toko di AS."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Yahoo","Menolak Tawaran Microsoft 44,6 Miliar Dolar: Kesalahan Terbesar Yahoo","2008: Microsoft menawar sekitar 44,6 miliar dolar; Yahoo menolak; Dijual ke Verizon 2017 sekitar 4,5 miliar dolar."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Myspace","Pernah Lebih Besar dari Facebook, Lalu Hilang: Kisah Myspace","Didirikan 2003; News Corp membeli 2005 sekitar 580 juta dolar; Dijual 2011 sekitar 35 juta dolar."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Thomas Cook","Agen Perjalanan Tertua di Dunia Runtuh 2019","Berdiri 1841; Likuidasi September 2019; Ratusan ribu wisatawan terdampak."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Lehman Brothers","Bank Investasi 158 Tahun yang Tumbang dalam Semalam: Kisah Lehman","Bangkrut 15 September 2008 dengan aset sekitar 600 miliar dolar; Kebangkrutan terbesar dalam sejarah AS; Dick Fuld sebagai CEO."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Pets.com","Maskot Boneka Kaus Kaki dan Gelembung Dot-Com yang Meledak","IPO Februari 2000; Dilikuidasi November 2000; Contoh euforia dot-com."],
+["Kejatuhan & Pelajaran","Perusahaan Besar yang Tumbang","Sears","Dari Katalog Terbesar Amerika ke Kebangkrutan: Kisah Sears","Sears berdiri 1886; Kebangkrutan Oktober 2018; Persaingan dengan Walmart dan e-commerce."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Krisis Moneter 1997-1998","Rupiah Dari 2.500 ke 16.800 per Dolar: Apa yang Terjadi di 1998?","Rupiah terpuruk dari sekitar 2.400 per dolar pertengahan 1997 hingga sekitar 16.800 awal 1998; IMF masuk Oktober 1997; Inflasi 1998 sekitar 58%."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Soedradjad Djiwandono","Gubernur BI di Tengah Badai Krisis 1997: Keputusan yang Diperdebatkan","Gubernur BI 1993-1998; Menghadapi krisis nilai tukar; Dipecat Februari 1998."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Gideon Gono","Zimbabwe dan Uang 100 Triliun: Kisah Hiperinflasi","Hiperinflasi Zimbabwe 2008; Uang pecahan 100 triliun dolar Zimbabwe; Gubernur bank sentral Gideon Gono."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Isaac Newton","Ilmuwan Terbesar Pun Kalah di Gelembung South Sea","Isaac Newton rugi besar di South Sea Bubble 1720; Dilaporkan rugi sekitar 20.000 pound; Pelajaran euforia pasar."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Tulip Mania","Satu Umbi Bunga Seharga Rumah: Gelembung Tulip Belanda","Puncak sekitar 1637; Harga umbi melonjak lalu ambruk; Dianggap gelembung spekulatif pertama (ada perdebatan sejarawan)."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Krisis 2008","Kenapa Krisis Subprime AS Menyebar ke Seluruh Dunia?","Pemicu kredit perumahan subprime AS; Lehman bangkrut September 2008; Rescue lewat TARP sekitar 700 miliar dolar."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Black Monday 1987","Dow Jones Turun 22% dalam Sehari: Hari Paling Gila di Wall Street","19 Oktober 1987; Dow turun sekitar 22,6%; Memicu pengenalan circuit breaker."],
+["Kejatuhan & Pelajaran","Krisis & Gelembung Ekonomi","Krisis Utang Yunani","Yunani Hampir Keluar dari Euro: Apa Penyebabnya?","Krisis utang 2009-2018; Tiga paket bailout; Rasio utang melebihi 170% PDB."],
+["Kejatuhan & Pelajaran","Miliarder & Taipan yang Jatuh","Eike Batista","Dari Orang Terkaya Ke-7 Dunia ke Nyaris Bangkrut: Kisah Eike Batista","Pernah masuk jajaran orang terkaya dunia sekitar 2012; Grup EBX runtuh 2013; Hukuman atas manipulasi pasar."],
+["Kejatuhan & Pelajaran","Miliarder & Taipan yang Jatuh","Vijay Mallya","Raja Kingfisher: Dari Pesta Mewah ke Buronan","Kingfisher Airlines berhenti beroperasi 2012; Utang bank besar; Melarikan diri ke Inggris (laporan)."],
+["Kejatuhan & Pelajaran","Miliarder & Taipan yang Jatuh","Anil Ambani","Dari Satu Pohon Keluarga ke Dua Kerajaan: Kejatuhan Anil Ambani","Terpisah dari Mukesh Ambani 2005; Reliance ADAG terlilit utang; Kekayaan menyusut sangat tajam."],
+["Kejatuhan & Pelajaran","Miliarder & Taipan yang Jatuh","Aburizal Bakrie","Kejatuhan Saham Bakrie 2008: Apa yang Terjadi?","Saham Grup Bakrie jatuh tajam 2008; Aburizal Bakrie ketua Kadin; Bukti dan perselisihan hukum terkait Lapindo (faktual saja)."],
+["Kejatuhan & Pelajaran","Miliarder & Taipan yang Jatuh","Bank Summa & Astra","Utang 1992 Memaksa Keluarga Soeryadjaya Melepas Astra","Bank Summa mengalami kesulitan 1992; Soeryadjaya melepas saham Astra; Cikal bakal Adaro dan Saratoga."],
+["Kejatuhan & Pelajaran","CEO Turnaround & Kebangkitan","Satya Nadella","Mengubah Microsoft Jadi Raksasa Cloud: Strategi Satya Nadella","CEO Microsoft sejak 2014; Fokus ke cloud Azure dan growth mindset; Nilai pasar Microsoft melonjak triliunan dolar."],
+["Kejatuhan & Pelajaran","CEO Turnaround & Kebangkitan","Bob Iger","Membeli Pixar, Marvel, Lucasfilm: Strategi Akuisisi Bob Iger","CEO Disney 2005-2020 dan kembali 2022; Pixar sekitar 7,4 miliar dolar, Marvel sekitar 4 miliar dolar, Lucasfilm sekitar 4,05 miliar dolar."],
+["Kejatuhan & Pelajaran","CEO Turnaround & Kebangkitan","Alan Mulally","Menolak Dana Talangan, Menyelamatkan Ford dari Bangkrut","CEO Ford 2006-2014; Meminjam sekitar 23,6 miliar dolar sebelum krisis 2008; Ford tidak memerlukan dana talangan pemerintah AS."],
+["Kejatuhan & Pelajaran","CEO Turnaround & Kebangkitan","Lou Gerstner","Gajah Bisa Menari: Menyelamatkan IBM dari Ambang Kehancuran","CEO IBM 1993-2002; Memilih tidak memecah IBM; Buku Who Says Elephants Can't Dance?."],
+["Kejatuhan & Pelajaran","CEO Turnaround & Kebangkitan","Jack Welch","Kontroversi Manajemen Jack Welch: Hebat atau Merusak?","CEO General Electric 1981-2001; Nilai pasar GE tumbuh drastis; Metode ranking karyawan (rank and yank) dikritik."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Greg Becker","Silicon Valley Bank Runtuh dalam 48 Jam: Bank Run Era Media Sosial","10 Maret 2023 SVB ditutup regulator; Aset sekitar 209 miliar dolar; Nasabah menarik sekitar 42 miliar dolar dalam sehari (laporan)."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Credit Suisse","Bank Swiss 167 Tahun Dijual ke UBS dalam Akhir Pekan","Maret 2023 UBS membeli Credit Suisse sekitar 3 miliar franc Swiss; Dibentuk 1856; Kepercayaan nasabah merosot setelah beberapa skandal."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Bear Stearns","Dijual 2 Dolar per Saham: Detik-Detik Runtuhnya Bear Stearns","Maret 2008 dijual ke JPMorgan awalnya 2 dolar per saham lalu 10 dolar; Dibantu fasilitas dari The Fed; Awal dari krisis 2008."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Hanjin Shipping","Raksasa Kapal Kontainer Korea yang Tiba-Tiba Bangkrut 2016","Mengajukan kebangkrutan Agustus 2016; Kapal terkatung-katung di laut; Rantai pasok global terganggu."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Sritex","Raja Tekstil Solo yang Dinyatakan Pailit: Kisah Sritex","Sritex (Sri Rejeki Isman) berdiri 1966 di Solo; Dinyatakan pailit Oktober 2024 oleh pengadilan niaga Semarang; Memasok seragam militer."],
+["Kejatuhan & Pelajaran","Bank & Perusahaan Tumbang Modern","Gibran Huzaifah","eFishery: Startup Budidaya Ikan yang Diduga Palsukan Laporan Keuangan","Penyelidikan internal akhir 2024 mengindikasikan penggelembungan pendapatan (laporan); Pendiri pernah dinobatkan sebagai pengusaha muda inspiratif; Gunakan kata dugaan sesuai proses hukum."],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Purbaya Yudhi Sadewa","Dicopot Mendadak dari Kursi Menkeu: Kilas Balik Gaya Blak-blakan Purbaya","Dilantik Menkeu September 2025 menggantikan Sri Mulyani; Dicopot 14 September 2026 dan digantikan Suahasil Nazara (Keppres 97/P/2026); Alasan resmi belum dijelaskan, jangan berspekulasi.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Suahasil Nazara","Menkeu Baru Suahasil Nazara: Apa Rekam Jejak dan PR Ekonominya?","Sebelumnya Wakil Menteri Keuangan; Menjadi Menkeu mulai September 2026; Perlu cek riwayat jabatan resmi di situs Kemenkeu.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Pandu Sjahrir","Chief Investment Officer Danantara Mundur: Apa yang Diketahui Publik?","Mundur efektif 30 November 2026 dengan alasan fokus keluarga; Rosan Roeslani mengambil alih langsung Danantara Investment Management; Hindari spekulasi di luar pernyataan resmi.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Danantara","Danantara: Dana Kelolaan Negara yang Sering Jadi Perbincangan, Ini Cara Kerjanya","Diluncurkan Februari 2025; Mengelola aset BUMN; Perlu cek angka dana kelolaan terbaru.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Dedi Mulyadi","Gubernur Konten yang Pangkas Anggaran Iklan Rp 50 Miliar Jadi Rp 3 Miliar","Gubernur Jawa Barat sejak Februari 2025; Mengaku anggaran media turun dari sekitar Rp 50 miliar ke sekitar Rp 3 miliar (klaim); Profil di Financial Times September 2026.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Forbes 2026","Daftar Miliarder Dunia 2026: Rekor 3.428 Orang, Siapa Nomor Satu?","Forbes per 1 Maret 2026: 3.428 miliarder dengan total sekitar 20,1 triliun dolar; Elon Musk nomor satu sekitar 839 miliar dolar; Peringkat berubah tiap hari.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","Jensen Huang","Kekayaan Bos Nvidia Naik Turun Karena AI: Apa yang Terjadi?","Forbes November 2026 mencatat sekitar 162,2 miliar dolar di peringkat 8; Saham Nvidia tertekan kekhawatiran belanja AI; Peringkat dan nilai berubah cepat.",1],
+["Viral Terkini","Ekonomi & Kebijakan Lagi Panas","50 Orang Terkaya Indonesia","50 Orang Terkaya RI Punya Rp 5.000 Triliun Lebih: Siapa Saja?","Total kekayaan 50 orang terkaya dilaporkan lebih dari Rp 5.000 triliun (laporan media 2026); Peringkat berganti tiap bulan, cek edisi terbaru; Robert Budi Hartono nomor satu versi CNN Indonesia Desember 2026.",1],
+["Viral Terkini","Cuan dari Media Sosial","Burhanuddin","Eks Driver Online di Malang Dapat Rp 170 Juta per Bulan dari TikTok Affiliate","Dilaporkan Times Indonesia 5 Juli 2026; Penghasilan sekitar Rp 170-200 juta per bulan (klaim pribadi); Perlu cek ulang konfirmasi.",1],
+["Viral Terkini","Cuan dari Media Sosial","Logan Walter","Putus Kuliah, Jadi Jutawan dari TikTok Shop: Kisah Logan Walter","Dilaporkan Fortune 11 Mei 2026; Berhenti kuliah untuk berjualan di TikTok Shop; Angka penghasilan klaim pribadi.",1],
+["Viral Terkini","Cuan dari Media Sosial","Zach Dunn","Mulai dari 15 Ribu Dolar, 65% Omzet dari TikTok Shop: Kisah Mad Hatter","Dilaporkan Entrepreneur 6 Agustus 2026; Modal awal sekitar 15.000 dolar; Sekitar 65% pendapatan dari TikTok Shop (klaim).",1],
+["Viral Terkini","Cuan dari Media Sosial","Forbes 30 Under 30 Asia 2026","Anak Muda Indonesia di Forbes 30 Under 30 Asia 2026: Siapa Mereka?","Daftar 2026 memuat No Na, Tiara Andini, Erika Richardo dan Medy Renaldy dari Indonesia; Kategori berbeda-beda; Cek daftar resmi Forbes.",1],
+["Viral Terkini","Cuan dari Media Sosial","Emtek & DCI Indonesia","Saham Naik, Kekayaan Pemiliknya Ikut Melonjak: Kisah Eddy Sariaatmadja dan Toto Sugiri","Eddy Kusnadi Sariaatmadja kembali ke daftar orang terkaya RI karena saham Emtek naik; DCI Indonesia dikendalikan Toto Sugiri dan Theodore Rachmat; Angka berubah mengikuti harga saham.",1],
+["Viral Terkini","Teknologi & AI Terkini","Demis Hassabis","Dari Juara Catur Remaja ke Peraih Nobel dan Bos DeepMind","Pendiri DeepMind 2010; Google membeli sekitar 2014; Nobel Kimia 2024 untuk AlphaFold (bersama John Jumper dan David Baker).",1],
+["Viral Terkini","Teknologi & AI Terkini","Aravind Srinivas","Dari Mahasiswa Riset ke CEO Perplexity: Startup Pencari AI","Perplexity didirikan 2022; Valuasi naik cepat berdasarkan putaran pendanaan; Cek angka terbaru.",1],
+["Viral Terkini","Teknologi & AI Terkini","Greg Brockman","Putus Kuliah MIT, Jadi Salah Satu Pendiri OpenAI: Peran Greg Brockman","Co-founder OpenAI 2015; Sebelumnya CTO Stripe; Presiden OpenAI.",1],
+["Viral Terkini","Teknologi & AI Terkini","Dario Amodei","Dari Fisikawan ke CEO Anthropic: Kisah Dario Amodei","Co-founder dan CEO Anthropic (didirikan 2021); Sebelumnya di OpenAI dan Baidu dan Google Brain; Fokus pada keselamatan AI.",1],
+["Sosial & Filantropi","Filantropis Dunia","Chuck Feeney","Miliarder yang Diam-Diam Menyumbangkan Seluruh Hartanya","Pendiri Duty Free Shoppers; Atlantic Philanthropies menyumbang sekitar 8 miliar dolar; Wafat Oktober 2023."],
+["Sosial & Filantropi","Filantropis Dunia","Yvon Chouinard","Pendiri Patagonia yang Serahkan Perusahaannya untuk Selamatkan Bumi","September 2022: memindahkan kepemilikan Patagonia ke trust dan nonprofit; Laba disalurkan untuk isu lingkungan; Perusahaan bernilai sekitar 3 miliar dolar."],
+["Sosial & Filantropi","Filantropis Dunia","MacKenzie Scott","Sumbang Puluhan Miliar Dolar dengan Cara Tidak Biasa","Cerai dari Jeff Bezos 2019; Total donasi melewati sekitar 19 miliar dolar menurut pengumuman 2024-2025; Memberi tanpa syarat ketat."],
+["Sosial & Filantropi","Filantropis Dunia","Bill & Melinda Gates","Yayasan Gates: Berapa Uang yang Diberikan untuk Dunia?","Yayasan didirikan 2000; Fokus pada kesehatan global dan pendidikan; Rencana menutup yayasan pada 2045 dengan dana puluhan miliar."],
+["Sosial & Filantropi","Filantropis Dunia","Warren Buffett","Giving Pledge: Janji Orang Terkaya Menyumbangkan Mayoritas Hartanya","Giving Pledge 2010 bersama Bill Gates dan Melinda; Buffett menyumbangkan sebagian besar kekayaannya; Perlu cek total donasi terkini."],
+["Sosial & Filantropi","Filantropis Dunia","Jamsetji Tata","Bapak Industri India yang Bangun Lembaga Ilmu dan Rumah Sakit","Pendiri Tata Group 1868; Mendirikan Indian Institute of Science (inisiatif); Membangun Hotel Taj Mahal Palace di Mumbai 1903."],
+["Sosial & Filantropi","Dermawan Indonesia","Tahir","Menyumbang Ratusan Miliar untuk Kesehatan dan Pendidikan: Kisah Dato Sri Tahir","Tahir Foundation; Ikut mendanai program kesehatan global; Pernah masuk daftar Forbes Heroes of Philanthropy Asia."],
+["Sosial & Filantropi","Dermawan Indonesia","Dompet Dhuafa","Dari Koran Republika ke Lembaga Zakat Raksasa: Kisah Dompet Dhuafa","Berdiri 1993 dari inisiatif wartawan Republika; Mengelola zakat, infak dan wakaf; Program kesehatan dan pendidikan."],
+["Sosial & Filantropi","Dermawan Indonesia","Kitabisa","Dari Urunan Online ke Platform Donasi Terbesar: Kisah Kitabisa","Didirikan 2013 oleh Alfatih Timur; Menggalang dana publik online; Mengelola donasi ratusan miliar (perlu cek)."],
+["Sosial & Filantropi","Filantropis Dunia Lainnya","Azim Premji","Menyumbang Puluhan Miliar Dolar: Kisah Premji dan Yayasan Pendidikan","Menyumbangkan saham Wipro ke yayasannya; Total donasi dilaporkan sekitar 21 miliar dolar (verifikasi); Fokus pendidikan di India."],
+["Sosial & Filantropi","Filantropis Dunia Lainnya","Li Ka-shing","Anak Kedua Saya Adalah Yayasan: Cara Li Ka-shing Berbagi Kekayaan","Li Ka-shing Foundation didirikan 1980; Pernah menyatakan sepertiga kekayaan untuk yayasan; Menyumbang untuk pendidikan dan kesehatan."]
+];
+const BASE=RAW.map((r,i)=>({id:"b"+i,c:r[0],t:r[1],n:r[2],j:r[3],f:r[4],v:!!r[5]}));
+const GEN=`#Politik/Indonesia
+Prabowo Subianto|Presiden RI sejak 2024, juga punya latar bisnis
+Soekarno|proklamator dan presiden pertama RI
+Mohammad Hatta|proklamator, dikenal sebagai Bapak Koperasi
+B.J. Habibie|insinyur pesawat, presiden ketiga RI
+Sri Mulyani|ekonom, mantan Menteri Keuangan RI
+#Politik/Asia
+Lee Kuan Yew|perdana menteri pertama Singapura
+Mahathir Mohamad|lama memimpin Malaysia sebagai PM
+Narendra Modi|PM India, masa kecilnya lekat dengan kios teh
+Park Chung-hee|pemimpin era industrialisasi Korea Selatan
+#Politik/Dunia
+Barack Obama|presiden ke-44 Amerika Serikat
+Nelson Mandela|presiden Afrika Selatan setelah 27 tahun dipenjara
+Lula da Silva|mantan buruh yang jadi presiden Brasil
+#Tokoh Sejarah/Ekonomi Dunia
+John D. Rockefeller|pendiri Standard Oil
+Andrew Carnegie|raja baja dan filantropis
+Mansa Musa|penguasa Mali yang terkenal sangat kaya
+Adam Smith|penulis The Wealth of Nations
+#Pendiri Perusahaan/Teknologi Dunia
+Bill Gates|pendiri Microsoft bersama Paul Allen
+Mark Zuckerberg|pendiri Facebook dari asrama Harvard
+Jeff Bezos|memulai Amazon sebagai toko buku online
+Larry Page|pendiri Google bersama Sergey Brin
+Larry Ellison|pendiri Oracle
+Sam Altman|pimpinan OpenAI
+Jan Koum|imigran yang ikut mendirikan WhatsApp
+Brian Chesky|pendiri Airbnb bersama dua rekannya
+Daniel Ek|pendiri Spotify
+Melanie Perkins|pendiri Canva
+#Pendiri Perusahaan/China
+Lei Jun|pendiri Xiaomi
+Pony Ma|pendiri Tencent
+Zhang Yiming|pendiri ByteDance, induk TikTok
+Wang Chuanfu|pendiri BYD
+#Pebisnis/Indonesia
+Sudono Salim|pendiri Salim Group
+William Soeryadjaya|pendiri Astra
+Ciputra|pengembang properti dan penggerak wirausaha
+Nurhayati Subakat|pendiri perusahaan kosmetik Wardah
+Martha Tilaar|pelopor bisnis kecantikan lokal
+Sukanto Tanoto|pendiri grup usaha RGE
+#Pebisnis/Asia & Dunia
+Li Ka-shing|pengusaha Hong Kong, awalnya produsen plastik
+Dhirubhai Ambani|pendiri Reliance, pernah bekerja di Aden
+Ratan Tata|pemimpin lama Tata Group
+Richard Branson|pendiri Virgin Group
+Ingvar Kamprad|pendiri IKEA
+Amancio Ortega|pendiri Zara
+#Artis/Indonesia
+Agnez Mo|penyanyi yang mulai sejak anak-anak
+Raditya Dika|penulis blog yang merambah film
+Deddy Corbuzier|dari pesulap ke podcaster
+Iko Uwais|atlet silat yang jadi aktor internasional
+Rich Brian|rapper muda yang mendunia lewat internet
+#Artis/Hollywood & Musik
+Rihanna|penyanyi, pendiri Fenty Beauty
+Jay-Z|rapper yang jadi pengusaha
+Dwayne Johnson|dari pegulat ke aktor
+Jackie Chan|aktor laga yang mulai dari pemeran pengganti
+Keanu Reeves|aktor yang dikenal hidup sederhana
+Selena Gomez|artis, pendiri Rare Beauty
+#Artis/Korea
+BTS|grup dari agensi kecil yang mendunia
+BLACKPINK|grup dengan banyak kontrak brand global
+PSY|penyanyi Gangnam Style
+#Film & Animasi/Kreator Dunia
+Walt Disney|perintis animasi yang pernah bangkrut
+Steven Spielberg|sutradara film laris
+Hayao Miyazaki|pendiri bersama Studio Ghibli
+Sylvester Stallone|bertahan ingin membintangi naskah Rocky buatannya
+#Kreator Viral/Dunia
+PewDiePie|kreator YouTube asal Swedia
+Khaby Lame|buruh pabrik yang viral di TikTok
+Emma Chamberlain|kreator yang membuka bisnis kopi
+Kai Cenat|streamer populer Amerika
+#Kreator Viral/Indonesia
+Atta Halilintar|kreator YouTube dan pebisnis
+Jerome Polin|kreator edukasi matematika
+Baim Wong|aktor yang aktif sebagai kreator
+Ria Ricis|kreator YouTube
+#Atlet/Sepak Bola
+Lionel Messi|bintang Argentina, kecilnya perlu terapi hormon
+Kylian Mbappé|bintang muda Prancis
+Sadio Mané|dari desa di Senegal, dikenal dermawan
+#Atlet/Olahraga Dunia
+Michael Jordan|legenda basket dengan merek Air Jordan
+Mike Tyson|petinju yang pernah bangkrut
+Tiger Woods|bintang golf dunia
+Lewis Hamilton|juara dunia Formula 1
+Susi Susanti|peraih emas Olimpiade 1992
+#Investor/Pasar Saham
+Charlie Munger|rekan Warren Buffett
+Peter Lynch|manajer investasi terkenal
+Lo Kheng Hong|investor saham Indonesia
+George Soros|investor dan filantropis
+#Kuliner/Brand Global
+Ray Kroc|membesarkan jaringan McDonald's
+Momofuku Ando|penemu mi instan
+Zhang Yong|pendiri Haidilao
+Zhang Hongchao|pendiri Mixue
+#Otomotif/Dunia
+Henry Ford|pelopor lini produksi mobil
+Kiichiro Toyoda|perintis Toyota Motor
+Enzo Ferrari|pendiri Ferrari
+Chung Ju-yung|pendiri Hyundai
+#Fashion & Gaya/Dunia
+Coco Chanel|perancang yang tumbuh di panti asuhan
+Phil Knight|pendiri Nike
+Tadashi Yanai|pembesar Uniqlo
+#Gim & Hiburan/Dunia
+Shigeru Miyamoto|perancang gim legendaris Nintendo
+Gabe Newell|pendiri Valve
+Markus Persson|pembuat Minecraft
+#Ilmuwan & Penemu/Dunia
+Thomas Edison|penemu sekaligus pebisnis
+Nikola Tesla|penemu jenius yang wafat dalam kesulitan uang
+#Sosial & Filantropi/Dunia
+Muhammad Yunus|pelopor kredit mikro, peraih Nobel
+MacKenzie Scott|filantropis dengan donasi besar
+#Ilmuwan & Penemu/Dunia
+Marie Curie|ilmuwan peraih dua Nobel
+#Sosial & Filantropi/Dunia
+Chuck Feeney|miliarder yang menyumbangkan hampir seluruh hartanya`;
+const ANGLES=["Duit @ Dari Mana Sih? Tidak Sesimpel yang Kamu Kira!|Bongkar Mesin Cuan & Pengaruh @!|Kok @ Bisa Sebesar Itu? Ikuti Jejaknya!","Satu Momen yang Mengubah Hidup @ Selamanya!|Sebelum Momen Ini, Cerita @ Beda Banget!|Keputusan Nekat @ yang Jarang Dibahas!","@ Juga Pernah Mentok! Kamu Akan Menyerah?|Sisi Susah @ yang Tidak Masuk FYP Kamu!|Dihantam Masalah, Kok @ Masih Bertahan?","Curi 3 Jurus @ Sebelum Kamu Umur 25!|Dompet Tipis? Belajar dari @ Dulu!|3 Kebiasaan Mikir @ yang Bisa Kamu Tiru!","Sebelum Terkenal, @ Ternyata...|@ Sebelum Jadi Siapa-Siapa: Ngapain Aja?|Flashback! @ Waktu Belum Dilirik Orang"].map(s=>(n,i)=>s.split("|")[i%3].replace("@",n));
+const FOCUS=["sumber penghasilan atau pengaruh ekonominya","keputusan yang jadi titik balik","kegagalan dan cara bangkitnya","3 pelajaran keuangan yang bisa dipraktikkan anak muda","kehidupan sebelum terkenal"];
+const FIG=[];let GC,GT;GEN.split("\n").forEach(l=>{if(l[0]==="#")[GC,GT]=l.slice(1).split("/");else{const [n,f]=l.split("|");FIG.push({c:GC,t:GT,n,f:n+": "+f+"."})}});
+ANGLES.forEach((fn,a)=>FIG.forEach((g,i)=>BASE.push({...g,id:"g"+a+"_"+i,j:fn(g.n,i),a,v:false})));
+let limit=48,last="",found=[];
+const SCRIPTS={b7:`[HOOK]
+Bayangkan kamu memiliki kekayaan sebesar itu, sampai disebut triliuner dolar. Bukan rupiah, tetapi dolar. Pada Juni 2026, Elon Musk menjadi manusia pertama yang kekayaannya menembus 1 triliun dolar. Namun, orang yang sama ini pernah nyaris kehabisan segalanya. Bagaimana ceritanya? Simak sampai selesai, karena ada tiga pelajaran yang bisa langsung kamu terapkan.
+
+[MASA KECIL DI PRETORIA]
+Elon lahir pada tahun 1971 di Pretoria, Afrika Selatan. Sejak kecil ia gemar membaca dan senang mengutak-atik komputer. Pada usia 12 tahun, ia membuat gim bernama Blastar dan menjualnya seharga sekitar 500 dolar. Di usia yang sama, kebanyakan dari kita masih sibuk bermain, sementara ia sudah menjual kode program.
+Namun hidupnya tidak selalu mulus. Di sekolah, ia pernah menjadi korban perundungan. Pada tahun 1989 ia pindah ke Kanada, lalu melanjutkan kuliah di Amerika Serikat, di University of Pennsylvania. Modal utamanya bukan koneksi yang kuat, melainkan rasa ingin tahu yang besar.
+
+[ZIP2: TIDUR DI KANTOR]
+Pada tahun 1995, internet masih sangat baru. Elon bersama adiknya, Kimbal, mendirikan Zip2, yaitu direktori bisnis lengkap dengan peta untuk perusahaan koran. Sekarang idenya terdengar biasa, tetapi pada masa itu ide tersebut tergolong baru.
+Mereka hidup sangat hemat. Elon tidur di kantor dan mandi di tempat olahraga. Hasilnya, pada tahun 1999 Zip2 dibeli oleh Compaq sekitar 307 juta dolar, dan Elon memperoleh sekitar 22 juta dolar.
+Banyak orang pada titik ini memilih pensiun, membeli rumah, dan menikmati hidup. Elon justru memutar kembali seluruh uangnya ke usaha berikutnya.
+
+[PAYPAL: DICOPOT, TETAP UNTUNG]
+Ia mendirikan X.com, sebuah bank daring. Perusahaan ini kemudian bergabung dengan Confinity, yang selanjutnya dikenal sebagai PayPal. Lalu terjadi perubahan mendadak: pada tahun 2000, Elon dicopot dari kursi CEO ketika sedang berbulan madu.
+Meski begitu, ia masih memegang saham. Ketika eBay membeli PayPal pada tahun 2002 seharga 1,5 miliar dolar, Elon menerima lebih dari 100 juta dolar. Pelajaran sederhananya: kehilangan jabatan belum tentu berarti kehilangan segalanya.
+
+[ROKET YANG BERULANG KALI GAGAL]
+Pada tahun 2002, ia mendirikan SpaceX. Targetnya sangat berani: membuat roket yang lebih murah dan suatu hari membawa manusia ke Mars. Banyak orang menganggapnya tidak realistis.
+Awalnya memang berat. Roket Falcon 1 gagal pada tahun 2006, gagal lagi pada tahun 2007, dan gagal lagi pada tahun 2008. Tiga kali berturut-turut, sementara dananya semakin menipis.
+Pada saat yang sama, ada Tesla. Perlu diketahui, Elon bukan pendiri awal Tesla. Perusahaan itu didirikan oleh Martin Eberhard dan Marc Tarpenning. Elon masuk sebagai investor besar pada tahun 2004, lalu menjadi CEO pada tahun 2008. Tahun 2008 juga merupakan masa krisis global, dan Tesla pun nyaris bangkrut. Dua perusahaan, keduanya berada di ujung tanduk.
+
+[TITIK BALIK]
+September 2008, peluncuran keempat Falcon 1. Jika gagal lagi, kemungkinan besar semuanya berakhir. Dan akhirnya roket itu berhasil mencapai orbit. Tidak lama kemudian, NASA memberi SpaceX kontrak senilai sekitar 1,6 miliar dolar. Dari hampir tamat, perusahaan itu mendapat kesempatan baru.
+Tesla juga bertahan, lalu perlahan membuat mobil listrik menjadi produk yang diminati, bukan sekadar barang yang aneh.
+
+[KONTROVERSI DAN ANGKA YANG NAIK TURUN]
+Pada tahun 2022, Elon membeli Twitter sekitar 44 miliar dolar, lalu mengganti namanya menjadi X. Keputusan ini banyak diperdebatkan. Kamu boleh setuju, boleh juga tidak.
+Selanjutnya, pada Juni 2026, SpaceX tercatat di bursa. Kekayaan Elon menembus 1 triliun dolar, bahkan sempat mencapai puncak 1,32 triliun dolar menurut Bloomberg. Pada Agustus, angkanya turun di bawah 700 miliar dolar, lalu Oktober kembali ke sekitar 1,02 triliun dolar.
+Mengapa bisa naik turun setajam itu? Karena sebagian besar kekayaannya berbentuk saham, bukan uang tunai di rekening. Ketika harga saham bergerak, nilai kekayaannya ikut bergerak. Jadi, kaya di atas kertas tidak sama dengan memegang uang tunai.
+
+[3 PELAJARAN UNTUK KAMU]
+Pertama, miliki aset, jangan hanya mengandalkan gaji. Elon menjadi besar karena kepemilikan. Versi kamu bisa dimulai dari keterampilan, usaha kecil, atau investasi yang kamu pahami.
+Kedua, kegagalan adalah data. Ketika roketnya meledak tiga kali, yang dicari bukan siapa yang salah, melainkan apa yang perlu diperbaiki. Jika jualanmu sepi, periksa produknya, harganya, dan cara memasarkannya.
+Ketiga, berani boleh, asalkan dihitung. Elon pernah mempertaruhkan hampir semua yang ia miliki. Itu tidak wajib kamu tiru. Kamu belum tentu memiliki cadangan, jadi siapkan dana darurat terlebih dahulu, baru ambil risiko. Jangan sampai takut ketinggalan membuat kamu mempertaruhkan seluruh uang, termasuk uang kebutuhan sehari-hari.
+
+[PENUTUP]
+Elon bukan manusia yang sempurna, dan kamu tidak harus menjadi dia. Tetapi ada satu hal yang dekat dengan kita semua: orang yang kamu lihat di puncak hari ini, dulu pernah berada di fase diremehkan.
+Jadi, proyekmu yang sedang buntu itu, akan kamu tinggalkan atau kamu coba versi keempatnya? Tulis pendapatmu di kolom komentar. Subscribe Tauladan Story, sampai jumpa di kisah berikutnya.`};
+let extra=[],aired={},cat="Semua",theme="Semua",st="Semua",cur,tab="Naskah";
+const all=()=>[...extra,...BASE];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+aired=load("aired",{});extra=load("extra",[]);
+
+function chips(el,arr,val,set){el.replaceChildren(...arr.map(x=>{const b=document.createElement("button");b.textContent=x;b.setAttribute("aria-pressed",x===val);b.onclick=()=>set(x);return b}))}
+function render(){
+ const a=all(),cats=[...new Set(a.map(x=>x.c))];
+ const fill=(id,l,v,all)=>{$(id).replaceChildren(...l.map(x=>new Option(x==="Semua"?all:x,x)));$(id).value=v};
+ fill("cats",["Semua",...cats],cat,"Semua kategori");
+ fill("themes",["Semua",...new Set(a.filter(x=>cat==="Semua"||x.c===cat).map(x=>x.t))],theme,"Semua tema");
+ $("per").replaceChildren(...cats.map(c=>{const l=a.filter(x=>x.c===c),p=document.createElement("p");p.textContent=c+": "+l.filter(x=>aired[x.id]).length+" dari "+l.length+" tayang";return p}));
+ chips($("status"),["Semua","Belum tayang","Sudah dirender","Sudah tayang","Favorit"],st,x=>{st=x;render()});
+ const q=$("q").value.toLowerCase();
+ const f=a.filter(x=>(cat==="Semua"||x.c===cat)&&(theme==="Semua"||x.t===theme)&&(st==="Semua"||(st==="Favorit"?meta[x.id]?.fav:STAGES.includes(st)?stage(x.id)===st:(st==="Sudah tayang")===!!aired[x.id]))&&q.split(" ").every(w=>(x.j+" "+x.n+" "+x.c+" "+x.t).toLowerCase().includes(w)));
+ if($("sort").value==="Tokoh A-Z")f.sort((x,y)=>x.n.localeCompare(y.n));
+ found=f;dash(a);
+ const done=a.filter(x=>aired[x.id]).length;
+ $("stat").textContent=done+" sudah tayang, "+(a.length-done)+" belum ("+(100*done/a.length).toFixed(1)+"%). Hasil filter: "+f.length;
+ $("prog").style.width=100*done/a.length+"%";
+ const key=[cat,theme,st,q].join();if(key!==last){limit=48;last=key}
+ $("more").hidden=f.length<=limit;$("more").textContent="Tampilkan lagi ("+(f.length-limit)+" judul)";
+ $("list").replaceChildren(...f.slice(0,limit).map(x=>{
+  const d=document.createElement("article");d.className="item"+(aired[x.id]?" done":"");
+  d.innerHTML='<button class="thumb"><span></span><b></b></button><div class="meta"><small></small><button></button></div>';
+  d.querySelector("span").textContent=x.n;d.querySelector("b").textContent=x.j;
+  d.querySelector("small").textContent=x.c+", "+x.t+(x.v?" (data dicek)":" (cek ulang)");
+  d.querySelector(".thumb").onclick=()=>open(x);
+  const b=d.querySelector(".meta button");b.textContent=aired[x.id]?"Sudah tayang ✓":"Tandai tayang";b.setAttribute("aria-pressed",!!aired[x.id]);b.onclick=()=>toggle(x.id);
+  return d}));
+ if(!f.length)$("list").textContent="Belum ada judul di filter ini.";
+}
+function toggle(id){
+ const v=!aired[id];v?aired[id]=1:delete aired[id];save("aired",aired);render();if(cur)airLabel();
+ queue({t:"aired",id,v})
+}
+
+const VOICES=`PILIHAN SUARA (pilih di dropdown Voice AI Studio)
+- Puck: ceria, energik. Cocok gaya bercerita yang hangat dan ekspresif
+- Fenrir: antusias, semangat tinggi. Cocok kisah sukses yang menggebu
+- Charon: informatif, tenang. Cocok topik data dan sejarah ekonomi
+- Orus: tegas, mantap. Cocok topik politik atau kejatuhan
+- Zephyr: cerah, ringan. Cocok kisah anak muda dan kreator
+- Kore: tegas, jernih. Cocok narasi perempuan hebat atau serius
+Pengaturan: Model Gemini TTS, Temperature 1.0 (turunkan ke 0.7 kalau intonasi terlalu liar), satu pembicara (Single speaker).`;
+const DIR={hook:"Buka dengan penasaran dan energi tinggi, bisik tegang di kalimat pertama lalu naik di kalimat kejutan. Tempo cepat, jeda 0,5 detik sebelum fakta paling mengejutkan.",awal:"Nada hangat dan bercerita, tempo sedang, seperti cerita ke teman. Senyum terdengar di suara.",jatuh:"Nada merendah, lebih pelan dan serius, tekan kata kunci masalahnya. Jeda 1 detik sebelum kalimat penentu, tanpa dramatisasi berlebihan.",balik:"Tempo dan volume naik bertahap, antusias dan lega saat momen titik balik. Tahan jeda 1 detik sebelum hasil akhirnya.",uang:"Jelas, rapi, dan meyakinkan. Tempo sedang, ucapkan angka perlahan dan tegas, beri jeda singkat sesudah setiap angka penting.",pelajaran:"Hangat, mantap, memotivasi. Tekan nomor poin (satu, dua, tiga) dan beri jeda 0,7 detik antarpoin. Seperti kakak yang menasihati adik.",penutup:"Tenang lalu hangat dan menggugah, tempo melambat di kalimat terakhir. Ajakan subscribe diucapkan ramah dan santai, tersenyum.",umum:"Santai, jelas, dan bercerita. Tempo sedang, intonasi hidup, jeda alami di akhir kalimat."};
+function dirFor(h){h=h.toLowerCase();if(/hook|pembuka|intro/.test(h))return DIR.hook;if(/penutup|outro|akhir/.test(h))return DIR.penutup;if(/pelajaran|jurus|tips/.test(h))return DIR.pelajaran;if(/balik|bangkit|kunci|meledak/.test(h))return DIR.balik;if(/jatuh|gagal|bangkrut|kontroversi|masalah|krisis|angka/.test(h))return DIR.jatuh;if(/duit|uang|cuan|kaya|bisnis|paypal|zip2/.test(h))return DIR.uang;if(/awal|kecil|bocah|masa|lahir/.test(h))return DIR.awal;return DIR.umum}
+function suara(x){
+ return `Narasikan sebagai narator YouTube edukasi ekonomi Indonesia yang tenang, kredibel, dan hangat untuk channel "Tauladan Story". Bawakan kisah uang dan perjuangan ${x.n} dengan jelas dan informatif, seperti menjelaskan kepada seorang kenalan yang ingin memahami, bukan seperti membaca teks.
+
+Bahasa dan aksen: Bahasa Indonesia percakapan yang rapi dan sopan dengan aksen netral yang mudah dipahami. Sapa penonton dengan "kamu" dan sebut diri dengan "saya". Jangan mengucapkan "lo", "gue", atau singkatan percakapan chat. Istilah asing seperti Forbes, IPO, dan startup diucapkan jelas.
+
+Karakter suara: tenang, hangat, jernih, dan meyakinkan, enak didengar dalam waktu lama. Bukan suara robot, bukan gaya pembaca berita, bukan gaya iklan.
+
+Tempo: sedang, sekitar 140 sampai 150 kata per menit, mudah diikuti. Melambat di momen penting dan mempercepat saat cerita memanas.
+
+Jeda: jeda singkat di setiap koma, sekitar setengah detik sebelum fakta yang mengejutkan, dan satu detik sebelum titik balik serta sebelum kalimat penutup.
+
+Alur emosi: tertarik dan bersemangat secukupnya di pembuka, hangat dan bercerita di awal kisah, lebih pelan dan empatik saat bagian jatuh atau masalah, naik dan antusias saat titik balik, jelas dan meyakinkan saat membahas angka, hangat dan memotivasi saat menyampaikan pelajaran, lalu tenang dan menggugah di penutup. Ajakan subscribe diucapkan ramah dan sopan sambil tersenyum.
+
+Angka dan nama: baca angka dengan jelas dan perlahan dalam kata-kata Indonesia beserta satuannya, beri jeda sesudah angka penting. Nama tokoh dan merek diucapkan konsisten.
+
+Hindari: nada menggurui, gaya tongkrongan atau slang, tertawa berlebihan, berteriak, suara datar monoton, dan jeda yang terlalu lama.`;
+}
+
+function grp(x){const c=x.c;if(/Politik/.test(c))return"pol";if(/Artis|Film/.test(c))return"art";if(/Kreator/.test(c))return"cre";if(/Atlet/.test(c))return"ath";if(/Investor/.test(c))return"inv";if(/Bangkit/.test(c))return"rise";if(/Perempuan/.test(c))return"wom";if(/Sejarah|Ilmuwan/.test(c))return"his";if(/Kejatuhan/.test(c))return"fall";if(/Viral/.test(c))return"vir";if(/Sosial/.test(c))return"phi";return"biz"}
+const DESC={
+pol:{a:n=>`Siapa sangka, sosok ${n} ternyata punya perjalanan hidup, rekam jejak karier, dan kebijakan ekonomi yang menarik untuk ditelusuri.`,b:n=>`Di balik jabatan tinggi dan sorotan publik, ada kisah panjang tentang keputusan besar, strategi, dan pertimbangan ekonomi yang mungkin belum banyak diketahui masyarakat.`,k:"sosok",q:"Bagaimana perjalanan hidup dan kariernya? Apa latar belakang bisnis dan sumber penghasilannya? Apa saja keputusan ekonomi yang paling berpengaruh?"},
+biz:{a:n=>`Siapa sangka, nama besar ${n} ternyata berawal dari kisah yang jauh dari kata instan.`,b:n=>`Di balik bisnis dan nama yang kini dikenal banyak orang, ada cerita tentang perjuangan, keputusan berani, hingga strategi mengelola uang yang membawa ${n} sampai ke puncak.`,k:"perjalanan",q:"Bagaimana awal mula bisnisnya? Dari mana sumber kekayaannya? Apa keputusan yang menjadi titik baliknya?"},
+art:{a:n=>`Siapa sangka, di balik popularitas ${n}, ada kisah uang dan karier yang menarik untuk ditelusuri.`,b:n=>`Di balik panggung, sorotan kamera, dan nama besar, ada cerita tentang kerja keras, keputusan bisnis, dan cara mengelola penghasilan yang mungkin belum banyak diketahui penggemarnya.`,k:"kisah",q:"Bagaimana awal kariernya? Dari mana saja sumber penghasilannya? Bisnis dan keputusan apa yang membuatnya bertahan?"},
+cre:{a:n=>`Siapa sangka, nama ${n} ternyata menyimpan cerita tentang cara mengubah konten menjadi bisnis.`,b:n=>`Di balik jutaan penonton dan algoritma, ada kisah tentang konsistensi, eksperimen, dan strategi uang yang mungkin belum banyak orang tahu.`,k:"kisah",q:"Bagaimana awal mula kariernya? Dari mana saja sumber penghasilannya? Strategi apa yang membuatnya terus tumbuh?"},
+ath:{a:n=>`Siapa sangka, perjalanan ${n} tidak hanya soal prestasi di lapangan, tapi juga soal uang dan keputusan di baliknya.`,b:n=>`Di balik medali, gol, dan kemenangan, ada kisah tentang awal yang sederhana, kontrak, bisnis, hingga cara mengelola penghasilan yang mungkin belum banyak diketahui.`,k:"kisah",q:"Bagaimana awal perjalanannya? Dari mana sumber penghasilannya? Keputusan apa yang menentukan kariernya?"},
+inv:{a:n=>`Siapa sangka, cara berpikir ${n} soal uang dan investasi ternyata bisa dipelajari siapa saja.`,b:n=>`Di balik angka, grafik, dan keputusan besar di pasar, ada kisah tentang kesabaran, risiko, dan kesalahan yang mungkin belum banyak diketahui.`,k:"kisah",q:"Bagaimana awal perjalanannya? Strategi apa yang digunakannya? Apa pelajaran penting dari keberhasilan dan kegagalannya?"},
+rise:{a:n=>`Siapa sangka, kisah ${n} ternyata dimulai dari titik yang tidak mudah.`,b:n=>`Di balik pencapaian yang kini dikenal banyak orang, ada cerita tentang penolakan, kegagalan, dan keputusan untuk bangkit yang mungkin belum banyak diketahui.`,k:"perjalanan",q:"Seberapa berat awalnya? Apa titik baliknya? Dan bagaimana ia bangkit hingga sampai ke posisi sekarang?"},
+wom:{a:n=>`Siapa sangka, perjalanan ${n} menyimpan kisah keberanian yang menginspirasi.`,b:n=>`Di balik nama besar dan pencapaian, ada cerita tentang tantangan, keputusan berani, dan cara menembus batas yang mungkin belum banyak diketahui.`,k:"perjalanan",q:"Bagaimana awal perjalanannya? Tantangan apa yang dihadapi? Keputusan apa yang membawanya ke puncak?"},
+his:{a:n=>`Siapa sangka, kisah ${n} masih relevan untuk kita pelajari sampai sekarang.`,b:n=>`Di balik nama yang tercatat dalam sejarah, ada cerita tentang gagasan, keputusan, dan dampak ekonomi yang mungkin belum banyak diketahui.`,k:"kisah",q:"Bagaimana latar belakangnya? Apa gagasan atau keputusan pentingnya? Dan apa dampaknya bagi dunia ekonomi?"},
+fall:{a:n=>`Siapa sangka, kisah ${n} ternyata menyimpan pelajaran mahal tentang uang dan keputusan.`,b:n=>`Di balik kejatuhan yang ramai dibicarakan, ada rangkaian keputusan, tanda bahaya, dan fakta yang mungkin belum banyak dipahami.`,k:"kisah",q:"Apa yang sebenarnya terjadi? Di mana titik kesalahannya? Dan pelajaran apa yang bisa kita ambil agar tidak mengulanginya?"},
+vir:{a:n=>`Siapa sangka, sosok dan topik seputar ${n} yang sedang ramai dibicarakan ternyata punya latar cerita yang menarik.`,b:n=>`Di balik berita yang lewat di beranda kita, ada fakta, angka, dan konteks yang perlu dipahami dengan tenang dan berdasarkan sumber yang tersedia.`,k:"topik",q:"Apa yang sebenarnya terjadi? Apa fakta yang sudah terkonfirmasi? Dan apa artinya bagi kita?"},
+phi:{a:n=>`Siapa sangka, ${n} memilih menggunakan harta dan pengaruhnya dengan cara yang menginspirasi.`,b:n=>`Di balik angka donasi dan nama besar, ada kisah tentang nilai hidup, keputusan, dan dampak nyata yang mungkin belum banyak diketahui.`,k:"kisah",q:"Dari mana awal kisahnya? Apa yang mendorongnya berbagi? Dan apa dampaknya bagi orang banyak?"}
+};
+const TAGS={pol:"#TokohPolitik #EkonomiIndonesia",biz:"#Pengusaha #BisnisIndonesia",art:"#Selebriti #KisahArtis",cre:"#Kreator #EkonomiKreator",ath:"#Atlet #KisahAtlet",inv:"#Investasi #LiterasiKeuangan",rise:"#BangkitDariNol #MotivasiAnakMuda",wom:"#PerempuanHebat #Inspirasi",his:"#SejarahEkonomi #Tokoh",fall:"#PelajaranBisnis #Kejatuhan",vir:"#BeritaViral #Ekonomi",phi:"#Filantropi #Dermawan"};
+function deskripsi(x){
+ const g=grp(x),d=DESC[g],tag=x.n.replace(/[^A-Za-z0-9]/g,"");
+ return `${x.j}
+${d.a(x.n)}
+${d.b(x.n)}
+Dalam video kali ini, Tauladan Story akan mengajak Anda mengenal lebih dekat ${d.k} ${x.n}. ${d.q}
+Simak kisahnya sampai selesai, karena selalu ada cerita menarik di balik perjalanan seseorang menuju puncak kesuksesan.
+Tauladan Story – Mengungkap kisah, mengambil pelajaran, dan menemukan inspirasi dari perjalanan hidup tokoh-tokoh dunia.
+Jangan lupa LIKE, KOMENTAR, dan SUBSCRIBE agar tidak ketinggalan kisah inspiratif lainnya!
+⚠️ Catatan: Video ini dibuat untuk tujuan informasi dan edukasi. Pembahasan mengenai kekayaan, kebijakan, dan peristiwa mengacu pada informasi dan sumber yang tersedia untuk publik, bukan saran investasi.
+#TauladanStory${tag?" #"+tag:""} ${TAGS[g]} #KisahInspiratif #PerjalananHidup`;
+}
+const MUS={
+pol:{mood:"serious modern political-documentary underscore, restrained tension, quiet authority",bpm:"84-90",key:"D minor",inst:"low cello ostinato, felt piano, soft sub-bass pulse, muted brass swells, airy analog synth pad, very light brushed percussion",lift:"add a steady half-time drum groove, rising strings and a warm brass sustain",dark:"sparse low drones, single piano notes with long reverb, distant heartbeat-like kick"},
+biz:{mood:"modern inspiring business-documentary, confident, forward-moving, optimistic but grounded",bpm:"96-104",key:"A minor to C major",inst:"plucked guitar and soft piano motif, warm analog bass, light electronic drums with soft snare, shimmering pad, subtle arpeggio synth",lift:"layer tight kick, claps, rising synth arpeggio and uplifting major-key strings",dark:"stripped back to piano, low pad and muted pulse, hesitant mood"},
+art:{mood:"glossy modern pop-documentary, warm, groovy, stylish, behind-the-scenes feel",bpm:"100-108",key:"F major",inst:"clean electric piano, funky muted guitar, round bass, crisp finger snaps and soft drums, airy synth textures",lift:"add full groove, bright keys and a lush string pad",dark:"slow down to a mellow Rhodes and soft pad with subtle tension"},
+cre:{mood:"bright playful electro-pop vlog-style, energetic, youthful, bouncy",bpm:"110-118",key:"G major",inst:"bouncy synth bass, plucky lead-less chords, snappy claps, light hi-hats, glockenspiel accents, subtle chiptune sparkle",lift:"bring in full beat, sidechained pads and a rising filter sweep",dark:"filtered, half-time version with a muted pluck loop"},
+ath:{mood:"driving sports-documentary, determined, rising, heroic but not bombastic",bpm:"92-100",key:"E minor",inst:"deep tom-driven percussion, low strings ostinato, punchy sub bass, textured synth pulse, soaring cinematic strings",lift:"build to powerful drums, big string swells and a hopeful brass line",dark:"slow heartbeat kick with low strings and distant ambience"},
+inv:{mood:"sleek finance-and-tech documentary, analytical, pulsing, smart, cool",bpm:"98-104",key:"C minor",inst:"pulsing arpeggiated synth like a data ticker, tight electronic drums, deep sub bass, glassy bell tones, minimal piano",lift:"open up with a wider pad, rising arps and a clean four-on-the-floor pulse",dark:"detuned drones with glitchy textures and a sparse pulse"},
+rise:{mood:"emotional uplifting underdog story, hopeful, heartfelt, slowly building",bpm:"78-88",key:"C major",inst:"intimate solo piano, warm acoustic guitar, soft strings, gentle pad, light organic percussion later",lift:"crescendo with full strings, driving but gentle drums and a soaring melodic swell",dark:"simple piano with a hesitant, tender mood and long reverb tail"},
+wom:{mood:"elegant empowering documentary, warm, graceful, quietly strong",bpm:"88-96",key:"E-flat major",inst:"expressive piano, soft strings, light plucked harp, warm pad, subtle modern electronic beat",lift:"add confident drums, lifting strings and a bright, hopeful chord progression",dark:"solo piano with a delicate, contemplative feel"},
+his:{mood:"cinematic historical documentary, dignified, reflective, timeless",bpm:"72-84",key:"D minor",inst:"orchestral strings, low woodwinds, soft timpani, solemn piano, subtle world-percussion textures, warm hall reverb",lift:"swell into full orchestra with rolling timpani and noble brass",dark:"low drones, sparse strings and a distant gong-like resonance"},
+fall:{mood:"dark investigative-documentary tension, ominous, suspenseful, controlled",bpm:"80-92",key:"B minor",inst:"low drones, dissonant cluster pads, ticking clock-like percussion, deep sub hits, detuned piano, subtle glitch textures",lift:"escalate with pounding toms, rising risers and tense string tremolos without resolving fully",dark:"near-silence with distant rumble, single piano note and a slow pulse"},
+vir:{mood:"trendy modern lo-fi hip-hop, clean, punchy, relaxed but curious, news-explainer vibe",bpm:"88-96",key:"A minor",inst:"dusty lo-fi drums, mellow Rhodes chords, round sub bass, vinyl-texture noise, light plucked synth",lift:"add punchier snare, brighter keys and a short rising sweep",dark:"filtered chords with muted drums and low bass"},
+phi:{mood:"warm gentle humanitarian documentary, tender, hopeful, sincere",bpm:"76-84",key:"G major",inst:"fingerstyle acoustic guitar, soft piano, warm strings, gentle pad, light shaker",lift:"swell with strings and a soft, steady drum pulse for an uplifting feel",dark:"solo piano with quiet pad, reflective and tender"}};
+function musik(x){
+ const g=grp(x),m=MUS[g];
+ return `MAIN PROMPT (paste into Flow Music, create one full-length track)
+Instrumental background music for a 12-minute Indonesian YouTube storytelling video about ${x.n} (${x.t}, ${x.c}). Style: ${m.mood}. Tempo ${m.bpm} BPM, key ${m.key}, 4/4. Instruments: ${m.inst}. The voiceover is a calm, warm, clear and informative Indonesian narrator with a polished storytelling tone at a medium pace, so keep the arrangement spacious and supportive: no lead melody, no vocals, no lyrics, nothing that competes with speech in the 1-4 kHz range, soft high end, gentle low-mid warmth, steady groove with smooth dynamics. Make it loop-friendly with a clean fade in and fade out, and keep the loudness consistent so it sits well under a voice.
+
+STRUCTURE (one long track, or generate each part separately and stitch them in your editor)
+0:00-0:30 Hook: curious, slightly tense, quiet pulse with a slow riser building toward the first fact.
+0:30-3:00 Origin story: warm and intimate, simple motif, light rhythm, storytelling feel.
+3:00-6:00 Struggle / problem: ${m.dark}. Darker and sparser, leave lots of space for the voice.
+6:00-9:00 Turning point: gradually build energy, ${m.lift}. Hopeful, driving, never overpowering the narration.
+9:00-11:30 Money and lessons: confident, clear groove, calm and motivating, steady mid-energy.
+11:30-12:00 Outro: resolve to a warm, tonic chord, slow down, soft ending that fades out smoothly.
+
+PER-SEGMENT PROMPTS (use if the app limits prompt length or duration)
+Hook (30 s): ${m.mood.split(",")[0]}, ${m.bpm} BPM, ${m.key}, quiet pulse and a slowly rising synth riser, ${m.inst.split(",").slice(0,3).join(",")}, instrumental, no vocals, leaves room for voiceover.
+Story (2-3 min, loopable): ${m.mood}, ${m.bpm} BPM, ${m.key}, ${m.inst}, low intensity, simple repeating motif, instrumental, voiceover-friendly.
+Tension (2-3 min, loopable): ${m.dark}, ${m.bpm} BPM, ${m.key}, minimal and dark, instrumental, voiceover-friendly.
+Build (3 min): ${m.lift}, ${m.bpm} BPM, ${m.key}, gradual crescendo, instrumental, voiceover-friendly.
+Outro (30 s): warm resolving ending in ${m.key.split(" ")[0]} ${/minor/.test(m.key)?"relative major":"major"} feel, slow ritardando, soft fade out, instrumental.
+
+NEGATIVE PROMPT / EXCLUDE
+vocals, lyrics, choir, spoken words, lead guitar solo, aggressive EDM drops, heavy distortion, harsh cymbal crashes, loud sudden hits, busy melodies, comedic sound effects, overly sad or cheesy tone.
+
+MIX NOTES FOR YOUR EDITOR
+Set the music bed around -22 to -18 LUFS under the voiceover (voice around -14 to -12 LUFS). Duck the music 4 to 6 dB when the narrator speaks. High-pass the music around 80 Hz and gently cut 2-4 kHz so the voice stays clear. Use a 1-2 second crossfade between segments.`;
+}
+function researchPrompt(x){
+ return `Kamu adalah peneliti ekonomi sekaligus penulis naskah channel YouTube "Tauladan Story" (ekonomi dan kisah nyata, penonton anak muda). Kerjakan dalam 3 tahap dan jangan loncat ke tahap berikutnya sebelum tahap sebelumnya selesai. Kalau kamu tidak punya akses pencarian web, katakan itu di awal, lalu tandai setiap angka dengan [CEK] dan jangan menyajikannya sebagai fakta terverifikasi.
+
+TOPIK
+Judul video: ${x.j}
+Tokoh/topik: ${x.n}
+Kategori: ${x.c} / ${x.t}
+Fakta awal (hanya titik mulai, WAJIB diverifikasi ulang): ${x.f}${x.a>=0?"\nFokus cerita: "+FOCUS[x.a]:""}
+
+TAHAP 1: RISET DI INTERNET (wajib pakai pencarian web)
+- Cari minimal 8 sumber berbeda. Prioritaskan sumber primer: dokumen resmi (LHKPN KPK, laporan tahunan, prospektus bursa, filing SEC, putusan pengadilan, siaran pers resmi), lalu media kredibel (Kompas, Tempo, Bisnis, Kontan, CNBC Indonesia, Katadata, Reuters, Bloomberg, Forbes, Financial Times), lalu wawancara dan biografi.
+- Setiap angka (kekayaan, omzet, valuasi, tanggal, jabatan) harus dicek silang di minimal 2 sumber dan dicatat tanggalnya. Untuk peringkat dan kekayaan tulis "menurut [sumber] per [bulan tahun]".
+- Buat tabel riset: klaim | angka | sumber | tanggal | tingkat keyakinan (tinggi/sedang/rendah). Catat bila ada data yang saling bertentangan dan jelaskan mana yang dipakai serta alasannya.
+- Buang klaim tanpa sumber, gosip, dan tuduhan. Kalau fakta awal di atas ternyata salah, koreksi dan beri tahu.
+
+TAHAP 2: ANALISIS MENDALAM
+- Uraikan sumber kekayaan atau pengaruh: dari aset, bisnis, gaji, atau kebijakan apa, dengan angka dan konteksnya (inflasi, kurs, kondisi industri, regulasi, siklus pasar).
+- Jelaskan sebab-akibat: kenapa keputusan kunci berhasil atau gagal, apa alternatifnya, dan apa risikonya.
+- Bandingkan dengan pembanding yang relevan (rekan sebaya, rata-rata industri, rasio keuangan) agar angka punya makna.
+- Sajikan sudut pandang kritik atau pihak yang tidak setuju secara berimbang. Pisahkan fakta, interpretasi, dan opini.
+- Tarik pelajaran keuangan yang turun dari data, bukan motivasi kosong.
+
+TAHAP 3: TULIS NASKAH
+- Durasi 10-15 menit (sekitar 1.800-2.200 kata), siap dibacakan.
+- Gaya bahasa: Bahasa Indonesia yang sopan, jernih, informatif, dan nyaman didengar. Sebut diri "saya" dan sapa penonton dengan "kamu". Dilarang memakai "gue", "lo", atau slang berlebihan, serta singkatan chat seperti "gak", "banget", dan "bikin". Kalimat pendek sampai sedang, mudah diucapkan, istilah teknis dijelaskan singkat dengan contoh. Tetap netral, tidak menuduh, tidak kampanye politik.
+- Struktur: hook 30 detik, awal kisah, titik jatuh atau tantangan, titik balik, dari mana uangnya (dengan angka dan sumber disebut secara lisan), analisis "kenapa ini bisa terjadi", 3 pelajaran praktis, penutup dan ajakan subscribe.
+- Beri cue [VISUAL: ...] untuk grafik, arsip, atau animasi. Jangan mengarang angka, kutipan, atau kejadian.
+
+FORMAT KELUARAN
+1) Tabel riset ringkas. 2) Naskah final. 3) Daftar sumber (judul, penerbit, tanggal, URL). 4) Catatan klaim yang belum terverifikasi.`;
+}
+function text(x){
+ if(tab==='Suara')return suara(x);
+ if(tab==="Judul")return `${x.j}\nTernyata Begini Cerita ${x.n} yang Jarang Dibahas\n3 Pelajaran Duit dari ${x.n}\nDi Balik Nama Besar ${x.n}, Ada Apa?\nKalau Kamu Jadi ${x.n}, Bakal Ambil Jalan yang Sama?\n${x.n}: Dulu dan Sekarang`;
+ if(tab==="Naskah")return researchPrompt(x);
+ if(tab==="Musik")return musik(x);
+ if(tab==="Thumbnail")return `Thumbnail YouTube 16:9, 1280x720. Tokoh utama: ${x.n}, wajah mirip foto referensi yang dilampirkan, close-up dari dada, ekspresi percaya diri, di sisi kanan.
+Latar: biru tua dramatis dengan elemen visual yang cocok dengan kisahnya (${x.f.split(";")[0]}).
+Teks besar di kiri (maks 4 kata, kuning, outline hitam) yang merangkum: "${x.j}".
+Kontras tinggi, pencahayaan sinematik. Jangan tampilkan hal yang merendahkan atau kejadian yang tidak pernah terjadi.
+
+Konsep 2: wajah penuh di kiri, ekspresi kaget, latar hijau tua dengan grafik emas naik, teks "KOK BISA?"
+Konsep 3: layar dibelah dulu vs sekarang, tanpa mengarang foto masa lalu, teks "DULU VS KINI"`;
+ return deskripsi(x);
+}
+function airLabel(){$("air").textContent=aired[cur.id]?"Sudah tayang ✓":"Tandai tayang";$("air").setAttribute("aria-pressed",!!aired[cur.id])}
+function draw(){
+ chips($("tabs"),["Naskah","Suara","Musik","Judul","Thumbnail","Deskripsi"],tab,x=>{tab=x;draw()});
+ const nas=tab==="Naskah";
+ $("out").value=text(cur);$("out").classList.toggle("sm",nas);
+ const s=load("s_"+cur.id,"")||SCRIPTS[cur.id]||"";
+ $("script").value=s;$("script").hidden=!nas;$("sl").hidden=!nas;$("cs").hidden=!nas;
+ $("copy").textContent=nas?"Salin prompt riset":"Salin";
+ extras();
+}
+function open(x){cur=x;tab="Naskah";$("dt").textContent=x.j;$("df").textContent=(x.v?"Data dicek: ":"Pengetahuan umum, cek ulang sebelum tayang: ")+x.f;$("gmsg").textContent="";airLabel();controls();draw();$("dlg").showModal()}
+$("close").onclick=()=>$("dlg").close();
+$("air").onclick=()=>toggle(cur.id);
+async function cp(el,msg){try{await navigator.clipboard.writeText(el.value);$("gmsg").textContent=msg}catch(e){el.select();$("gmsg").textContent="Teks sudah diblok, tekan salin."}}
+$("copy").onclick=()=>cp($("out"),tab==="Naskah"?"Prompt tersalin. Tempel di AI yang punya pencarian web, lalu tempel hasil naskahnya di kotak bawah.":"Tersalin.");
+$("cs").onclick=()=>cp($("script"),"Naskah tersalin.");
+$("q").oninput=render;$("sort").onchange=render;
+$("cats").onchange=e=>{cat=e.target.value;theme="Semua";render()};
+$("themes").onchange=e=>{theme=e.target.value;render()};
+$("rand").onclick=()=>{const l=found.filter(x=>!aired[x.id]);if(l.length)open(l[Math.random()*l.length|0])};
+$("more").onclick=()=>{limit+=48;render()};
+[...new Set(BASE.map(x=>x.c)),"Tokoh Lain"].forEach(c=>$("nc").add(new Option(c)));
+$("ng").onclick=async()=>{
+ const n=$("nn").value.trim(),f=$("nf").value.trim();
+ if(!n||!f){$("msg").textContent="Isi nama tokoh dan faktanya dulu.";return}
+ const t=`Buat 5 pilihan judul YouTube bahasa Indonesia yang santun dan menarik untuk channel Tauladan Story (ekonomi dan kisah nyata, penonton anak muda). Harus bikin penasaran tapi tidak menyesatkan atau menuduh, maksimal 70 karakter. Tokoh: ${n}. Hanya pakai fakta ini: ${f}\nBalas daftar judulnya saja.`;
+ try{await navigator.clipboard.writeText(t);$("msg").textContent="Prompt tersalin. Tempel di AI, pilih satu judul."}catch(e){$("bk").value=t;$("msg").textContent="Prompt ditaruh di kotak Backup, salin dari sana."}};
+$("add").onclick=()=>{
+ const n=$("nn").value.trim(),f=$("nf").value.trim(),j=$("nj").value.trim(),t=$("nt").value.trim()||"Lagi Viral";
+ if(!n||!f||!j){$("msg").textContent="Isi nama tokoh, judul, dan faktanya dulu.";return}
+ const d={c:$("nc").value,t,n,j,f,v:false},id="u"+Date.now();
+ extra.unshift({id,...d});save("extra",extra);queue({t:"title",id,o:d});
+ $("nf").value="";$("nn").value="";$("nj").value="";$("msg").textContent="Judul masuk daftar.";render()};
+const STAGES=["Ide","Riset","Naskah","Rekaman","Editing","Sudah dirender","Terjadwal","Tayang"];
+let meta=load("meta",{}),timer;
+function stage(id){if(aired[id])return"Tayang";const s=meta[id]?.s;return s&&s!=="Tayang"?s:"Ide"}
+function put(id,o){meta[id]={...meta[id],...o};save("meta",meta);queue({t:"meta",id,o:meta[id]})}
+function btn(t,fn){const b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
+function dash(a){
+ $("board").replaceChildren(...STAGES.slice(1).map(s=>btn(s+" "+a.filter(x=>stage(x.id)===s).length,()=>{st=st===s?"Semua":s;render()})));
+ const l=a.filter(x=>!aired[x.id]&&(meta[x.id]?.d||stage(x.id)!=="Ide")).sort((x,y)=>(meta[x.id]?.d||"9").localeCompare(meta[y.id]?.d||"9")).slice(0,4);
+ $("next").replaceChildren(...(l.length?l.map(x=>btn((meta[x.id]?.d||stage(x.id))+": "+x.n,()=>open(x))):["Belum ada antrean. Buka satu ide, lalu atur status atau tanggalnya."]));
+}
+function controls(){
+ $("stage").replaceChildren(...STAGES.map(s=>new Option(s)));$("stage").value=stage(cur.id);$("date").value=meta[cur.id]?.d||"";
+ $("fav").textContent=meta[cur.id]?.fav?"★ Favorit":"☆ Favorit";
+ $("warn").textContent=all().some(x=>x.id!==cur.id&&x.n===cur.n&&aired[x.id])?"Tokoh ini sudah pernah tayang, pakai sudut yang beda.":"";
+ stopTp();
+}
+$("stage").onchange=async e=>{const s=e.target.value;put(cur.id,{s});if((s==="Tayang")!==!!aired[cur.id])await toggle(cur.id);else render()};
+$("date").onchange=e=>{put(cur.id,{d:e.target.value});render()};
+$("fav").onclick=()=>{put(cur.id,{fav:!meta[cur.id]?.fav});controls();render()};
+function extras(){
+ const n=$("script").value.trim().split(/\s+/).filter(Boolean).length,has=tab==="Naskah"&&n>0;
+ $("tools").hidden=!has;$("wc").textContent=has?n+" kata, sekitar "+Math.round(n/140)+" menit":"";
+ $("prev").hidden=tab!=="Thumbnail";$("pv").querySelector("span").textContent=cur.n;$("pv").querySelector("b").textContent=cur.j;
+}
+$("script").oninput=()=>{const id=cur.id,v=$("script").value;save("s_"+id,v);extras();clearTimeout(st2);st2=setTimeout(()=>queue({t:"script",id,s:v}),900)};
+let st2;
+$("tools").querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const t=b.dataset.r+". Balas naskah lengkapnya saja. Pertahankan sapaan saya dan kamu yang sopan, informatif, dan nyaman didengar. Jangan menambah fakta baru.\n\n"+$("script").value;try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Prompt revisi tersalin. Tempel di AI, lalu tempel hasilnya di kotak naskah."}catch(e){$("out").value=t;$("gmsg").textContent="Prompt revisi ditaruh di kotak atas, salin dari sana."}});
+function stopTp(){clearInterval(timer);$("prompter").hidden=true}
+$("tp").onclick=()=>{stopTp();$("prompter").hidden=false;const t=$("tpt");t.textContent=$("script").value;t.scrollTop=0;let y=0;timer=setInterval(()=>{y+=$("speed").value/4;t.scrollTop=y},30)};
+$("tpx").onclick=stopTp;$("dlg").addEventListener("close",()=>{stopTp();render()});
+$("photo").onchange=e=>{const f=e.target.files[0];if(f)$("pv").style.backgroundImage="linear-gradient(90deg,#000b,#0000),url("+URL.createObjectURL(f)+")"};
+$("exp").onclick=()=>{const sc={};Object.keys(localStorage).forEach(k=>{if(k.startsWith("s_")){try{const v=JSON.parse(localStorage[k]);if(v)sc[k.slice(2)]=v}catch(e){}}});$("bk").value=JSON.stringify({aired,meta,extra,scripts:sc});$("bk").select()};
+$("imp").onclick=()=>{try{const d=JSON.parse($("bk").value);Object.keys(d.aired||{}).forEach(id=>{aired[id]=1;queue({t:"aired",id,v:true})});Object.entries(d.meta||{}).forEach(([id,o])=>put(id,o));(d.extra||[]).forEach(({id,...x})=>{if(!extra.some(e=>e.id===id)){extra.push({id,...x});queue({t:"title",id,o:x})}});Object.entries(d.scripts||{}).forEach(([id,v])=>{save("s_"+id,v);queue({t:"script",id,s:v})});save("aired",aired);save("extra",extra);render();$("bk").value="Import berhasil."}catch(e){$("bk").value="Format backup tidak terbaca."}};
+render();
+let GR=localStorage.getItem("gh_repo")||"",GK=localStorage.getItem("gh_token")||"",outbox=load("outbox",[]),flushing=false,pulling=false,ft;
+const FILE="tauladan-data.json",on=()=>!!(GR&&GK);
+const setSync=t=>{$("sync").textContent="Sinkron: "+t};
+const empty=()=>({rev:"0",aired:{},meta:{},extra:[],scripts:{}});
+const b64e=s=>{const u=new TextEncoder().encode(s);let b="";for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+ let r;
+ try{r=await fetch("https://api.github.com/repos/"+GR+path,{cache:"no-store",...opt,headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",Authorization:"Bearer "+GK,...(opt.headers||{})}})}catch(e){throw new Error("net")}
+ if(r.status===401||r.status===403)throw new Error("key");
+ return r;
+}
+function syncErr(e){setSync(({key:"token ditolak atau tanpa izin",repo:"repo data tidak ditemukan",conf:"bentrok, akan dicoba lagi",net:"offline, antre "+outbox.length,http:"gagal menghubungi GitHub"})[e.message]||"gagal")}
+function applyOps(st,ops){
+ for(const o of ops){
+  if(o.t==="aired"){o.v?st.aired[o.id]=1:delete st.aired[o.id]}
+  else if(o.t==="meta"&&o.o)st.meta[o.id]=o.o;
+  else if(o.t==="title"&&o.o){if(!st.extra.some(e=>e.id===o.id))st.extra.unshift({id:o.id,...o.o})}
+  else if(o.t==="script"){if(typeof o.s==="string"&&o.s.trim())st.scripts[o.id]=o.s;else delete st.scripts[o.id]}
+  else if(o.t==="bulk"){
+   Object.keys(o.aired||{}).forEach(id=>st.aired[id]=1);
+   Object.entries(o.meta||{}).forEach(([id,v])=>{if(!st.meta[id]&&v)st.meta[id]=v});
+   (o.extra||[]).forEach(e=>{if(e&&!st.extra.some(x=>x.id===e.id))st.extra.push(e)});
+   Object.entries(o.scripts||{}).forEach(([id,v])=>{if(typeof v==="string"&&v.trim()&&!st.scripts[id])st.scripts[id]=v});
+  }
+ }
+ return st;
+}
+async function readRemote(useEtag){
+ const h={},et=localStorage.getItem("gh_etag");
+ if(useEtag&&et)h["If-None-Match"]=et;
+ const r=await gh("/contents/"+FILE,{headers:h});
+ if(r.status===304)return{same:true};
+ if(r.status===404){const rr=await gh("");if(rr.status===404)throw new Error("repo");return{st:empty(),sha:null,etag:null}}
+ if(!r.ok)throw new Error("http");
+ const j=await r.json();let txt;
+ if(j.content)txt=b64d(j.content);
+ else{const br=await gh("/git/blobs/"+j.sha);if(!br.ok)throw new Error("http");txt=b64d((await br.json()).content)}
+ let st;try{st=JSON.parse(txt)}catch(e){st={}}
+ return{st:{...empty(),...st},sha:j.sha,etag:r.headers.get("etag")};
+}
+async function commit(ops){
+ for(let i=0;i<4;i++){
+  const cur=await readRemote(false);
+  const st=applyOps(cur.st,ops);st.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const body={message:"sync "+new Date().toISOString(),content:b64e(JSON.stringify(st))};if(cur.sha)body.sha=cur.sha;
+  const r=await gh("/contents/"+FILE,{method:"PUT",body:JSON.stringify(body),headers:{"Content-Type":"application/json"}});
+  if(r.status===409||r.status===422){await new Promise(x=>setTimeout(x,400*(i+1)));continue}
+  if(r.status===404)throw new Error("repo");
+  if(!r.ok)throw new Error("http");
+  localStorage.removeItem("gh_etag");return st;
+ }
+ throw new Error("conf");
+}
+function queue(op){
+ if(!on())return;
+ if(op.t!=="title")outbox=outbox.filter(o=>!(o.t===op.t&&o.id===op.id));
+ outbox.push(op);save("outbox",outbox);
+ clearTimeout(ft);ft=setTimeout(flush,1500);
+}
+async function flush(){
+ if(flushing||!on()||!outbox.length)return true;
+ flushing=true;
+ const b=outbox.slice();
+ try{
+  await commit(b);
+  outbox=outbox.filter(o=>!b.includes(o));save("outbox",outbox);
+  setSync("tersinkron ✓");flushing=false;
+  if(outbox.length){clearTimeout(ft);ft=setTimeout(flush,800)}
+  return true;
+ }catch(e){syncErr(e);flushing=false;return false}
+}
+function applyOutbox(){
+ outbox.forEach(o=>{
+  if(o.t==="aired"){o.v?aired[o.id]=1:delete aired[o.id]}
+  else if(o.t==="meta")meta[o.id]=o.o;
+  else if(o.t==="title"){if(!extra.some(e=>e.id===o.id))extra.unshift({id:o.id,...o.o})}
+  else if(o.t==="script")save("s_"+o.id,o.s);
+ });
+}
+async function pull(){
+ if(!on()||pulling)return;
+ pulling=true;
+ try{
+  if(!navigator.onLine)throw new Error("net");
+  setSync("menyinkron…");
+  if(!load("synced",false)){
+   const sc={};
+   Object.keys(localStorage).forEach(k=>{if(k.startsWith("s_")){try{const v=JSON.parse(localStorage[k]);if(v)sc[k.slice(2)]=v}catch(e){}}});
+   await commit([{t:"bulk",aired,meta,extra,scripts:sc}]);
+   save("synced",true);
+  }
+  if(!(await flush())){pulling=false;return}
+  const cur=await readRemote(true);
+  if(!cur.same){
+   const d=cur.st;
+   aired=d.aired||{};meta=d.meta||{};extra=d.extra||[];
+   Object.entries(d.scripts||{}).forEach(([id,v])=>save("s_"+id,v));
+   applyOutbox();
+   save("aired",aired);save("meta",meta);save("extra",extra);
+   if(cur.etag)localStorage.setItem("gh_etag",cur.etag);
+   render();
+   if(cur&&$("dlg").open&&document.activeElement!==$("script"))draw();
+  }
+  setSync("tersinkron ✓");
+ }catch(e){syncErr(e)}
+ pulling=false;
+}
+function clearSync(){["gh_repo","gh_token","synced","gh_etag"].forEach(k=>localStorage.removeItem(k))}
+$("sync").onclick=()=>{$("sr").value=GR;$("sk").value=GK;$("smsg").textContent="";$("sd").showModal()};
+$("sclose").onclick=()=>$("sd").close();
+$("ssave").onclick=()=>{
+ const r=$("sr").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),k=$("sk").value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!k){$("smsg").textContent="Isi repo data (format akun/nama-repo) dan token dulu.";return}
+ clearSync();GR=r;GK=k;localStorage.setItem("gh_repo",r);localStorage.setItem("gh_token",k);$("sd").close();pull();
+};
+$("sout").onclick=()=>{clearSync();GR="";GK="";setSync("belum diatur");$("sd").close()};
+setSync(on()?"menyambung…":"belum diatur");
+pull();
+setInterval(()=>{if(!document.hidden)pull()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+addEventListener("online",pull);
+
+</script>
+</body>
+</html>
