@@ -834,7 +834,14 @@ Elon bukan manusia yang sempurna, dan kamu tidak harus menjadi dia. Tetapi ada s
 
 Jadi, proyekmu yang sedang buntu itu, akan kamu tinggalkan atau kamu coba versi keempatnya? Tulis pendapatmu di kolom komentar. Subscribe Tauladan Story, sampai jumpa di kisah berikutnya.`};
 let extra=[],aired={},cat="Semua",theme="Semua",st="Semua",cur,tab="Naskah";
-const all=()=>[...extra,...BASE];
+// SATU TOKOH SATU JUDUL. Judul yang tidak terpilih hanya disembunyikan; id dan datanya tetap ada.
+// SAMA: nama atau topik berbeda yang dianggap satu tokoh. UTAMA: pilihan bila dua judul sama-sama punya naskah.
+const SAMA={"sri mulyani indrawati":"sri mulyani","colonel harland sanders":"colonel sanders","larry page sergey brin":"larry page","raffi ahmad nagita slavina":"raffi ahmad","bill melinda gates":"bill gates","liem sioe liong":"sudono salim","mixue di indonesia":"zhang hongchao","bank summa astra":"edwin soeryadjaya","emtek dci indonesia":"eddy kusnadi sariaatmadja","harry dexter white keynes":"john maynard keynes"};
+const UTAMA=new Set(["b8","b47"]);
+const kunci=n=>{const k=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/-/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();return SAMA[k]||k};
+// Urutan prioritas: sudah tayang, punya naskah, punya status/jadwal/favorit, tambahan sendiri, UTAMA, judul tulisan tangan.
+const nilai=x=>(aired[x.id]?1e6:0)+(load("s_"+x.id,"")||SCRIPTS[x.id]?1e5:0)+(meta[x.id]?1e4:0)+(x.id[0]==="u"?5000:0)+(UTAMA.has(x.id)?2000:0)+(x.id[0]==="g"?(x.a===+x.id.split("_")[1]%5?10:0):1000+(x.v?500:0)+Math.min(x.f.length,499));
+const all=()=>{const semua=[...extra,...BASE],top=new Map();for(const x of semua){const k=kunci(x.n),s=nilai(x),t=top.get(k);if(!t||s>t.s)top.set(k,{x,s})}return semua.filter(x=>top.get(kunci(x.n)).x===x)};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 aired=load("aired",{});extra=load("extra",[]);
@@ -1043,6 +1050,8 @@ $("ng").onclick=async()=>{
 $("add").onclick=()=>{
  const n=$("nn").value.trim(),f=$("nf").value.trim(),j=$("nj").value.trim(),t=$("nt").value.trim()||"Lagi Viral";
  if(!n||!f||!j){$("msg").textContent="Isi nama tokoh, judul, dan faktanya dulu.";return}
+ const ada=all().find(x=>kunci(x.n)===kunci(n));
+ if(ada){$("msg").textContent="Tokoh ini sudah punya judul: "+ada.j;return}
  const d={c:$("nc").value,t,n,j,f,v:false},id="u"+Date.now();
  extra.unshift({id,...d});save("extra",extra);queue({t:"title",id,o:d});
  $("nf").value="";$("nn").value="";$("nj").value="";$("msg").textContent="Judul masuk daftar.";render()};
