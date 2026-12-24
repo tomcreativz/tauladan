@@ -111,8 +111,8 @@ dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28
 @media(max-width:560px){#list{grid-template-columns:1fr}.sampul{height:96px}.inisial{font-size:68px}#status{flex-wrap:nowrap;overflow-x:auto;padding:3px}#status button{flex:none}dialog{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .shc{margin:10px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fill);border-radius:8px}
-.shc strong{font:400 20px/1.3 var(--head)}
-.shc small{margin-left:10px;font-size:12.5px;color:var(--mut)}
+.shc strong{display:block;font:400 20px/1.3 var(--head)}
+.shc small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut)}
 .shc small.lewat{color:var(--warn);font-weight:700}
 .shc p{margin:8px 0 10px;color:var(--ink);white-space:pre-wrap;font-size:14px;line-height:1.65}
 #short{min-height:24vh}
@@ -161,9 +161,9 @@ dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28
 <textarea id="script" hidden placeholder="Tempel naskah hasil AI di sini"></textarea>
 <p id="wc"></p>
 <div id="shbox" hidden>
-<p class="note">Tempel hasil AI di kotak ini. Tiap Short dipisah baris ===. Tersimpan otomatis dan ikut tersinkron.</p>
+<p class="note">Tempel hasil AI di kotak ini. Tiap Short diawali baris JUDUL: dan dipisah baris ===. Tersimpan otomatis dan ikut tersinkron.</p>
 <textarea id="short" placeholder="Tempel naskah Short di sini"></textarea>
-<div class="row"><button id="shcut">Potong dari pembuka (tanpa AI)</button><button id="shdesc">Salin deskripsi Short</button></div>
+<div class="row"><button id="shcut">Potong dari pembuka (tanpa AI)</button></div>
 <div id="shlist"></div>
 <p class="tip">Agar penonton pindah ke video panjang: di YouTube Studio buka Short-nya, pilih “Video terkait”, lalu pilih video panjangnya. Tautan di deskripsi Short tidak bisa diklik.</p>
 </div>
@@ -1149,7 +1149,7 @@ const jmlKata=t=>t.split(/\s+/).filter(Boolean).length;
 function shortPrompt(x){
  const n=$("shn").value,d=+$("shd").value,k=Math.round(d*140/60),panjang=naskah(x.id);
  if(!panjang)return "Belum ada naskah panjang untuk judul ini. Isi dulu di tab Naskah.";
- return `Kamu penulis naskah YouTube Shorts untuk channel "Tauladan Story". Dari NASKAH PANJANG di bawah, buat ${n} naskah Short untuk menarik penonton ke video panjangnya.
+ return `Kamu penulis naskah YouTube Shorts untuk channel "Tauladan Story". Dari NASKAH PANJANG di bawah, buat ${n} naskah Short lengkap dengan judulnya untuk menarik penonton ke video panjangnya.
 
 ATURAN
 1) Tiap Short sekitar ${k} kata (${d} detik), dan bisa dipahami tanpa menonton Short lain.
@@ -1159,7 +1159,8 @@ ATURAN
 5) Tutup dengan kalimat: "${AJAKAN}"
 6) Hanya pakai fakta yang ada di naskah panjang. Jangan menambah angka atau klaim. Jangan membahas proses riset atau cek fakta.
 7) Sapaan saya dan kamu, sopan, mudah diucapkan mesin suara. Ikuti cara penulisan angka dan singkatan di naskah panjang.
-8) Balas HANYA teks narasi. Tanpa judul, nomor, label, atau petunjuk visual. Pisahkan antar-Short dengan satu baris berisi === saja.
+8) Tiap Short punya judul sendiri yang berbeda, maksimal 60 karakter, bikin penasaran tapi sesuai isi Short, tidak menyesatkan atau menuduh.
+9) Format tiap Short: baris pertama "JUDUL: ...", baris berikutnya teks narasi. Jangan beri nomor, label lain, atau petunjuk visual. Pisahkan antar-Short dengan satu baris berisi === saja.
 
 JUDUL VIDEO PANJANG: ${x.j}
 
@@ -1177,21 +1178,37 @@ function potongPembuka(id){
  return hasil.slice(0,tanya||hasil.length).join(" ")+" "+AJAKAN;
 }
 const pecah=t=>t.split(/^\s*===+\s*$/m).map(v=>v.trim()).filter(Boolean);
+// baris "JUDUL: ..." dipisah dari narasi; tebal atau tanda pagar dari AI diabaikan
+function urai(blok){
+ const baris=blok.split("\n"),m=baris[0].replace(/[*#_]/g,"").match(/^\s*judul[^:]{0,15}:\s*(.+)$/i);
+ if(m)baris.shift();
+ return{judul:m?m[1].trim().replace(/^["“]|["”]$/g,""):"",isi:baris.join("\n").trim().replace(/^\**(naskah|narasi)\**\s*:\**\s*/i,"")};
+}
+const deskripsiShort=j=>`${j}\n\nVersi lengkap kisah ${cur.n} ada di video panjang Tauladan Story.\n\n#TauladanStory #${cur.n.replace(/[^A-Za-z0-9]/g,"")} #KisahSukses #Shorts`;
+async function salin(t,apa){
+ try{await navigator.clipboard.writeText(t);$("gmsg").textContent=apa+" tersalin."}
+ catch(e){$("out").value=t;$("out").select();$("gmsg").textContent="Teks sudah diblok di kotak atas, tekan salin."}
+ $("gmsg").scrollIntoView({block:"nearest"});
+}
 function daftarShort(){
  const d=+$("shd").value;
- $("shlist").replaceChildren(...pecah($("short").value).map((t,i)=>{
-  const c=document.createElement("div");c.className="shc";
-  const j=document.createElement("strong"),m=document.createElement("small"),p=document.createElement("p"),dt=Math.round(jmlKata(t)/140*60);
-  j.textContent="Short "+(i+1);m.textContent=jmlKata(t)+" kata, sekitar "+dt+" detik"+(dt>d*1.25?", lebih panjang dari target":"");if(dt>d*1.25)m.className="lewat";p.textContent=t;
-  c.append(j,m,p,btn("Salin naskah",async()=>{try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Short "+(i+1)+" tersalin.";$("gmsg").scrollIntoView({block:"nearest"})}catch(e){$("short").select();$("gmsg").textContent="Gagal menyalin otomatis. Salin dari kotak Short."}}));
-  return c}));
+ $("shlist").replaceChildren(...pecah($("short").value).map((blok,i)=>{
+  const {judul,isi}=urai(blok),el=t=>document.createElement(t),no="Short "+(i+1);
+  const c=el("div"),h=el("strong"),m=el("small"),p=el("p"),r=el("div"),dt=Math.round(jmlKata(isi)/140*60);
+  c.className="shc";r.className="row";
+  h.textContent=judul||no+" (belum ada judul)";
+  m.textContent=(judul?no+", ":"")+jmlKata(isi)+" kata, sekitar "+dt+" detik"+(dt>d*1.25?", lebih panjang dari target":"");if(dt>d*1.25)m.className="lewat";
+  p.textContent=isi;
+  const bj=btn("Salin judul",()=>salin(judul,"Judul "+no)),bd=btn("Salin deskripsi",()=>salin(deskripsiShort(judul||cur.j),"Deskripsi "+no));
+  bj.disabled=!judul;
+  r.append(bj,btn("Salin naskah",()=>salin(isi,"Naskah "+no)),bd);
+  c.append(h,m,p,r);return c}));
 }
 let st3;
 function simpanShort(){const id="sh_"+cur.id,v=$("short").value;save("s_"+id,v);daftarShort();clearTimeout(st3);st3=setTimeout(()=>queue({t:"script",id,s:v}),900)}
 $("short").oninput=simpanShort;
-$("shcut").onclick=()=>{const lama=$("short").value.trim(),baru=potongPembuka(cur.id);if(pecah(lama).includes(baru))return;$("short").value=(lama?lama+"\n\n===\n\n":"")+baru;simpanShort()};
+$("shcut").onclick=()=>{const lama=$("short").value.trim(),baru="JUDUL: "+cur.j+"\n"+potongPembuka(cur.id);if(pecah(lama).includes(baru))return;$("short").value=(lama?lama+"\n\n===\n\n":"")+baru;simpanShort()};
 $("shn").onchange=$("shd").onchange=()=>draw();
-$("shdesc").onclick=async()=>{const t=`${cur.j}\n\nVersi lengkap kisah ${cur.n} ada di video panjang Tauladan Story.\n\n#TauladanStory #${cur.n.replace(/[^A-Za-z0-9]/g,"")} #KisahSukses #Shorts`;try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Deskripsi Short tersalin."}catch(e){$("out").value=t;$("out").select();$("gmsg").textContent="Teks sudah diblok, tekan salin."}};
 function stopTp(){clearInterval(timer);$("prompter").hidden=true}
 $("tp").onclick=()=>{stopTp();$("prompter").hidden=false;const t=$("tpt");t.textContent=$("script").value;t.scrollTop=0;let y=0;timer=setInterval(()=>{y+=$("speed").value/4;t.scrollTop=y},30)};
 $("tpx").onclick=stopTp;$("dlg").addEventListener("close",()=>{stopTp();render()});
