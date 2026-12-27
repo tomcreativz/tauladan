@@ -117,6 +117,8 @@ dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28
 .shc p{margin:8px 0 10px;color:var(--ink);white-space:pre-wrap;font-size:14px;line-height:1.65}
 #short{min-height:24vh}
 .tip{font-size:13px}
+#cek{font-size:13.5px;color:var(--warn)}
+#ulang{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
 </style>
 </head>
 <body>
@@ -154,12 +156,14 @@ dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28
 <div class="row"><select id="stage" aria-label="Status"></select><input id="date" type="date" aria-label="Jadwal tayang" style="width:auto"><button id="fav"></button></div>
 <div class="row" id="tabs"></div>
 <div class="row" id="shopt" hidden><select id="shn" aria-label="Jumlah Short"><option value="1">1 Short</option><option value="3" selected>3 Short</option><option value="5">5 Short</option></select><select id="shd" aria-label="Durasi per Short"><option value="30">30 detik</option><option value="45" selected>45 detik</option><option value="60">60 detik</option></select></div>
+<div class="row" id="nsopt" hidden><select id="nsd" aria-label="Panjang naskah"><option value="8" selected>Naskah 8 menit</option><option value="10">Naskah 10 menit</option><option value="12">Naskah 12 menit</option></select></div>
 <textarea id="out"></textarea>
 <div class="row"><button id="copy">Salin prompt</button><button id="cs" hidden>Salin naskah</button></div>
 <p id="gmsg"></p>
 <p class="note" id="sl" hidden>Tempel hasil naskah dari AI di kotak ini. Tersimpan otomatis dan ikut tersinkron ke semua perangkat.</p>
 <textarea id="script" hidden placeholder="Tempel naskah hasil AI di sini"></textarea>
 <p id="wc"></p>
+<p id="cek" hidden></p>
 <div id="shbox" hidden>
 <p class="note">Tempel hasil AI di kotak ini. Tiap Short diawali baris JUDUL: dan dipisah baris ===. Tersimpan otomatis dan ikut tersinkron.</p>
 <textarea id="short" placeholder="Tempel naskah Short di sini"></textarea>
@@ -167,7 +171,7 @@ dialog textarea{min-height:34vh}dialog textarea.sm{min-height:18vh;max-height:28
 <div id="shlist"></div>
 <p class="tip">Agar penonton pindah ke video panjang: di YouTube Studio buka Short-nya, pilih “Video terkait”, lalu pilih video panjangnya. Tautan di deskripsi Short tidak bisa diklik.</p>
 </div>
-<div class="row" id="tools"><button data-r="Buat ulang hook pembukanya">Hook lain</button><button data-r="Bikin lebih hangat dan mengalir, tetap sopan">Lebih santai</button><button data-r="Bikin lebih dramatis tanpa menambah fakta">Lebih dramatis</button><button id="tp">Teleprompter</button></div>
+<div class="row" id="tools"><button id="ulang">Tulis ulang: anti bosan</button><button data-r="Buat ulang hook pembukanya">Hook lain</button><button data-r="Bikin lebih hangat dan mengalir, tetap sopan">Lebih santai</button><button data-r="Bikin lebih dramatis tanpa menambah fakta">Lebih dramatis</button><button id="tp">Teleprompter</button></div>
 <div id="prompter" hidden><div class="row"><button id="tpx">Berhenti</button><input id="speed" type="range" min="1" max="8" value="3" aria-label="Kecepatan"></div><div id="tpt" style="height:45vh;overflow:auto;white-space:pre-wrap;font-size:28px;line-height:1.6"></div></div>
 <div id="prev" hidden><input id="photo" type="file" accept="image/*"><div class="thumb" id="pv" style="max-width:360px;background-size:cover"><span></span><b></b></div></div>
 </dialog>
@@ -1022,6 +1026,49 @@ vocals, lyrics, choir, spoken words, lead guitar solo, aggressive EDM drops, hea
 MIX NOTES FOR YOUR EDITOR
 Set the music bed around -22 to -18 LUFS under the voiceover (voice around -14 to -12 LUFS). Duck the music 4 to 6 dB when the narrator speaks. High-pass the music around 80 Hz and gently cut 2-4 kHz so the voice stays clear. Use a 1-2 second crossfade between segments.`;
 }
+const menit=()=>+$("nsd").value;
+function aturanCerita(m){
+ const k=m*140;
+ return `Tujuan utama: penonton bertahan sampai kalimat terakhir. Tulis seperti bercerita kepada teman, bukan membacakan laporan.
+- Panjang ${k-80} sampai ${k+80} kata (sekitar ${m} menit), lengkap sampai kalimat penutup. Jangan dipanjang-panjangkan.
+- 70 kata pertama: langsung di adegan paling menegangkan atau angka paling mengejutkan, lalu satu pertanyaan besar. Tanpa salam, tanpa memperkenalkan channel, tanpa "di video ini saya akan", tanpa penjelasan cara riset, tanpa mengulang judul.
+- Sebelum kata ke-160: bayar sebagian janji judul dengan satu fakta yang mengejutkan, lalu buka pertanyaan yang lebih dalam.
+- Jangan bercerita urut sejak lahir. Susun dalam babak sekitar 150 sampai 220 kata: tokoh ingin sesuatu, ada halangan, ia memutuskan, ada akibat. Latar belakang hanya diselipkan saat dibutuhkan.
+- Tutup setiap babak dengan kejutan atau pertanyaan yang baru dijawab di babak berikutnya. Jangan memakai kalimat kosong seperti "tunggu dulu" atau "simak terus".
+- Antara kata ke-450 dan ke-600 (sekitar menit ke-4) taruh kejutan atau konflik besar kedua. Bagian itu tidak boleh berisi latar belakang, daftar angka, atau analisis.
+- Simpan jawaban pertanyaan besar sampai dekat akhir.
+- Pelajaran uang diselipkan 2 sampai 3 kalimat tepat setelah kejadian yang melahirkannya, bukan dikumpulkan di akhir.
+- Sudut pandang kritik muncul sebagai konflik di dalam cerita, tetap berimbang.
+- Penutup paling banyak 60 kata: jawab pertanyaan pembuka, satu kalimat makna, satu kalimat ajakan subscribe Tauladan Story. Tanpa rangkuman ulang.
+- Angka: paling banyak satu angka penting dalam dua atau tiga kalimat, beri pembanding yang mudah dibayangkan.
+- Sumber disebut lisan HANYA untuk angka yang mengejutkan, klaim yang diperdebatkan, tuduhan, dan perkara hukum, kira-kira paling banyak sekali tiap 150 kata. Tuduhan dan klaim yang diperdebatkan wajib tetap bersumber. Fakta lain yang sudah pasti langsung diceritakan.
+- Jangan membahas proses riset, cek fakta, atau perbedaan antar-sumber. Pendapatmu cukup ditandai "menurut saya".
+- Bahasa Indonesia sopan dan hidup. Sebut diri "saya" dan sapa penonton "kamu". Tanpa "gue", "lo", "gak", "banget", "bikin". Panjang kalimat bervariasi, mudah diucapkan, istilah teknis dijelaskan singkat. Netral, tidak menuduh, tidak kampanye politik.`;
+}
+function tulisUlang(teks){
+ return `Tulis ulang naskah video YouTube di bawah ini agar tidak membosankan. Naskah lamanya terlalu seperti laporan, dan banyak penonton pergi sekitar menit ke-4.
+
+ATURAN CERITA
+${aturanCerita(menit())}
+
+BATASAN
+- Pakai HANYA fakta yang ada di naskah lama. Kamu boleh memotong, mengubah urutan, dan menulis ulang kalimat, tetapi tidak boleh menambah angka, kutipan, adegan, atau klaim.
+- Balas hanya teks narasi: paragraf biasa dipisah satu baris kosong, tanpa judul bagian, label, penanda waktu, petunjuk visual, simbol markdown, emoji, atau catatan darimu.
+- Pertahankan cara penulisan angka dan singkatan yang sudah ramah mesin suara.
+
+NASKAH LAMA
+${teks}`;
+}
+// pemeriksaan cepat hal yang biasanya membuat penonton pergi
+function cekNaskah(t,n){
+ const m=(t.match(/\bmenurut\b(?!\s+saya)/gi)||[]).length,maks=Math.ceil(n/150);
+ const riset=t.split(/(?<=[.?!])\s+/).filter(c=>/video ini saya|saya akan |saya (memisahkan|pisahkan|menyebut)|cek silang|fakta awal|sumber(nya)? tidak sepakat/i.test(c)).length;
+ const h=[];
+ if(/selamat datang/i.test(t))h.push("ada salam “Selamat datang”");
+ if(m>maks)h.push("“menurut” "+m+" kali, target paling banyak "+maks);
+ if(riset)h.push(riset+" kalimat membahas riset atau isi video");
+ return h;
+}
 function researchPrompt(x){
  return `Kamu adalah peneliti ekonomi sekaligus penulis naskah narasi channel YouTube "Tauladan Story" (ekonomi dan kisah nyata, penonton anak muda). Kerjakan riset dan analisis di belakang layar, lalu keluarkan HANYA naskah narasi final. Kalau kamu tidak punya akses pencarian web, katakan itu dalam satu kalimat di awal jawaban, lalu pakai hanya fakta yang benar-benar kamu yakini dan buang angka yang tidak pasti.
 
@@ -1034,9 +1081,9 @@ Fakta awal (hanya titik mulai, WAJIB diverifikasi ulang): ${x.f}${x.a>=0?"\nFoku
 RISET (kerjakan sendiri, jangan ditampilkan)
 - Wajib pakai pencarian web. Cari minimal 8 sumber berbeda. Prioritaskan sumber primer: dokumen resmi (LHKPN KPK, laporan tahunan, prospektus bursa, filing SEC, putusan pengadilan, siaran pers resmi), lalu media kredibel (Kompas, Tempo, Bisnis, Kontan, CNBC Indonesia, Katadata, Reuters, Bloomberg, Forbes, Financial Times), lalu wawancara dan biografi.
 - Setiap angka (kekayaan, omzet, valuasi, tanggal, jabatan) dicek silang di minimal 2 sumber dan dicatat tanggalnya. Untuk peringkat dan kekayaan, nyatakan "menurut [sumber] per [bulan tahun]".
-- Catat data yang saling bertentangan dan putuskan mana yang dipakai beserta alasannya. Buang klaim tanpa sumber, gosip, dan tuduhan. Kalau fakta awal di atas ternyata salah, koreksi.
+- Catat data yang saling bertentangan dan putuskan mana yang dipakai beserta alasannya (di catatan riset, bukan di naskah). Buang klaim tanpa sumber, gosip, dan tuduhan. Kalau fakta awal di atas ternyata salah, pakai yang benar tanpa mengumumkan koreksinya di naskah.
 
-ANALISIS (kerjakan sendiri, jangan ditampilkan, tetapi hasilnya harus terasa di naskah)
+ANALISIS (kerjakan sendiri, jangan ditampilkan, hasilnya masuk lewat cerita, bukan sebagai bagian ceramah)
 - Sumber kekayaan atau pengaruh: dari aset, bisnis, gaji, atau kebijakan apa, dengan angka dan konteksnya (inflasi, kurs, kondisi industri, regulasi, siklus pasar).
 - Sebab-akibat: mengapa keputusan kunci berhasil atau gagal, apa alternatifnya, apa risikonya.
 - Pembanding yang relevan (rekan sebaya, rata-rata industri, rasio keuangan) agar angka punya makna.
@@ -1044,10 +1091,8 @@ ANALISIS (kerjakan sendiri, jangan ditampilkan, tetapi hasilnya harus terasa di 
 - Pelajaran keuangan yang turun dari data, bukan motivasi kosong.
 
 NASKAH (satu-satunya yang ditampilkan)
-- Panjang 1.800 sampai 2.200 kata (sekitar 10 sampai 15 menit), lengkap sampai kalimat penutup, jangan terpotong.
-- Gaya bahasa: Bahasa Indonesia yang sopan, jernih, informatif, dan nyaman didengar. Sebut diri "saya" dan sapa penonton dengan "kamu". Dilarang memakai "gue", "lo", slang berlebihan, atau singkatan chat seperti "gak", "banget", dan "bikin". Kalimat pendek sampai sedang, mudah diucapkan, istilah teknis dijelaskan singkat dengan contoh. Netral, tidak menuduh, tidak kampanye politik.
-- Alur yang mengalir tanpa label: pembuka yang menarik dalam sekitar 30 detik, awal kisah, titik jatuh atau tantangan, titik balik, dari mana uangnya (angka disebut jelas), analisis mengapa ini bisa terjadi, tiga pelajaran praktis, penutup dengan ajakan subscribe Tauladan Story.
-- Jangan mengarang angka, kutipan, atau kejadian. Sumber disebut hanya secara lisan di dalam kalimat, misalnya "menurut laporan Kompas" atau "berdasarkan laporan harta kekayaan yang disampaikan ke KPK".
+${aturanCerita(menit())}
+- Jangan mengarang angka, kutipan, adegan, atau kejadian.
 
 ATURAN KELUARAN (WAJIB DIPATUHI)
 1) Keluaran hanya teks narasi yang langsung bisa disalin ke voice over atau Google AI Studio TTS. Tidak boleh ada: judul bagian, label seperti [HOOK], petunjuk visual atau [VISUAL], catatan produksi, penanda waktu, nama pembicara, tabel, daftar poin, daftar sumber, catatan verifikasi, tanda [CEK], atau komentar pembuka dan penutup dari kamu.
@@ -1075,7 +1120,7 @@ function draw(){
  chips($("tabs"),["Naskah","Short","Suara","Musik","Judul","Thumbnail","Deskripsi"],tab,x=>{tab=x;draw()});
  const nas=tab==="Naskah",sh=tab==="Short";
  $("out").value=text(cur);$("out").classList.toggle("sm",nas||sh);
- $("shopt").hidden=!sh;$("shbox").hidden=!sh;$("copy").disabled=sh&&!naskah(cur.id);$("shcut").disabled=!naskah(cur.id);
+ $("shopt").hidden=!sh;$("nsopt").hidden=!nas;$("shbox").hidden=!sh;$("copy").disabled=sh&&!naskah(cur.id);$("shcut").disabled=!naskah(cur.id);
  $("short").value=load("s_sh_"+cur.id,"")||"";if(sh)daftarShort();
  const s=load("s_"+cur.id,"")||SCRIPTS[cur.id]||"";
  $("script").value=s;$("script").hidden=!nas;$("sl").hidden=!nas;$("cs").hidden=!nas;
@@ -1136,6 +1181,7 @@ $("fav").onclick=()=>{put(cur.id,{fav:!meta[cur.id]?.fav});controls();render()};
 function extras(){
  const n=$("script").value.trim().split(/\s+/).filter(Boolean).length,has=tab==="Naskah"&&n>0;
  $("tools").hidden=!has;$("wc").textContent=has?n+" kata, sekitar "+Math.round(n/140)+" menit":"";
+ const h=has?cekNaskah($("script").value,n):[];$("cek").hidden=!h.length;$("cek").textContent=h.length?"Bisa membuat penonton pergi: "+h.join("; ")+".":"";
  $("prev").hidden=tab!=="Thumbnail";$("pv").querySelector("span").textContent=cur.n;$("pv").querySelector("b").textContent=cur.j;
 }
 $("script").oninput=()=>{const id=cur.id,v=$("script").value;save("s_"+id,v);extras();clearTimeout(st2);st2=setTimeout(()=>queue({t:"script",id,s:v}),900)};
@@ -1209,6 +1255,9 @@ function simpanShort(){const id="sh_"+cur.id,v=$("short").value;save("s_"+id,v);
 $("short").oninput=simpanShort;
 $("shcut").onclick=()=>{const lama=$("short").value.trim(),baru="JUDUL: "+cur.j+"\n"+potongPembuka(cur.id);if(pecah(lama).includes(baru))return;$("short").value=(lama?lama+"\n\n===\n\n":"")+baru;simpanShort()};
 $("shn").onchange=$("shd").onchange=()=>draw();
+try{const m=localStorage.getItem("durasi");if(["8","10","12"].includes(m))$("nsd").value=m}catch(e){}
+$("nsd").onchange=()=>{try{localStorage.setItem("durasi",$("nsd").value)}catch(e){}draw()};
+$("ulang").onclick=async()=>{const t=tulisUlang($("script").value.trim());try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Prompt tulis ulang tersalin. Tempel di AI, lalu ganti isi kotak naskah dengan hasilnya."}catch(e){$("out").value=t;$("out").select();$("gmsg").textContent="Teks sudah diblok di kotak atas, tekan salin."}$("gmsg").scrollIntoView({block:"nearest"})};
 function stopTp(){clearInterval(timer);$("prompter").hidden=true}
 $("tp").onclick=()=>{stopTp();$("prompter").hidden=false;const t=$("tpt");t.textContent=$("script").value;t.scrollTop=0;let y=0;timer=setInterval(()=>{y+=$("speed").value/4;t.scrollTop=y},30)};
 $("tpx").onclick=stopTp;$("dlg").addEventListener("close",()=>{stopTp();render()});
