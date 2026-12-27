@@ -1032,10 +1032,11 @@ function aturanCerita(m){
  return `Tujuan utama: penonton bertahan sampai kalimat terakhir. Tulis seperti bercerita kepada teman, bukan membacakan laporan.
 - Panjang ${k-80} sampai ${k+80} kata (sekitar ${m} menit), lengkap sampai kalimat penutup. Jangan dipanjang-panjangkan.
 - 70 kata pertama: langsung di adegan paling menegangkan atau angka paling mengejutkan, lalu satu pertanyaan besar. Tanpa salam, tanpa memperkenalkan channel, tanpa "di video ini saya akan", tanpa penjelasan cara riset, tanpa mengulang judul.
+- Menit pertama paling menentukan, karena di situ penonton paling banyak pergi. Dalam 150 kata pertama setiap kalimat harus membawa informasi baru. Jangan mengulang atau mengonfirmasi hal yang sudah dikatakan judul atau pembuka, jangan memakai "kita mulai dari", jangan menyebut nama sidang, nomor surat, atau tanggal administratif. Kelahiran, keluarga, dan pendidikan tidak boleh muncul di 150 kata pertama.
 - Sebelum kata ke-160: bayar sebagian janji judul dengan satu fakta yang mengejutkan, lalu buka pertanyaan yang lebih dalam.
 - Jangan bercerita urut sejak lahir. Susun dalam babak sekitar 150 sampai 220 kata: tokoh ingin sesuatu, ada halangan, ia memutuskan, ada akibat. Latar belakang hanya diselipkan saat dibutuhkan.
 - Tutup setiap babak dengan kejutan atau pertanyaan yang baru dijawab di babak berikutnya. Jangan memakai kalimat kosong seperti "tunggu dulu" atau "simak terus".
-- Antara kata ke-450 dan ke-600 (sekitar menit ke-4) taruh kejutan atau konflik besar kedua. Bagian itu tidak boleh berisi latar belakang, daftar angka, atau analisis.
+- Di tengah naskah, antara kata ke-450 dan ke-600, taruh kejutan atau konflik besar kedua. Bagian itu tidak boleh berisi latar belakang, daftar angka, atau analisis.
 - Simpan jawaban pertanyaan besar sampai dekat akhir.
 - Pelajaran uang diselipkan 2 sampai 3 kalimat tepat setelah kejadian yang melahirkannya, bukan dikumpulkan di akhir.
 - Sudut pandang kritik muncul sebagai konflik di dalam cerita, tetap berimbang.
@@ -1046,14 +1047,14 @@ function aturanCerita(m){
 - Bahasa Indonesia sopan dan hidup. Sebut diri "saya" dan sapa penonton "kamu". Tanpa "gue", "lo", "gak", "banget", "bikin". Panjang kalimat bervariasi, mudah diucapkan, istilah teknis dijelaskan singkat. Netral, tidak menuduh, tidak kampanye politik.`;
 }
 function tulisUlang(teks){
- return `Tulis ulang naskah video YouTube di bawah ini agar tidak membosankan. Naskah lamanya terlalu seperti laporan, dan banyak penonton pergi sekitar menit ke-4.
+ return `Tulis ulang naskah video YouTube di bawah ini agar tidak membosankan. Naskah lamanya terlalu seperti laporan, dan banyak penonton pergi di menit pertama.
 
 ATURAN CERITA
 ${aturanCerita(menit())}
 
 BATASAN
 - Pakai HANYA fakta yang ada di naskah lama. Kamu boleh memotong, mengubah urutan, dan menulis ulang kalimat, tetapi tidak boleh menambah angka, kutipan, adegan, atau klaim.
-- Balas hanya teks narasi: paragraf biasa dipisah satu baris kosong, tanpa judul bagian, label, penanda waktu, petunjuk visual, simbol markdown, emoji, atau catatan darimu.
+- Balas hanya teks narasi: paragraf biasa dipisah satu baris kosong, tanpa judul bagian, label, penanda waktu, petunjuk visual, simbol markdown, emoji, tautan atau tanda rujukan, atau catatan darimu.
 - Pertahankan cara penulisan angka dan singkatan yang sudah ramah mesin suara.
 
 NASKAH LAMA
@@ -1095,7 +1096,7 @@ ${aturanCerita(menit())}
 - Jangan mengarang angka, kutipan, adegan, atau kejadian.
 
 ATURAN KELUARAN (WAJIB DIPATUHI)
-1) Keluaran hanya teks narasi yang langsung bisa disalin ke voice over atau Google AI Studio TTS. Tidak boleh ada: judul bagian, label seperti [HOOK], petunjuk visual atau [VISUAL], catatan produksi, penanda waktu, nama pembicara, tabel, daftar poin, daftar sumber, catatan verifikasi, tanda [CEK], atau komentar pembuka dan penutup dari kamu.
+1) Keluaran hanya teks narasi yang langsung bisa disalin ke voice over atau Google AI Studio TTS. Tidak boleh ada: judul bagian, label seperti [HOOK], petunjuk visual atau [VISUAL], catatan produksi, penanda waktu, nama pembicara, tabel, daftar poin, daftar sumber, tautan atau tanda rujukan, catatan verifikasi, tanda [CEK], atau komentar pembuka dan penutup dari kamu.
 2) Tulis sebagai paragraf biasa, dipisah satu baris kosong. Tanpa simbol markdown (#, *, -, >), tanpa emoji, tanpa tanda kurung untuk catatan.
 3) Tulis agar mudah dibaca mesin suara: "Rp" ditulis sebagai kata rupiah di belakang angka (contoh: satu koma tujuh dua triliun rupiah), "%" ditulis persen, singkatan yang harus dieja ditulis terpisah (contoh: L-H-K-P-N), dan hindari simbol seperti &, /, dan tanda kurung. Angka dan tahun lainnya boleh ditulis dengan angka biasa.
 4) Setelah kalimat penutup, berhenti. Kalau saya membalas "sumber", baru berikan tabel riset (klaim, angka, sumber, tanggal, tingkat keyakinan), daftar sumber (judul, penerbit, tanggal, URL), dan daftar klaim yang belum terverifikasi.`;
@@ -1184,7 +1185,13 @@ function extras(){
  const h=has?cekNaskah($("script").value,n):[];$("cek").hidden=!h.length;$("cek").textContent=h.length?"Bisa membuat penonton pergi: "+h.join("; ")+".":"";
  $("prev").hidden=tab!=="Thumbnail";$("pv").querySelector("span").textContent=cur.n;$("pv").querySelector("b").textContent=cur.j;
 }
-$("script").oninput=()=>{const id=cur.id,v=$("script").value;save("s_"+id,v);extras();clearTimeout(st2);st2=setTimeout(()=>queue({t:"script",id,s:v}),900)};
+// tautan sumber yang ikut tersalin dari AI dibuang supaya tidak dibaca mesin suara
+const POLA_TAUTAN=/[ \t]*\[[^\]\n]*\]\(https?:\/\/[^)\s]*\)/g;
+function bersihkan(el){
+ const n=(el.value.match(POLA_TAUTAN)||[]).length;
+ if(n){el.value=el.value.replace(POLA_TAUTAN,"").replace(/[ \t]+$/gm,"");$("gmsg").textContent=n+" tautan sumber dibuang supaya tidak ikut dibacakan."}
+}
+$("script").oninput=()=>{bersihkan($("script"));const id=cur.id,v=$("script").value;save("s_"+id,v);extras();clearTimeout(st2);st2=setTimeout(()=>queue({t:"script",id,s:v}),900)};
 let st2;
 $("tools").querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const t=b.dataset.r+". Balas hanya teks narasi lengkap tanpa judul bagian, petunjuk visual, atau catatan apa pun. Pertahankan sapaan saya dan kamu yang sopan, informatif, dan nyaman didengar. Jangan menambah fakta baru.\n\n"+$("script").value;try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Prompt revisi tersalin. Tempel di AI, lalu tempel hasilnya di kotak naskah."}catch(e){$("out").value=t;$("gmsg").textContent="Prompt revisi ditaruh di kotak atas, salin dari sana."}});
 // ===== Short dari naskah panjang =====
@@ -1252,7 +1259,7 @@ function daftarShort(){
 }
 let st3;
 function simpanShort(){const id="sh_"+cur.id,v=$("short").value;save("s_"+id,v);daftarShort();clearTimeout(st3);st3=setTimeout(()=>queue({t:"script",id,s:v}),900)}
-$("short").oninput=simpanShort;
+$("short").oninput=()=>{bersihkan($("short"));simpanShort()};
 $("shcut").onclick=()=>{const lama=$("short").value.trim(),baru="JUDUL: "+cur.j+"\n"+potongPembuka(cur.id);if(pecah(lama).includes(baru))return;$("short").value=(lama?lama+"\n\n===\n\n":"")+baru;simpanShort()};
 $("shn").onchange=$("shd").onchange=()=>draw();
 try{const m=localStorage.getItem("durasi");if(["8","10","12"].includes(m))$("nsd").value=m}catch(e){}
